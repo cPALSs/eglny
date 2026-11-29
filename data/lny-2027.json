@@ -6,7 +6,7 @@
     "mvpCap": 62450,
     "coreSponsorGap": 16354,
     "vendorRev100": 24875,
-    "registryFull": 197050,
+    "registryFull": 200250,
     "vendorSlots": 90,
     "attendance": 6000
   },
@@ -36,7 +36,7 @@
         {
           "label": "Carnival share (est.)",
           "amount": 5221,
-          "note": "Our 20% share of carnival ride sales \u00b7 about 1.7 festival days (Sunday runs shorter with the Big Game)"
+          "note": "Our 20% share of carnival ride sales \u00b7 about 1.7 festival days (Sunday runs shorter)"
         }
       ]
     }
@@ -549,7 +549,7 @@
     },
     {
       "id": "children_show",
-      "name": "Children's Show",
+      "name": "Kids Show",
       "emoji": "\ud83c\udfad",
       "amount": 3500,
       "category": "registry",
@@ -564,7 +564,7 @@
       "tagline": "Short kids-stage sets parents can sit through \u2014 magic, storytelling, puppetry, and character play.",
       "description": "Short kids-stage sets parents can sit through \u2014 magic, storytelling, puppetry, and character play.",
       "benefits": [
-        "Children's Show presented by [Sponsor]",
+        "Kids Show presented by [Sponsor]",
         "MC scripts + Facebook/Instagram feature",
         "Program listing on website"
       ],
@@ -844,7 +844,7 @@
     },
     {
       "id": "children_village",
-      "name": "Children's Village",
+      "name": "Kids Village",
       "emoji": "\ud83d\udc09",
       "amount": 6000,
       "category": "registry",
@@ -859,7 +859,7 @@
       "tagline": "Family home base \u2014 shade, cultural do-stations, and parent\u2013toddler sessions with familiar hosts.",
       "description": "Family home base \u2014 shade, cultural do-stations, and parent\u2013toddler sessions with familiar hosts.",
       "benefits": [
-        "Children's Village presented by [Sponsor]",
+        "Kids Village presented by [Sponsor]",
         "website + Facebook/Instagram feature",
         "Named on activity signage + festival map"
       ],
@@ -1124,7 +1124,7 @@
     },
     {
       "id": "big_game_core",
-      "name": "Big Game \u2014 Core (Licensing)",
+      "name": "Sunday Watch Party \u2014 Rights (Elective)",
       "emoji": "\ud83d\udccb",
       "amount": 3000,
       "category": "registry",
@@ -1133,21 +1133,72 @@
       "cohorts": [],
       "sortOrder": 15.95,
       "impactOrder": 3,
-      "tagline": "Commercial / public-exhibition rights and legal feed so the festival can show the Big Game on-site.",
-      "description": "Commercial / public-exhibition rights and legal feed so the festival can show the Big Game on-site.",
+      "tagline": "Licensing and legal feed for a Sunday watch party, if funded.",
+      "description": "Licensing and legal feed for a Sunday watch party, if funded.",
       "benefits": [
-        "Named Big Game rights sponsor on website + digital sponsor slide"
+        "Named sponsor on website + digital sponsor slide"
       ],
       "lineItems": [
         {
-          "label": "Commercial / public-exhibition streaming license + legal feed",
+          "label": "Licensing + legal feed",
           "amount": 3000
         }
       ]
     },
     {
+      "id": "tet_tailgate_camps",
+      "name": "T\u1ebft Tailgate Camps (Elective)",
+      "emoji": "\ud83c\udfc8",
+      "amount": 3200,
+      "category": "registry",
+      "priority": false,
+      "cohorts": [],
+      "sortOrder": 16.9,
+      "impactOrder": 16,
+      "tagline": "Sunday hangout camps for crews, alongside the Sunday watch party, if funded.",
+      "description": "Sunday hangout camps for crews, alongside the Sunday watch party, if funded.",
+      "benefits": [
+        "Named sponsor on T\u1ebft Tailgate camp recognition"
+      ],
+      "lineItems": [
+        {
+          "label": "Cornhole sets (6) \u2014 rental",
+          "amount": 600
+        },
+        {
+          "label": "Yard games (2 ladder toss + 2 giant Jenga) \u2014 rental",
+          "amount": 320
+        },
+        {
+          "label": "Camp canopies (6 \u00d7 10\u00d710) \u2014 rental",
+          "amount": 600
+        },
+        {
+          "label": "Camp kits (6 \u2014 flags, pennants, sign holders, patch)",
+          "amount": 450
+        },
+        {
+          "label": "Camp signage and stakes",
+          "amount": 250
+        },
+        {
+          "label": "Activation crew supplies and meals (2 leads)",
+          "amount": 300
+        },
+        {
+          "label": "Delivery, setup, and teardown labor",
+          "amount": 400
+        },
+        {
+          "label": "Contingency (~10%)",
+          "amount": 280
+        }
+      ],
+      "chapterDays": "sunday"
+    },
+    {
       "id": "big_game_pavilion_watch",
-      "name": "Big Game \u2014 Main-Stage Watch",
+      "name": "Sunday Watch Party \u2014 Main Stage (Elective)",
       "emoji": "\ud83d\udcfa",
       "amount": 5600,
       "category": "registry",
@@ -1155,15 +1206,15 @@
       "cohorts": [],
       "sortOrder": 16,
       "impactOrder": 14,
-      "tagline": "Sunday LED wall and kickoff security for a main-stage Big Game watch.",
-      "description": "Sunday LED wall and kickoff security for a main-stage Big Game watch.",
+      "tagline": "Sunday main-stage watch party screen and kickoff security, if funded.",
+      "description": "Sunday main-stage watch party screen and kickoff security, if funded.",
       "benefits": [
-        "Big Game \u2014 Main-Stage Watch presented by [Sponsor]",
-        "Named on Big Game kickoff / watch recognition"
+        "Sunday Watch Party presented by [Sponsor]",
+        "Named on Sunday watch party recognition"
       ],
       "lineItems": [
         {
-          "label": "LED wall \u2014 Sunday Big Game watch",
+          "label": "LED wall \u2014 Sunday watch party",
           "amount": 3200
         },
         {
@@ -1179,7 +1230,7 @@
     },
     {
       "id": "big_game_beer_garden_watch",
-      "name": "Big Game \u2014 Beer Garden Watch",
+      "name": "Sunday Watch Party \u2014 Beer Garden (Elective)",
       "emoji": "\ud83c\udfdf\ufe0f",
       "amount": 3300,
       "category": "registry",
@@ -1187,11 +1238,11 @@
       "cohorts": [],
       "sortOrder": 16.5,
       "impactOrder": 3.5,
-      "tagline": "TVs, generator power, cable covers, and shade so guests can watch the Big Game from the beer garden hang.",
-      "description": "TVs, generator power, cable covers, and shade so guests can watch the Big Game from the beer garden hang.",
+      "tagline": "TVs, generator power, cable covers, and shade for a Sunday watch party, if funded.",
+      "description": "TVs, generator power, cable covers, and shade for a Sunday watch party, if funded.",
       "benefits": [
-        "Big Game \u2014 Beer Garden Watch presented by [Sponsor]",
-        "Named on beer garden watch / screen recognition when production allows"
+        "Sunday Watch Party presented by [Sponsor]",
+        "Named on Sunday watch party recognition when production allows"
       ],
       "lineItems": [
         {
@@ -1215,7 +1266,7 @@
     },
     {
       "id": "big_game_pavilion_tv_watch",
-      "name": "Big Game \u2014 Pavilion Watch",
+      "name": "Sunday Watch Party \u2014 Pavilion (Elective)",
       "emoji": "\ud83d\udcfa",
       "amount": 3300,
       "category": "registry",
@@ -1223,11 +1274,11 @@
       "cohorts": [],
       "sortOrder": 16.75,
       "impactOrder": 15,
-      "tagline": "TVs, generator power, cable covers, and shade for a dry Pavilion Big Game hang \u2014 no alcohol fence.",
-      "description": "TVs, generator power, cable covers, and shade for a dry Pavilion Big Game hang \u2014 no alcohol fence.",
+      "tagline": "TVs, generator power, cable covers, and shade for a Sunday watch party, if funded.",
+      "description": "TVs, generator power, cable covers, and shade for a Sunday watch party, if funded.",
       "benefits": [
-        "Big Game \u2014 Pavilion Watch presented by [Sponsor]",
-        "Named on Pavilion watch / screen recognition when production allows"
+        "Sunday Watch Party presented by [Sponsor]",
+        "Named on Sunday watch party recognition when production allows"
       ],
       "lineItems": [
         {
@@ -1251,7 +1302,7 @@
     },
     {
       "id": "big_game_outdoor_evening",
-      "name": "Big Game \u2014 Kloss Camp Screen",
+      "name": "Sunday Watch Party \u2014 Evening Screen (Elective)",
       "emoji": "\ud83c\udfc8",
       "amount": 5000,
       "category": "registry",
@@ -1259,10 +1310,10 @@
       "cohorts": [],
       "sortOrder": 17,
       "impactOrder": 16,
-      "tagline": "Optional outdoor camp screen and evening security for a Big Game camp-watch hang.",
-      "description": "Optional outdoor camp screen and evening security for a Big Game camp-watch hang.",
+      "tagline": "Optional outdoor evening watch party screen and security, if funded.",
+      "description": "Optional outdoor evening watch party screen and security, if funded.",
       "benefits": [
-        "Big Game Outdoor Evening presented by [Sponsor]",
+        "Sunday Watch Party presented by [Sponsor]",
         "MC thank-you + website / Facebook / Instagram feature",
         "Named on main-stage evening bumper / map pin when production allows"
       ],
@@ -1272,7 +1323,7 @@
           "amount": 3500
         },
         {
-          "label": "Sunday evening security extension (camp watch)",
+          "label": "Sunday evening security extension",
           "amount": 1500
         }
       ],

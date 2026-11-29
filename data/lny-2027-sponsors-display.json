@@ -3,7 +3,7 @@
   "tierOrder": [
     "Partners",
     "Silver Sponsors",
-    "Children's Show Presenter",
+    "Kids Show Presenter",
     "Bronze Sponsors",
     "Community Sponsors",
     "In-Kind Service"
@@ -29,7 +29,7 @@
     },
     {
       "name": "Golden 1 Credit Union",
-      "tier": "Children's Show Presenter",
+      "tier": "Kids Show Presenter",
       "url": "https://www.golden1.com/our-community/our-commitment",
       "logo": "2026/golden-1-credit-union.png",
       "cardBg": "#ffffff"
