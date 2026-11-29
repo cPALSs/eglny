@@ -254,8 +254,16 @@ function renderItemRow(item, { showVendor = false, vendor = null, showCuisine = 
   return `<div class="item-row">${renderItemThumb(item, vendor)}${renderItemPrimary(item, { showVendor, vendor, showCuisine })}</div>`;
 }
 
+const LINK_ICON_SVG = `<svg class="vendor-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
 const IG_ICON_SVG = `<svg class="vendor-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
 const FB_ICON_SVG = `<svg class="vendor-social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M13.5 20v-7.5h2.5l.4-3H13.5V8.2c0-.8.2-1.2 1.3-1.2H16.5V4.5h-2.1C11.9 4.5 10.5 5.9 10.5 8.1V9.5H8.5v3h2V20h3z" fill="currentColor" stroke="none"/></svg>`;
+
+function normalizeWebsiteUrl(rawUrl) {
+  const raw = String(rawUrl || "").trim();
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return `https://${raw.replace(/^\/+/, "")}`;
+}
 
 function normalizeInstagramUrl(handleOrUrl) {
   const raw = String(handleOrUrl || "").trim();
@@ -281,6 +289,12 @@ function normalizeFacebookUrl(handleOrUrl) {
 
 function renderVendorSocialLinks(vendor) {
   const parts = [];
+  const webHref = normalizeWebsiteUrl(vendor?.website);
+  if (webHref) {
+    parts.push(
+      `<a class="vendor-social vendor-web" href="${escapeHtml(webHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(`Website · ${vendor.name || "vendor"}`)}">${LINK_ICON_SVG}</a>`,
+    );
+  }
   const igHref = normalizeInstagramUrl(vendor?.instagram);
   if (igHref) {
     parts.push(
@@ -331,7 +345,7 @@ function renderVendorView(vendors) {
       <div class="vendor-card-head">
         ${logo}
         <div class="vendor-card-title">
-          <h2>${escapeHtml(v.name)}</h2>${socials}
+          <h2>${escapeHtml(v.name)}${socials ? ` ${socials}` : ""}</h2>
           ${v.booth_label ? `<p class="booth">${escapeHtml(v.booth_label)}</p>` : ""}
         </div>
       </div>
