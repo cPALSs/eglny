@@ -1120,9 +1120,8 @@
 .menu-layout .dietary-badges {
   display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.15rem;
-  margin-left: 0.35rem;
-  vertical-align: middle;
 }
 
 .menu-layout .diet-badge {

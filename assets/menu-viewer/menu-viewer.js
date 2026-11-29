@@ -242,11 +242,12 @@ function renderItemPrimary(item, { showVendor = false, vendor = null, showCuisin
         : `\u2003<span class="item-vendor">${escapeHtml(vendorName)}</span>`
       : "";
   const cuisineBit = showCuisine ? renderCuisineChip(item, vendor) : "";
-  // Second line: cuisine chip, then options (e.g. Filipino · rice or garlic noodles…).
+  const dietaryBit = renderDietaryBadges(item);
+  // Second line: cuisine chip, dietary badges, then options.
   const optionsBit = renderOptionsHtml(options, item?.optionsPreview);
-  const metaBits = [cuisineBit, optionsBit].filter(Boolean).join("");
+  const metaBits = [cuisineBit, dietaryBit, optionsBit].filter(Boolean).join("");
   const metaBit = metaBits ? `<span class="item-meta">${metaBits}</span>` : "";
-  return `<span class="item-text"><span class="item-name">${escapeHtml(item.name)}${clarifyBit}${renderDietaryBadges(item)}${vendorBit}</span>${metaBit}</span>`;
+  return `<span class="item-text"><span class="item-name">${escapeHtml(item.name)}${clarifyBit}${vendorBit}</span>${metaBit}</span>`;
 }
 
 function renderItemRow(item, { showVendor = false, vendor = null, showCuisine = true } = {}) {
