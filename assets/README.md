@@ -6,7 +6,7 @@
 
 | File | Use |
 |------|-----|
-| `eglny-symbol.png` | Nav mark, circle-cropped (from High Contrast master — reads at small size) |
+| `eglny-symbol.png` | Nav mark, circle-cropped (144×144 from `EGLNY 2027 Symbol - High contrast - Square crop.png`; 4× the 36px display size for retina) |
 | `eglny-logotype.svg` | Nav wordmark (tight viewBox). Dark fill `#fcf6de`; light theme solid brand red (`--accent`) through the letters |
 | `eglny-logo-square.png` | Earlier square lockup |
 | `eglny-logo.png` | Full lockup (optional) |
@@ -14,7 +14,7 @@
 
 Logotype art uses **Colo Pro** + **Hemgjord Lettering** baked into the PNG. Do **not** ship those as webfonts. Live UI copy uses Metropolis only.
 
-Source masters: `Programs/Lunar New Year/2027/Marketing Assets/` (`EGLNY 2027 Symbol - High Contrast.png` for nav, `EGLNY 2027 Symbol - Square.png`, `EGLNY 2027 Logotype.svg`, `EGLNY 2027 Logo*.png`, `Background by Amber Lua.png`, `Golden Goat 01.png`).
+Source masters: `Programs/Lunar New Year/2027/Marketing Assets/` (`EGLNY 2027 Symbol - High contrast - Square crop.png` for nav, `EGLNY 2027 Symbol - Square.png`, `EGLNY 2027 Logotype.svg`, `EGLNY 2027 Logo*.png`, `Background by Amber Lua.png`, `Golden Goat 01.png`).
 
 ## Fonts (`fonts/`)
 

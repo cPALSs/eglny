@@ -254,8 +254,8 @@
             class="site-nav-symbol"
             src="/assets/brand/eglny-symbol.png"
             alt=""
-            width="320"
-            height="320"
+            width="144"
+            height="144"
             decoding="async"
           />
           <span class="site-nav-logotype" aria-hidden="true"></span>

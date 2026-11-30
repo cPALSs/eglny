@@ -150,8 +150,8 @@ img {
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  /* High Contrast master is portrait; keep the lion head in the circle. */
-  object-position: center 28%;
+  /* High contrast square crop master (2027 Symbol); centered in the circle. */
+  object-position: center;
 }
 
 .site-nav-logotype {
