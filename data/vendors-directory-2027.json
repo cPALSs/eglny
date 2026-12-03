@@ -1,7 +1,7 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027",
   "season": 2027,
-  "updated": "2026-11-25",
+  "updated": "2026-12-03",
   "source": "Eventeny approvals (merchants app 54806; partner / booth-swap app 58271; nonprofit info app 57657), including Round 2 early selects with booth fee due Jan 29. Kids activity tables (57739) listed on Kids Village, not this directory.",
   "headline": "Vendors",
   "lead": "Craft merchants and nonprofit community tables at the festival. Children’s activity tables will be listed on [Kids Village](/kids-village/). Meals, drinks, and snacks are on the [Food menu](/food/). [Register as a vendor](/vendors/).",
@@ -170,6 +170,15 @@
           "website": "https://www.arabesqueconservatory.com/",
           "instagram": "arabesqueconservatory",
           "facebook": "arabesqueconservatory"
+        },
+        {
+          "id": "ican-go-to-college",
+          "name": "California Community Colleges - I CAN Go To College",
+          "description": "Free resources for students and families on affordable community college, financial aid, transfer pathways, and degree and certificate programs.",
+          "logo": "/assets/vendors-directory/2027/ican-go-to-college.jpg",
+          "website": "https://icangotocollege.com/",
+          "instagram": "icangotocollege",
+          "facebook": "icangotocollegeCA"
         },
         {
           "id": "mv-norcal",
