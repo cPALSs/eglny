@@ -597,10 +597,14 @@
       {
         "id": "stage-programming",
         "title": "Stage programming",
-        "body": "Interested in performing on stage? Email luckywavfest@gmail.com.",
+        "body": "Interested in performing or speaking on stage? Use the forms below, or email luckywavfest@gmail.com.",
         "contactEmail": "luckywavfest@gmail.com",
         "emailSubject": "EGLNY 2027 — stage programming",
         "links": [
+          {
+            "label": "Request to perform on stage",
+            "href": "https://docs.google.com/forms/d/e/1FAIpQLSfp4d6p5dx1LX9MdqX1T4v2cqVp15JzwPRfbVv_3wr-A5tbTg/viewform"
+          },
           {
             "label": "Request to speak on stage",
             "href": "https://forms.gle/WhpxofeVbej5G8PJ6"
