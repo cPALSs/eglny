@@ -1,7 +1,7 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027",
   "season": 2027,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "source": "Eventeny approvals (merchants app 54806; partner / booth-swap app 58271; nonprofit info app 57657), including Round 2 early selects with booth fee due Jan 29. Kids activity tables (57739) listed on Kids Village, not this directory.",
   "headline": "Vendors",
   "lead": "Craft merchants and nonprofit community tables at the festival. Children’s activity tables will be listed on [Kids Village](/kids-village/). Meals, drinks, and snacks are on the [Food menu](/food/). [Register as a vendor](/vendors/).",
@@ -188,6 +188,15 @@
           "website": "https://edd.ca.gov/",
           "instagram": "ca_edd",
           "facebook": "californiaedd"
+        },
+        {
+          "id": "caltrans-stormwater",
+          "name": "Caltrans Stormwater",
+          "description": "Free info on preventing stormwater pollution and simple everyday ways families can keep trash out of our waterways, plus giveaways.",
+          "logo": "/assets/vendors-directory/2027/caltrans-stormwater.jpg",
+          "website": "https://dot.ca.gov/programs/stormwater/water",
+          "instagram": null,
+          "facebook": "CaltransHQ"
         },
         {
           "id": "mv-norcal",
