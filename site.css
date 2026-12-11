@@ -2746,14 +2746,8 @@ a.co-chair-name {
   margin-top: 0.35rem;
 }
 
-.blog-prose a {
+.blog-prose a:not(.ls-btn) {
   color: var(--accent, var(--link));
-}
-
-/* Buttons inside prose keep their own text color (not the link accent). */
-.blog-prose a.ls-btn--primary,
-.blog-prose a.btn-primary {
-  color: var(--on-accent, #ffffff);
 }
 
 .blog-prose hr {
