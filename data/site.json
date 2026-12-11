@@ -118,6 +118,17 @@
       "dayOfHelp": {
         "title": "Day-of help",
         "body": "Help run Elk Grove Lunar New Year Tết at Elk Grove Park — open to adults and high school students. Pick a time shift on the form; at HQ check-in we assign stations. This is an interest sign-up; everyone is waitlisted until we approve.",
+        "benefitsTitle": "Why volunteer",
+        "benefits": [
+          {
+            "label": "Community service hours",
+            "text": "Check-in and check-out record your hours, and we verify them for school, club, and honor society requirements."
+          },
+          {
+            "label": "Food",
+            "text": "Volunteers get fed on their shift."
+          }
+        ],
         "shiftColumn": "Shift",
         "tasksColumn": "Tasks",
         "shifts": [
