@@ -3274,7 +3274,10 @@
       let total = 0;
       let remaining = 0;
       let approx = false;
+      const cfg = inv?.progress ?? {};
+      let reserved = Number(cfg.heldSpots) || 0;
       for (const row of rows) {
+        const rowLabel = String(Array.isArray(row?.[0]) ? row[0][0] : row?.[0] ?? "");
         const spotsText = String(Array.isArray(row?.[spotsCol]) ? row[spotsCol][0] : row?.[spotsCol] ?? "");
         const remText = String(Array.isArray(row?.[remCol]) ? row[remCol][0] : row?.[remCol] ?? "").trim();
         const spotsMatch = spotsText.match(/\d+/);
@@ -3284,14 +3287,30 @@
         total += spotsNum;
         if (remText.startsWith("~")) approx = true;
         const remMatch = remText.match(/\d+/);
-        if (remMatch) {
-          remaining += Math.min(spotsNum, Number(remMatch[0]));
+        const remNum = remMatch ? Math.min(spotsNum, Number(remMatch[0])) : 0;
+        if ((cfg.reservedRows ?? []).includes(rowLabel)) {
+          reserved += spotsNum;
+        } else if ((cfg.openIsReservedRows ?? []).includes(rowLabel)) {
+          reserved += remNum;
+        } else {
+          remaining += remNum;
         }
       }
       if (total <= 0) return "";
-      const filled = Math.max(0, total - remaining);
-      const pct = Math.round((filled / total) * 100);
-      const pctLabel = `${approx ? "~" : ""}${pct}%`;
+      const filled = Math.max(0, total - remaining - reserved);
+      const confirmedPct = Math.round((filled / total) * 100);
+      // Total filled = confirmed + reserved
+      const pct = Math.round(((filled + reserved) / total) * 100);
+      const reservedPct = pct - confirmedPct;
+      const tilde = approx ? "~" : "";
+      const pctLabel = `${tilde}${pct}%`;
+      const legend = reserved
+        ? `<ul class="inventory-progress__legend">
+            <li class="inventory-progress__key inventory-progress__key--filled">Confirmed ${tilde}${confirmedPct}%</li>
+            <li class="inventory-progress__key inventory-progress__key--reserved">Reserved ${tilde}${reservedPct}%</li>
+            <li class="inventory-progress__key inventory-progress__key--open">Open ${tilde}${Math.max(0, 100 - pct)}%</li>
+          </ul>`
+        : "";
       return `
         <div class="inventory-progress">
           <div class="inventory-progress__header">
@@ -3299,8 +3318,10 @@
             <span class="inventory-progress__pct">${escapeHtml(pctLabel)}</span>
           </div>
           <div class="inventory-progress__track" role="progressbar" aria-label="Total booths filled" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-            <div class="inventory-progress__fill" style="width: ${pct}%"></div>
+            <div class="inventory-progress__fill" style="width: ${confirmedPct}%"></div>
+            ${reserved ? `<div class="inventory-progress__reserved" style="width: ${reservedPct}%"></div>` : ""}
           </div>
+          ${legend}
         </div>`;
     };
 

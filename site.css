@@ -585,6 +585,7 @@ body.ls-nav-open {
 }
 
 .inventory-progress__track {
+  display: flex;
   height: 0.65rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--muted) 22%, var(--surface));
@@ -593,9 +594,49 @@ body.ls-nav-open {
 
 .inventory-progress__fill {
   height: 100%;
-  border-radius: 999px;
   background: linear-gradient(90deg, var(--accent), var(--gold, var(--accent)));
   transition: width 0.3s ease;
+}
+
+.inventory-progress__reserved,
+.inventory-progress__key--reserved::before {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 55%, var(--surface)) 0 4px,
+    color-mix(in srgb, var(--accent) 25%, var(--surface)) 4px 8px
+  );
+}
+
+.inventory-progress__reserved {
+  height: 100%;
+}
+
+.inventory-progress__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.inventory-progress__key::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  vertical-align: -0.05rem;
+}
+
+.inventory-progress__key--filled::before {
+  background: var(--accent);
+}
+
+.inventory-progress__key--open::before {
+  background: color-mix(in srgb, var(--muted) 22%, var(--surface));
 }
 
 .site-doc-table {
