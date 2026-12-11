@@ -204,6 +204,7 @@
             href: "/vendors/",
           },
           { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
+          { id: "getting-here", label: "Getting here & parking", navLabel: "Getting here & parking", href: "/getting-here/" },
         ],
       },
       {
