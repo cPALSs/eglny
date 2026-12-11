@@ -122,6 +122,11 @@
         "tasksColumn": "Tasks",
         "shifts": [
           {
+            "shift": "Fri, Feb 12\n11:00 AM–3:00 PM",
+            "label": "Midday Setup",
+            "tasks": "Flags & hanging, décor, tables & chairs, ahead of the after-school crew."
+          },
+          {
             "shift": "Fri, Feb 12\n3:30–6:00 PM",
             "label": "After-school Setup",
             "tasks": "Flags & hanging, décor, tables & chairs. Outdoor work winds down near sunset."
