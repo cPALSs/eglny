@@ -188,12 +188,13 @@
           },
           { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "booths", label: "Vendor booths", navLabel: "Vendor booths", href: "/vendor-booths/" },
+          { id: "weather", label: "Weather policy", navLabel: "Weather policy", href: "/weather/" },
         ],
       },
       {
         id: "visit",
         label: "Visit",
-        href: "/attendees/",
+        href: "/visit/",
         children: [
           { id: "activities", label: "Activities", navLabel: "Activities", href: "/activities/" },
           { id: "food-menu", label: "Food menu", navLabel: "Food menu", href: "/food/" },
@@ -685,6 +686,17 @@
     };
   }
 
+  /** Homepage status line: one status if both days match, else "Sat: … · Sun: …". */
+  function weatherStatusLine(event) {
+    const byDay = event?.weatherStatusByDay ?? {};
+    const sat = byDay.sat ?? event?.weatherStatus;
+    const sun = byDay.sun ?? event?.weatherStatus;
+    if (!sat && !sun) return "";
+    const text = sat === sun ? `Status: ${sat}` : `Sat: ${sat} · Sun: ${sun}`;
+    const href = event?.weatherStatusHref || "/weather/";
+    return `<p class="festival-meta-detail festival-meta-status"><a href="${escapeHtml(href)}" data-weather-status>${escapeHtml(text)}</a></p>`;
+  }
+
   function festivalMetaIcon(kind) {
     const icons = {
       calendar: `<svg class="festival-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
@@ -776,6 +788,7 @@
                 <p class="festival-meta-detail">${escapeHtml(
                   [dates.weekdayHint, dates.timePrimary].filter(Boolean).join(" · "),
                 )}</p>
+                ${weatherStatusLine(event)}
               </div>
             </div>
             <div class="festival-meta-item">
@@ -956,8 +969,24 @@
     </section>`;
   }
 
+  let hashScrollDone = false;
+
   function revealPage() {
     document.documentElement.classList.add("is-hydrated");
+    // Pages render their content after load, so the browser's own jump to #anchor
+    // misses targets that didn't exist yet (e.g. /vendor-booths/#cancellations).
+    if (hashScrollDone) return;
+    hashScrollDone = true;
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!id) return;
+    const jump = () => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ block: "start" });
+    };
+    requestAnimationFrame(jump);
+    // Images above the target can still shift it; jump once more after they load.
+    if (document.readyState === "complete") setTimeout(jump, 300);
+    else window.addEventListener("load", () => setTimeout(jump, 50), { once: true });
   }
 
   /**
@@ -3358,8 +3387,9 @@
           .filter(Boolean)
           .map((p) => `<p>${formatBriefProse(p)}</p>`)
           .join("");
+        const anchor = section.id ? ` id="${escapeHtml(section.id)}"` : "";
         return `
-        <h3 class="booth-path-heading">${escapeHtml(section.title)}</h3>
+        <h3 class="booth-path-heading"${anchor}>${escapeHtml(section.title)}</h3>
         ${bodies}
         ${section.bullets?.length ? renderBriefBullets(section.bullets) : ""}
         ${after}`;

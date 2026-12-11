@@ -4653,3 +4653,124 @@ a.co-chair-name {
   margin: 0.5rem 0 0;
 }
 
+
+/* Homepage weather status line under the hours (links to /weather/). */
+.festival-meta-status a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.festival-meta-status a:hover,
+.festival-meta-status a:focus-visible {
+  color: var(--festival-meta-ink);
+}
+
+/* Weather policy: current-status widget (state from site.json event.weatherStatus). */
+.weather-status { margin: 0 0 1rem; }
+.weather-status-now { margin: 0 0 0.75rem; }
+.weather-status-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+.weather-status-step {
+  --ws-accent: var(--ls-muted-foreground);
+  --ws-soft: transparent;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ls-border);
+  border-radius: var(--ls-radius, 10px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: 0.55rem 0.75rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  opacity: 0.55;
+}
+.weather-status-step[data-state="planning"] { --ws-accent: var(--ls-info); --ws-soft: var(--ls-info-soft); }
+.weather-status-step[data-state="watch"] { --ws-accent: var(--ls-warning); --ws-soft: var(--ls-warning-soft); }
+.weather-status-step[data-state="on"] { --ws-accent: var(--ls-success); --ws-soft: var(--ls-success-soft); }
+.weather-status-step[data-state="on-with-changes"] { --ws-accent: var(--ls-success); --ws-soft: var(--ls-success-soft); border-style: dashed; }
+.weather-status-step[data-state="paused"] { --ws-accent: var(--ls-warning); --ws-soft: var(--ls-warning-soft); border-style: dashed; }
+.weather-status-step[data-state="closed-early"] { --ws-accent: var(--ls-destructive); --ws-soft: var(--ls-destructive-soft); border-style: dashed; }
+.weather-status-step[data-state="day-canceled"] { --ws-accent: var(--ls-destructive); --ws-soft: var(--ls-destructive-soft); }
+.weather-status-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid var(--ws-accent);
+}
+.weather-status-name { font-weight: 600; }
+.weather-status-desc { font-size: 0.85rem; line-height: 1.4; color: var(--ls-muted-foreground); }
+.weather-status-dot { flex: none; }
+.weather-status[data-current="planning"] [data-state="planning"],
+.weather-status[data-current="watch"] [data-state="watch"],
+.weather-status[data-current="on"] [data-state="on"],
+.weather-status[data-current="on-with-changes"] [data-state="on-with-changes"],
+.weather-status[data-current="paused"] [data-state="paused"],
+.weather-status[data-current="closed-early"] [data-state="closed-early"],
+.weather-status[data-current="day-canceled"] [data-state="day-canceled"] {
+  opacity: 1;
+  border-color: var(--ws-accent);
+  background: var(--ws-soft);
+  box-shadow: 0 0 0 1px var(--ws-accent);
+}
+.weather-status[data-current="planning"] [data-state="planning"] .weather-status-dot,
+.weather-status[data-current="watch"] [data-state="watch"] .weather-status-dot,
+.weather-status[data-current="on"] [data-state="on"] .weather-status-dot,
+.weather-status[data-current="on-with-changes"] [data-state="on-with-changes"] .weather-status-dot,
+.weather-status[data-current="paused"] [data-state="paused"] .weather-status-dot,
+.weather-status[data-current="closed-early"] [data-state="closed-early"] .weather-status-dot,
+.weather-status[data-current="day-canceled"] [data-state="day-canceled"] .weather-status-dot {
+  background: var(--ws-accent);
+}
+.weather-status-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 40rem;
+}
+.weather-status-day { margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem; color: var(--ls-muted-foreground); }
+.weather-status-now { margin: 0.15rem 0 0.6rem; }
+.weather-status-legend { margin-top: 1rem; }
+@media (max-width: 420px) {
+  .weather-status-days { grid-template-columns: 1fr; }
+}
+
+.weather-status-note { margin: -0.3rem 0 0.6rem; font-size: 0.85rem; color: var(--ls-muted-foreground); }
+
+/* Weather policy: per-day square above each status stack (countdown to first check). */
+.weather-day-square {
+  --ls-card-pad: 0.9rem 1rem;
+  margin: 0.4rem 0 0.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.weather-day-square p { margin: 0; }
+.weather-day-square-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ls-muted-foreground); }
+.weather-day-square-big strong { display: block; font-size: 3rem; line-height: 1; margin-top: 0.35rem; }
+.weather-day-square-big span { font-size: 0.85rem; color: var(--ls-muted-foreground); }
+.weather-day-square-small { margin-top: 0.35rem !important; font-size: 0.85rem; color: var(--ls-muted-foreground); }
+
+.weather-day-square[data-has-forecast] {
+  align-items: stretch;
+  text-align: left;
+}
+.weather-day-square[data-has-forecast] .weather-day-square-label { text-align: center; margin-bottom: 0.4rem; }
+.weather-day-square[data-has-forecast] .live-forecast-day {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* .weather-day-square p { margin: 0 } would otherwise zero the flag's spacing. */
+.weather-day-square .live-forecast-flag { margin-bottom: 1rem; }

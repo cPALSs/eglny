@@ -1,0 +1,14 @@
+/* Live forecast on /weather/ (Engineering). Uses LSDS tokens only. */
+.live-forecast { display: grid; gap: 1.25rem; }
+.live-forecast-day { border: 1px solid var(--ls-border); border-radius: var(--ls-radius); padding: 1rem; background: var(--ls-card); color: var(--ls-card-foreground); }
+.live-forecast-title { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.live-forecast-flag { margin: 0 0 1rem; padding: 0.45rem 0.7rem; font-size: var(--ls-text-sm); line-height: 1.35; border-radius: var(--ls-radius-sm); border-left: 4px solid var(--ls-success); background: var(--ls-success-soft); }
+.live-forecast-flag[data-near="yes"] { border-left-color: var(--ls-warning); background: var(--ls-warning-soft); }
+.live-forecast-scroll { overflow-x: auto; }
+.live-forecast-table { width: 100%; border-collapse: collapse; font-size: var(--ls-text-sm); font-variant-numeric: tabular-nums; }
+.live-forecast-table th, .live-forecast-table td { padding: 0.3rem 0.5rem; text-align: right; border-bottom: 1px solid var(--ls-border); white-space: nowrap; }
+.live-forecast-table th:first-child { text-align: left; }
+.live-forecast-table thead th { color: var(--ls-muted-foreground); font-weight: 600; }
+.live-forecast-total, .live-forecast-source, .live-forecast-empty { margin: 0.6rem 0 0; color: var(--ls-muted-foreground); font-size: var(--ls-text-sm); }
+.live-forecast-alertbox { border-left: 4px solid var(--ls-warning); background: var(--ls-warning-soft); padding: 0.6rem 0.9rem; border-radius: var(--ls-radius-sm); }
+.live-forecast-alertbox p, .live-forecast-alertbox ul { margin: 0; }

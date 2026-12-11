@@ -328,7 +328,7 @@
     margin: 1.75rem 0 0.35rem;
     font-family: var(--ls-font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: var(--ls-text-lg);
     line-height: 1.25;
     color: var(--ls-foreground);
   }
