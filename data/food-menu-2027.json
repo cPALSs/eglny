@@ -1,6 +1,6 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027 — Food vendors",
-  "published_at": "2026-11-29T19:55:00Z",
+  "published_at": "2026-12-11T03:55:00Z",
   "year": 2027,
   "disclaimer": "Menu subject to change. Filters reflect vendor self-report — not medical advice.",
   "booth_kind_note": "booth_kind is a menu display archetype (canopy vs truck vs prepack). On-site cooking uses one festival inventory pool of 15 — trucks and trailers are on-site cooking, not a separate cap from canopy open cook.",
@@ -1480,6 +1480,68 @@
             "contains_meat",
             "contains_gluten"
           ]
+        }
+      ]
+    },
+    {
+      "id": "jar-bakery",
+      "name": "Jar Bakery",
+      "booth_label": null,
+      "booth_kind": "prepack",
+      "logo": "assets/food-menu/2027/jar-bakery/logo.jpg",
+      "website": "https://jar-bakery.com/",
+      "instagram": "jarbakery68",
+      "facebook": "jarbakery68",
+      "dietary": [],
+      "items": [
+        {
+          "name": "Focaccia mix, prepackaged",
+          "note": null,
+          "options": null,
+          "price": null,
+          "category": "snacks",
+          "cuisine": "italian",
+          "allergens": [],
+          "dietary_tags": [],
+          "dietary_warnings": [
+            "contains_gluten"
+          ]
+        },
+        {
+          "name": "Soup mix, prepackaged",
+          "note": null,
+          "options": null,
+          "price": null,
+          "category": "snacks",
+          "allergens": [],
+          "dietary_tags": []
+        },
+        {
+          "name": "Olive oil, bottled",
+          "note": null,
+          "options": null,
+          "price": null,
+          "category": "snacks",
+          "allergens": [],
+          "dietary_tags": []
+        },
+        {
+          "name": "Seasoning rubs, prepackaged",
+          "note": null,
+          "options": null,
+          "price": null,
+          "category": "snacks",
+          "allergens": [],
+          "dietary_tags": []
+        },
+        {
+          "name": "Gift boxes",
+          "note": null,
+          "options": null,
+          "price": null,
+          "category": "snacks",
+          "allergens": [],
+          "dietary_tags": []
         }
       ]
     }
