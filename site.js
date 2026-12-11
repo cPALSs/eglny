@@ -608,11 +608,19 @@
               .join("")}</tbody>
           </table></div>`
       : "";
+    const dayOfBenefits = Array.isArray(dayOf?.benefits) ? dayOf.benefits : [];
+    const dayOfBenefitsHtml = dayOfBenefits.length
+      ? `<h3>${escapeHtml(dayOf.benefitsTitle ?? "Why volunteer")}</h3>
+            <ul class="volunteer-benefits">${dayOfBenefits
+              .map((b) => `<li>${b.label ? `<strong>${escapeHtml(b.label)}</strong> — ` : ""}${escapeHtml(b.text ?? "")}</li>`)
+              .join("")}</ul>`
+      : "";
     const dayOfHtml = dayOf
       ? `
           <section class="content-section ls-doc-section" id="day-of-help" data-doc-section>
             <h2>${escapeHtml(dayOf.title ?? "Day-of help")}</h2>
             <p>${escapeHtml(dayOf.body ?? "Registration is not yet available — come back later.")}</p>
+            ${dayOfBenefitsHtml}
             ${dayOfTableHtml}
             ${dayOfCta}
           </section>`
