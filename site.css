@@ -2750,6 +2750,12 @@ a.co-chair-name {
   color: var(--accent, var(--link));
 }
 
+/* Buttons inside prose keep their own text color (not the link accent). */
+.blog-prose a.ls-btn--primary,
+.blog-prose a.btn-primary {
+  color: var(--on-accent, #ffffff);
+}
+
 .blog-prose hr {
   margin: 2rem 0;
   border: 0;
