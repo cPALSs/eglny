@@ -969,6 +969,39 @@ body.ls-nav-open {
   margin-bottom: 0.75rem;
 }
 
+/* One-off tiers share one centered row (same pattern as elkgrovetoydrive.com). */
+.home-sponsors-2027 .ls-sponsor-supercard-row {
+  --ls-sponsor-grid-gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--ls-sponsor-grid-gap);
+  max-width: calc(4 * var(--ls-sponsor-min) + 3 * var(--ls-sponsor-grid-gap));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .home-sponsors-2027 .ls-sponsor-supercard-row {
+    --ls-sponsor-grid-gap: 1rem;
+  }
+}
+
+.home-sponsors-2027 .ls-sponsor-supercard {
+  flex: 0 1 var(--ls-sponsor-min);
+  width: var(--ls-sponsor-min);
+  max-width: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  margin: 0;
+}
+
+.home-sponsors-2027 .ls-sponsor-supercard .ls-sponsor-card {
+  width: 100%;
+  height: auto;
+}
+
 .home-build-cta > p:first-of-type {
   text-wrap: balance;
 }
@@ -1882,6 +1915,39 @@ a.co-chair-name {
 /* Year break (last 2027 tier → 2026 thank-you): match default section air above the hairline. */
 .ls-doc-main > .ls-sponsor-tier.ls-doc-section:has(+ .sponsorship-thank-you) {
   padding-bottom: 2.5rem;
+}
+
+/* /sponsorship/: one-off tiers share one row on the 4-col sponsor track, left-aligned. */
+.ls-doc-main .ls-sponsor-supercard-row {
+  --ls-sponsor-grid-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(100%, max(var(--ls-sponsor-min), calc((100% - 3 * var(--ls-sponsor-grid-gap)) / 4))),
+      1fr
+    )
+  );
+  gap: var(--ls-sponsor-grid-gap);
+}
+
+@media (min-width: 640px) {
+  .ls-doc-main .ls-sponsor-supercard-row {
+    --ls-sponsor-grid-gap: 1rem;
+  }
+}
+
+.ls-doc-main .ls-sponsor-supercard {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  min-width: 0;
+  margin: 0;
+}
+
+.ls-doc-main .ls-sponsor-supercard .ls-sponsor-card {
+  width: 100%;
+  height: auto;
 }
 
 .build-subnav {

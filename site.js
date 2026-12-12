@@ -1592,12 +1592,7 @@
     const gridClass = options.centerGrid
       ? "ls-sponsor-grid ls-sponsor-grid--center"
       : "ls-sponsor-grid";
-    return sortedTiers
-      .map((tier) => {
-        const tierId = `${idPrefix}${slugifyHeading(tier)}`;
-        const cards = byTier
-          .get(tier)
-          .map((s) => {
+    const renderCard = (s) => {
             const isCover = s.cardFit === "cover";
             const isBleed = isCover || s.cardBleed === true;
             const imgStyle = isCover
@@ -1630,11 +1625,47 @@
               return `<a class="${cardClass}" href="${escapeHtml(s.url)}" target="_blank" rel="noopener"${styleAttr}>${inner}</a>`;
             }
             return `<div class="${cardClass}"${styleAttr}>${inner}</div>`;
-          })
-          .join("");
-        return `<section class="${sectionClass}" id="${escapeHtml(tierId)}"${dataAttr}><h2 class="ls-sponsor-tier-heading">${escapeHtml(tier)}</h2><div class="${gridClass}">${cards}</div></section>`;
-      })
-      .join("");
+    };
+
+    const renderTierSection = (tier) => {
+      const tierId = `${idPrefix}${slugifyHeading(tier)}`;
+      const cards = byTier.get(tier).map(renderCard).join("");
+      return `<section class="${sectionClass}" id="${escapeHtml(tierId)}"${dataAttr}><h2 class="ls-sponsor-tier-heading">${escapeHtml(tier)}</h2><div class="${gridClass}">${cards}</div></section>`;
+    };
+
+    if (!options.groupSingleTiers) {
+      return sortedTiers.map(renderTierSection).join("");
+    }
+
+    // Same pattern as elkgrovetoydrive.com: consecutive single-sponsor tiers
+    // share one row of supercards (each keeps its tier heading above its card).
+    const blocks = [];
+    for (let i = 0; i < sortedTiers.length; ) {
+      if (byTier.get(sortedTiers[i]).length === 1) {
+        let j = i;
+        while (j < sortedTiers.length && byTier.get(sortedTiers[j]).length === 1) {
+          j += 1;
+        }
+        if (j - i >= 2) {
+          const supercards = sortedTiers
+            .slice(i, j)
+            .map((tier) => {
+              const tierId = `${idPrefix}${slugifyHeading(tier)}`;
+              const card = renderCard(byTier.get(tier)[0]);
+              return `<section class="ls-sponsor-supercard" id="${escapeHtml(tierId)}"><h2 class="ls-sponsor-tier-heading">${escapeHtml(tier)}</h2>${card}</section>`;
+            })
+            .join("");
+          blocks.push(
+            `<div class="${sectionClass} ls-sponsor-supercard-row">${supercards}</div>`,
+          );
+          i = j;
+          continue;
+        }
+      }
+      blocks.push(renderTierSection(sortedTiers[i]));
+      i += 1;
+    }
+    return blocks.join("");
   }
 
   /** Homepage thank-you block — same 2027 copy + tiers as /sponsorship/. */
@@ -1643,6 +1674,7 @@
       idPrefix: "home-2027-",
       docSections: false,
       centerGrid: true,
+      groupSingleTiers: true,
     });
     if (!tiersHtml) return "";
     const title = sponsorship?.thankYou2027Title ?? "2027 Festival Sponsors";
@@ -1685,15 +1717,18 @@
     const tiers2027Html = renderSponsorTierHtml(sponsors2027Data, {
       idPrefix: "2027-",
       centerGrid: false,
+      groupSingleTiers: true,
     });
     const tiers2026Html = renderSponsorTierHtml(sponsors2026Data, {
       idPrefix: "2026-",
       centerGrid: false,
+      groupSingleTiers: true,
     });
     const tiers2025Html = sponsors2025Data
       ? renderSponsorTierHtml(sponsors2025Data, {
           idPrefix: "2025-",
           centerGrid: false,
+      groupSingleTiers: true,
         })
       : "";
 
