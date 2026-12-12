@@ -162,6 +162,9 @@
             "tasks": "Info booth through last guests (~7 PM); then tear down tables, chairs, and décor for load-out. Sun strike is usually the heavier leave-behind."
           }
         ],
+        "weatherNote": "Weather: shifts may be canceled for weather. If yours is, we'll email and text you.",
+        "weatherHref": "/weather/",
+        "weatherLinkLabel": "Festival weather status and policy",
         "ctaLabel": "Sign up for interest",
         "ctaHref": "https://app.buglevolunteers.com/registration?id=d0f3bb0b-d6b4-468c-809f-7011866f5222"
       },

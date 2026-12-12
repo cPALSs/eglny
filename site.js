@@ -616,6 +616,13 @@
               .map((b) => `<li>${b.label ? `<strong>${escapeHtml(b.label)}</strong> — ` : ""}${escapeHtml(b.text ?? "")}</li>`)
               .join("")}</ul>`
       : "";
+    const dayOfWeatherHtml = dayOf?.weatherNote
+      ? `<p class="volunteer-weather-note">${escapeHtml(dayOf.weatherNote)}${
+          dayOf.weatherHref
+            ? ` <a href="${escapeHtml(dayOf.weatherHref)}">${escapeHtml(dayOf.weatherLinkLabel ?? "Weather policy")}</a>.`
+            : ""
+        }</p>`
+      : "";
     const dayOfHtml = dayOf
       ? `
           <section class="content-section ls-doc-section" id="day-of-help" data-doc-section>
@@ -623,6 +630,7 @@
             <p>${escapeHtml(dayOf.body ?? "Registration is not yet available — come back later.")}</p>
             ${dayOfBenefitsHtml}
             ${dayOfTableHtml}
+            ${dayOfWeatherHtml}
             ${dayOfCta}
           </section>`
       : "";
