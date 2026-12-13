@@ -14,7 +14,7 @@
 
 Logotype art uses **Colo Pro** + **Hemgjord Lettering** baked into the PNG. Do **not** ship those as webfonts. Live UI copy uses Metropolis only.
 
-Source masters: `Programs/Lunar New Year/2027/Marketing Assets/` (`EGLNY 2027 Symbol - High contrast - Square crop.png` for nav, `EGLNY 2027 Symbol - Square.png`, `EGLNY 2027 Logotype.svg`, `EGLNY 2027 Logo*.png`, `Background by Amber Lua.png`, `Golden Goat 01.png`).
+Source masters: `Programs/Lunar New Year/2027/Marketing Assets/` (`EGLNY 2027 Symbol - High contrast - Square crop.png` for nav, `EGLNY 2027 Symbol - Square.png`, `2027 LNY Logotype.svg`, `EGLNY 2027 Logo*.png`, `Background by Amber Lua.png`, `Golden Goat 01.png`).
 
 ## Fonts (`fonts/`)
 

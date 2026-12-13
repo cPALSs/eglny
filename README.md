@@ -54,7 +54,7 @@ Legacy redirects (via `clean-urls.js`): `/team.html` → `/team/`, `/about.html`
 
 ### Blog
 
-Source markdown lives in [`Operations/Festival Network/shared/content/blog/`](../../Festival%20Network/shared/content/blog/). Rebuild after editing:
+Source markdown lives in [`Operations/Festival Network/shared/content/blog/`](../../../../cPALSs/Operations/Festival%20Network/shared/content/blog/). Rebuild after editing:
 
 ```bash
 node "Operations/Festival Network/scripts/build-festival-site-blog.mjs" --site eglny
@@ -113,7 +113,7 @@ cd Sites/eglny
 git add -A && git commit -m "Update site" && git push
 ```
 
-See [`Sites/README.md`](../README.md).
+See [`Sites/README.md`](../../../../cPALSs/Operations/Sites/README.md).
 
 ## SEO
 

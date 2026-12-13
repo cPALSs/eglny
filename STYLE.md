@@ -115,7 +115,7 @@ Path-finder controls that only scroll the page (e.g. Custom Zones DIY / Help) ar
 
 ## Sponsor logo cards (homepage + `/sponsorship/`)
 
-Shared tokens on `.sponsor-card` (see `site.css` `:root`). Agent workflow for Magick trim/plates, flier compositing, Gray-smush/SVG pitfalls: skill [`festival-sponsor-logos`](../../../.cursor/skills/festival-sponsor-logos/SKILL.md).
+Shared tokens on `.sponsor-card` (see `site.css` `:root`). Agent workflow for Magick trim/plates, flier compositing, Gray-smush/SVG pitfalls: skill [`festival-sponsor-logos`](../../../../cPALSs/.cursor/skills/festival-sponsor-logos/SKILL.md).
 
 | Rule | Token / behavior |
 |------|------------------|
