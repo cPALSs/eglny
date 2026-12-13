@@ -786,7 +786,7 @@ function build(labels) {
     zoom: { scale: 1, tx: 0, ty: 0 },
     session: null
   };
-  parts.close.addEventListener("click", () => dialog.close());
+  parts.close.addEventListener("click", () => requestClose(parts));
   parts.prev.addEventListener("click", () => step(parts, -1));
   parts.next.addEventListener("click", () => step(parts, 1));
   parts.zoomIn.addEventListener("click", () => setZoom(parts, parts.zoom.scale + 0.5));
@@ -887,7 +887,11 @@ function build(labels) {
     { passive: false }
   );
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target === parts.stage) dialog.close();
+    if (event.target === dialog || event.target === parts.stage) requestClose(parts);
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    requestClose(parts);
   });
   dialog.addEventListener("keydown", (event) => {
     if (event.target.closest?.("video, iframe")) return;
@@ -917,6 +921,7 @@ function ensure(labels) {
     return ui;
   }
   ui = build(labels);
+  applyLabels(ui, labels);
   return ui;
 }
 function applyLabels(parts, labels) {
@@ -1010,6 +1015,8 @@ function step(parts, delta) {
   render(parts);
 }
 function onClose(parts) {
+  showThumb(parts);
+  parts.closing = false;
   stopMedia(parts);
   resetZoom(parts);
   document.documentElement.classList.remove("ls-lightbox-open");
@@ -1034,11 +1041,187 @@ function openLightbox(items, index = 0, options = {}) {
   };
   render(parts);
   document.documentElement.classList.add("ls-lightbox-open");
-  if (!parts.dialog.open) parts.dialog.showModal();
+  const wasOpen = parts.dialog.open;
+  if (!wasOpen) parts.dialog.showModal();
   parts.close.focus({ preventScroll: true });
+  if (!wasOpen) zoomIn(parts);
 }
 function closeLightbox() {
-  if (ui?.dialog.open) ui.dialog.close();
+  if (ui?.dialog.open) requestClose(ui);
+}
+var ZOOM_MS = 280;
+var FADE_MS = 160;
+var LOAD_WAIT_MS = 450;
+var ZOOM_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+function reducedMotion() {
+  return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+}
+function thumbFor(trigger) {
+  const img = trigger?.querySelector?.("img");
+  if (!img || !img.isConnected) return null;
+  const rect = img.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  if (rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > window.innerWidth) return null;
+  let radius = 0;
+  for (let el = img; el && el !== trigger.parentElement; el = el.parentElement) {
+    const raw = getComputedStyle(el).borderTopLeftRadius;
+    const px = raw.endsWith("%") ? parseFloat(raw) / 100 * el.getBoundingClientRect().width : parseFloat(raw) || 0;
+    if (px) {
+      radius = px;
+      break;
+    }
+  }
+  const cs = getComputedStyle(img);
+  const l = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0);
+  const r = (parseFloat(cs.borderRightWidth) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const t = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.paddingTop) || 0);
+  const bt = (parseFloat(cs.borderBottomWidth) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  const box = { left: rect.left + l, top: rect.top + t, width: Math.max(1, rect.width - l - r), height: Math.max(1, rect.height - t - bt) };
+  return { img, rect: box, radius: Math.max(0, radius - Math.max(l, t)) };
+}
+function chromeOf(parts) {
+  return [parts.dialog.querySelector(".ls-lightbox-top"), parts.dialog.querySelector(".ls-lightbox-bar"), parts.prev, parts.next].filter(Boolean);
+}
+function fade(parts, from, to, ms) {
+  const opts = { duration: ms, easing: "ease-out", fill: "both" };
+  const anims = [];
+  try {
+    anims.push(parts.dialog.animate({ opacity: [from, to] }, { ...opts, pseudoElement: "::backdrop" }));
+  } catch {
+  }
+  for (const el of [...chromeOf(parts), parts.stage]) anims.push(el.animate({ opacity: [from, to] }, opts));
+  return anims;
+}
+function fadeChrome(parts, from, to, ms) {
+  const opts = { duration: ms, easing: "ease-out", fill: "both" };
+  const anims = [];
+  try {
+    anims.push(parts.dialog.animate({ opacity: [from, to] }, { ...opts, pseudoElement: "::backdrop" }));
+  } catch {
+  }
+  for (const el of chromeOf(parts)) anims.push(el.animate({ opacity: [from, to] }, opts));
+  return anims;
+}
+function clearAnims(list) {
+  for (const a of list || []) a.cancel();
+}
+function flipKeyframes(parts, thumb) {
+  const img = parts.img;
+  const to = img.getBoundingClientRect();
+  if (!to.width || !to.height) return null;
+  const s = Math.max(thumb.rect.width / to.width, thumb.rect.height / to.height);
+  const ix = Math.max(0, (to.width - thumb.rect.width / s) / 2);
+  const iy = Math.max(0, (to.height - thumb.rect.height / s) / 2);
+  const dx = thumb.rect.left + thumb.rect.width / 2 - (to.left + to.width / 2);
+  const dy = thumb.rect.top + thumb.rect.height / 2 - (to.top + to.height / 2);
+  const endRadius = parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0;
+  return [
+    { transform: `translate(${dx}px, ${dy}px) scale(${s})`, clipPath: `inset(${iy}px ${ix}px round ${thumb.radius / s}px)` },
+    { transform: "translate(0px, 0px) scale(1)", clipPath: `inset(0px 0px round ${endRadius}px)` }
+  ];
+}
+function hideThumb(parts, thumb) {
+  showThumb(parts);
+  thumb.img.style.visibility = "hidden";
+  parts.hiddenThumb = thumb.img;
+}
+function showThumb(parts) {
+  if (parts.hiddenThumb) parts.hiddenThumb.style.visibility = "";
+  parts.hiddenThumb = null;
+}
+function whenLoaded(img, ms) {
+  if (img.complete && img.naturalWidth) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const done = (ok) => {
+      clearTimeout(timer);
+      img.removeEventListener("load", onLoad);
+      img.removeEventListener("error", onErr);
+      resolve(ok);
+    };
+    const onLoad = () => done(true);
+    const onErr = () => done(false);
+    const timer = setTimeout(() => done(false), ms);
+    img.addEventListener("load", onLoad);
+    img.addEventListener("error", onErr);
+  });
+}
+async function zoomIn(parts) {
+  const session = parts.session;
+  if (!session) return;
+  if (reducedMotion()) {
+    parts.anims = fade(parts, 0, 1, FADE_MS);
+    return;
+  }
+  const thumb = parts.img.hidden ? null : thumbFor(session.trigger);
+  if (!thumb) {
+    parts.anims = fade(parts, 0, 1, FADE_MS);
+    return;
+  }
+  parts.img.style.visibility = "hidden";
+  hideThumb(parts, thumb);
+  parts.anims = fadeChrome(parts, 0, 1, ZOOM_MS);
+  const loaded = await whenLoaded(parts.img, LOAD_WAIT_MS);
+  if (parts.session !== session) return;
+  parts.img.style.visibility = "";
+  const frames = loaded ? flipKeyframes(parts, thumb) : null;
+  if (!frames) {
+    showThumb(parts);
+    parts.anims.push(parts.stage.animate({ opacity: [0, 1] }, { duration: FADE_MS, easing: "ease-out" }));
+    return;
+  }
+  const prevTransition = parts.img.style.transition;
+  parts.img.style.transition = "none";
+  const anim = parts.img.animate(frames, { duration: ZOOM_MS, easing: ZOOM_EASE });
+  parts.anims.push(anim);
+  anim.finished.catch(() => {
+  }).finally(() => {
+    parts.img.style.transition = prevTransition;
+    if (parts.session === session && !parts.closing) showThumb(parts);
+  });
+}
+function requestClose(parts) {
+  const dialog = parts.dialog;
+  if (!dialog.open || parts.closing) return;
+  parts.closing = true;
+  clearAnims(parts.anims);
+  const finish = () => {
+    clearAnims(parts.anims);
+    parts.anims = null;
+    if (dialog.open) dialog.close();
+  };
+  if (reducedMotion()) {
+    parts.anims = fade(parts, 1, 0, FADE_MS);
+    setTimeout(finish, FADE_MS);
+    return;
+  }
+  const thumb = parts.img.hidden || parts.zoom.scale !== 1 ? null : thumbFor(parts.session?.trigger);
+  const frames = thumb && parts.img.naturalWidth ? flipKeyframes(parts, thumb) : null;
+  if (!frames) {
+    parts.anims = fade(parts, 1, 0, FADE_MS);
+    setTimeout(finish, FADE_MS);
+    return;
+  }
+  hideThumb(parts, thumb);
+  parts.img.style.transition = "none";
+  parts.anims = fadeChrome(parts, 1, 0, ZOOM_MS);
+  const anim = parts.img.animate([...frames].reverse(), { duration: ZOOM_MS, easing: ZOOM_EASE, fill: "forwards" });
+  parts.anims.push(anim);
+  anim.finished.catch(() => {
+  }).finally(() => {
+    parts.img.style.transition = "";
+    finish();
+  });
+}
+var prefetched = /* @__PURE__ */ new Set();
+function prefetch(event, root) {
+  const trigger = event.target.closest?.("[data-ls-lightbox]");
+  if (!trigger || !root.contains(trigger)) return;
+  const item = itemFromTrigger(trigger);
+  if (!item?.src || item.video || item.youtube || prefetched.has(item.src)) return;
+  prefetched.add(item.src);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = item.src;
 }
 function itemFromTrigger(trigger) {
   const ds = trigger.dataset;
@@ -1084,6 +1267,9 @@ function initLightbox(root = document, options = {}) {
   if (bound.has(root)) return;
   bound.add(root);
   root.addEventListener("click", (event) => onTriggerClick(event, root));
+  for (const type of ["pointerover", "focusin", "touchstart"]) {
+    root.addEventListener(type, (event) => prefetch(event, root), { passive: true });
+  }
 }
 
 // src/experimental/flier/flier.js

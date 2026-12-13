@@ -434,7 +434,7 @@
   .ls-field-label {
     display: block;
     font-family: var(--ls-font-body);
-    font-size: 0.875rem;
+    font-size: var(--ls-field-label-size, 0.875rem);
     font-weight: 600;
     line-height: 1.3;
     color: var(--ls-foreground);
@@ -510,6 +510,9 @@
   .ls-field-textarea[aria-invalid=true] {
     border-color: var(--ls-destructive);
   }
+  .ls-field:has(> .ls-field-hint, > .ls-field-error) {
+    margin-bottom: 1.5rem;
+  }
   .ls-field-hint {
     margin: 0;
     font-size: 0.82rem;
@@ -528,6 +531,61 @@
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
     gap: 0.85rem;
     align-items: start;
+  }
+  .ls-fieldset {
+    min-width: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+  .ls-fieldset-legend {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 0.35rem;
+    font-family: var(--ls-font-body);
+    font-size: var(--ls-field-label-size, 0.875rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ls-foreground);
+  }
+  .ls-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .ls-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0;
+    font-family: var(--ls-font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ls-foreground);
+    cursor: pointer;
+  }
+  .ls-choice :where(input[type=radio], input[type=checkbox]) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: calc((1.4em - 1rem) / 2) 0 0;
+    accent-color: var(--ls-primary);
+    cursor: inherit;
+  }
+  .ls-choice:has(:disabled) {
+    color: var(--ls-muted-foreground);
+    cursor: not-allowed;
+  }
+  .ls-fieldset > .ls-field-hint,
+  .ls-fieldset > .ls-field-error {
+    margin-top: 0.35rem;
+  }
+  .ls-form-rule {
+    margin: 1.25rem 0;
+    border: 0;
+    border-top: 1px solid var(--ls-border);
   }
 }
 
@@ -2782,6 +2840,59 @@
     .ls-lightbox-next {
       right: 0.5rem;
     }
+  }
+  .ls-lightbox-thumb {
+    position: relative;
+    display: block;
+    border-radius: var(--ls-radius-sm);
+    cursor: zoom-in;
+  }
+  .ls-lightbox-thumb--round {
+    border-radius: 50%;
+  }
+  .ls-lightbox-thumb > img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--ls-border);
+    border-radius: inherit;
+    background: var(--ls-muted);
+  }
+  .ls-lightbox-chip {
+    --ls-lightbox-chip-size: 1.75rem;
+    --ls-lightbox-chip-inset: -0.4rem;
+    position: absolute;
+    right: var(--ls-lightbox-chip-inset);
+    bottom: var(--ls-lightbox-chip-inset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ls-lightbox-chip-size);
+    height: var(--ls-lightbox-chip-size);
+    border: 1px solid var(--ls-border);
+    border-radius: 50%;
+    background: var(--ls-background);
+    color: var(--ls-muted-foreground);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--ls-foreground) 18%, transparent);
+    pointer-events: none;
+  }
+  .ls-lightbox-thumb--round > .ls-lightbox-chip {
+    --ls-lightbox-chip-inset: 0.1rem;
+  }
+  .ls-lightbox-chip svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .ls-lightbox-thumb:hover > .ls-lightbox-chip,
+  .ls-lightbox-thumb:focus-visible > .ls-lightbox-chip {
+    color: var(--ls-foreground);
+    border-color: color-mix(in srgb, var(--ls-foreground) 35%, transparent);
+  }
+  .ls-lightbox-thumb:focus-visible {
+    outline: 2px solid var(--ls-ring);
+    outline-offset: 2px;
   }
 }
 
