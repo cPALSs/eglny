@@ -761,6 +761,11 @@ body.ls-nav-open {
   line-height: 1.35;
 }
 
+/* Expanded lines line up with the fee above, not indented past the caret. */
+.inventory-fee-details > .ls-collapsible-body {
+  padding-inline-start: 0;
+}
+
 .inventory-fee-details-toggle > span:not(.ls-collapsible-caret) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
