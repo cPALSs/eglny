@@ -2383,7 +2383,8 @@ a.co-chair-name {
 .season-event-item {
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--border);
-  line-height: 1.5;
+  /* Compact lines inside each data point; clear gaps between them (Bao 12/13). */
+  line-height: 1.3;
 }
 
 .season-event-item:first-child {
@@ -2417,7 +2418,7 @@ a.co-chair-name {
 .season-event-dates {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.45rem;
 }
 
 .season-event-title {
@@ -2427,12 +2428,12 @@ a.co-chair-name {
 .season-event-location {
   display: block;
   color: var(--muted);
-  margin-top: 0.15rem;
+  margin-top: 0.45rem;
 }
 
 .season-event-links {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.45rem;
   font-size: 0.92rem;
 }
 
@@ -2454,10 +2455,121 @@ a.co-chair-name {
   text-decoration: underline;
 }
 
-.season-event-capstone .season-event-dates,
-.season-event-capstone .season-event-title {
-  font-weight: 700;
+/* Our own festival: same weight as other rows, set off by double rules. */
+.season-event-item.season-event-capstone {
+  position: relative;
+  margin-top: -1px;
+  padding-block: 1rem;
+  border-top: 3px double color-mix(in srgb, var(--accent) 55%, transparent);
+  border-bottom: 3px double color-mix(in srgb, var(--accent) 55%, transparent);
 }
+
+/* Hours: same line as the date on desktop; own line, tight under it, on phones. */
+.season-event-time::before {
+  content: " · ";
+}
+
+@media (max-width: 639px) {
+  .season-event-time {
+    display: block;
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+
+  .season-event-time::before {
+    content: none;
+  }
+}
+
+.season-event-place,
+.season-event-address {
+  display: block;
+}
+
+/* Street line matches the host size (Bao 12/13). */
+.season-event-address {
+  font-size: 0.9em;
+}
+
+.season-event-host {
+  font-size: 0.9em;
+}
+
+.season-event-host::before {
+  content: " · ";
+}
+
+@media (max-width: 639px) {
+  .season-event-host {
+    display: block;
+    margin-top: 0;
+    line-height: 1.25;
+  }
+
+  .season-event-host::before {
+    content: none;
+  }
+}
+
+/* Row with a flier: text left, tap-to-enlarge thumbnail right (lightbox). */
+.season-event-item--flier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.season-event-flier {
+  position: relative;
+  display: block;
+  align-self: start;
+  width: 3.8rem;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+/* 4:5 frame: blurred copy fills the box, the flier sits whole on top. */
+.season-event-flier::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: var(--flier-bg) center / cover no-repeat;
+  filter: blur(10px) saturate(1.1);
+  opacity: 0.85;
+}
+
+.season-event-flier img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Phones: bigger thumb, tucked toward the right edge. */
+@media (max-width: 639px) {
+  .season-event-item--flier {
+    gap: 0.6rem;
+  }
+
+  .season-event-flier {
+    width: 5.25rem;
+    margin-right: -0.5rem;
+  }
+}
+
+.season-event-flier:hover,
+.season-event-flier:focus-visible {
+  border-color: var(--accent);
+}
+
+
 
 /* Lane headings stay; no hairline between Civic / Temple / College / High school. */
 .ls-doc-main > .resources-lion-groups.ls-doc-section + .resources-lion-groups.ls-doc-section,

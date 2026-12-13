@@ -1069,6 +1069,43 @@
     return `<span class="season-event-links">${parts.join(" · ")}</span>`;
   }
 
+  /**
+   * Split a season `dates` stamp into a date line and an hours line for display.
+   * Same-month ranges compress to "Feb 13–14, 2027" (Bao 2026-12-13); single days keep the weekday.
+   */
+  function splitSeasonDates(raw) {
+    let text = String(raw || "").trim();
+    let gloss = "";
+    const glossMatch = text.match(/\s*(\([^)]*\))\s*$/);
+    if (glossMatch) {
+      gloss = glossMatch[1];
+      text = text.slice(0, glossMatch.index).trim();
+    }
+    const day = "([A-Z][a-z]{2}), ([A-Z][a-z]{2}) (\\d{1,2}), (\\d{4})";
+    const m = text.match(new RegExp(`^${day}(?:\\s*[–-]\\s*${day})?\\s*(?:·\\s*)?(.*)$`));
+    if (!m) return { date: text, time: "", gloss };
+    const [, wd1, mon1, d1, y1, wd2, mon2, d2, y2, rest] = m;
+    let date;
+    if (!wd2) date = `${wd1}, ${mon1} ${d1}, ${y1}`;
+    else if (mon1 === mon2 && y1 === y2) date = `${mon1} ${d1}–${d2}, ${y1}`;
+    else if (y1 === y2) date = `${mon1} ${d1} – ${mon2} ${d2}, ${y1}`;
+    else date = `${mon1} ${d1}, ${y1} – ${mon2} ${d2}, ${y2}`;
+    const time = (rest || "").trim().replace(/\s*-\s*/g, "–");
+    return { date, time, gloss };
+  }
+
+  /**
+   * Place name on one line; street address + city on the next (no state/zip). Bao 2026-12-13.
+   * Splits only when the part after " — " / " - " starts with a street number.
+   */
+  function renderSeasonLocation(raw) {
+    const text = String(raw || "").trim();
+    const m = text.match(/^(.*?)\s+[—–-]\s+(\d.*)$/);
+    if (!m) return escapeHtml(text);
+    const address = m[2].replace(/,?\s*(CA|California)\b\.?(\s*\d{5}(-\d{4})?)?\s*$/i, "").replace(/,?\s*\d{5}(-\d{4})?\s*$/, "").trim();
+    return `<span class="season-event-place">${escapeHtml(m[1])}</span><span class="season-event-address">${escapeHtml(address)}</span>`;
+  }
+
   function renderSeasonEventItem(event) {
     const certainty = seasonEventCertainty(event);
     const soft =
@@ -1081,12 +1118,23 @@
     const nameHtml = event.href
       ? `<a href="${escapeHtml(event.href)}"${externalLinkAttrs(event.href)}>${escapeHtml(event.name)}</a>`
       : escapeHtml(event.name);
-    const hostPart = event.host ? ` · ${escapeHtml(event.host)}` : "";
-    return `<li class="season-event-item${capstoneClass}${softClass}${certaintyClass}" data-certainty="${certainty}">
-      <span class="season-event-dates">${escapeHtml(event.dates)}</span>
-      <span class="season-event-title">${nameHtml}${hostPart}</span>
-      <span class="season-event-location">${escapeHtml(event.location)}</span>
-      ${renderSeasonEventLinks(event)}
+    const hostPart = event.host
+      ? `<span class="season-event-host">${escapeHtml(event.host)}</span>`
+      : "";
+    const when = splitSeasonDates(event.dates);
+    const flier = event.flier && event.flier.src ? event.flier : null;
+    const flierClass = flier ? " season-event-item--flier" : "";
+    const flierHtml = flier
+      ? `<button type="button" class="season-event-flier" style="--flier-bg: url('${escapeHtml(flier.thumb || flier.src)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(flier.src)}" data-ls-lightbox-alt="${escapeHtml(flier.alt || event.name)}" aria-label="View flier: ${escapeHtml(event.name)}"><img src="${escapeHtml(flier.thumb || flier.src)}" alt="" loading="lazy" decoding="async"></button>`
+      : "";
+    return `<li class="season-event-item${capstoneClass}${softClass}${certaintyClass}${flierClass}" data-certainty="${certainty}">
+      <div class="season-event-body">
+        <span class="season-event-dates">${escapeHtml(when.date)}${when.gloss ? ` ${escapeHtml(when.gloss)}` : ""}${when.time ? `<span class="season-event-time">${escapeHtml(when.time)}</span>` : ""}</span>
+        <span class="season-event-title">${nameHtml}${hostPart}</span>
+        <span class="season-event-location">${renderSeasonLocation(event.location)}</span>
+        ${renderSeasonEventLinks(event)}
+      </div>
+      ${flierHtml}
     </li>`;
   }
 

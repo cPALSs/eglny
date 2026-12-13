@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T16:22:01.535Z",
+  "generatedAt": "2026-12-13T11:21:52.891Z",
   "source": "community-graph",
   "seasonKind": "lny",
   "seasonYear": "2027",
@@ -18,16 +18,30 @@
       "dates": "Sat, Jan 30, 2027 (tentative)",
       "name": "Lunar New Year Celebration",
       "host": "The Creative Space",
-      "location": "Old Town Plaza, Elk Grove",
+      "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
       "href": "https://www.thecreativespacesac.com/events",
       "certainty": "tentative"
+    },
+    {
+      "eventId": "vietnamese-martyrs-tet",
+      "dates": "Sat, Jan 30, 2027 7-11 PM",
+      "name": "Hội Chợ Xuân 2027",
+      "host": "Vietnamese Martyrs Parish",
+      "location": "Vietnamese Martyrs Parish — 8181 Florin Rd, Sacramento",
+      "href": "https://www.facebook.com/permalink.php?story_fbid=pfbid0jziYBL3bNHzcffwumNa1SL9Cao49zRRTPi8LuLaQUrGi3rAGKVkHZTdnkJV1UYBzl&id=100064720656670",
+      "certainty": "confirmed",
+      "flier": {
+        "src": "/assets/season/vietnamese-martyrs-tet-2027.jpg",
+        "thumb": "/assets/season/vietnamese-martyrs-tet-2027-thumb.jpg",
+        "alt": "Vietnamese Martyrs Parish Hội Chợ Xuân 2027 flier: Saturday, January 30, 2027, 7–11 PM, 8181 Florin Road, Sacramento"
+      }
     },
     {
       "eventId": "ca-is-my-home-lny",
       "dates": "Sun, Jan 31, 2027",
       "name": "Lunar New Year Market Fair",
       "host": "California Is My Home",
-      "location": "District56 - 8230 Civic Center Dr, Elk Grove",
+      "location": "District 56 — 8230 Civic Center Dr, Elk Grove",
       "href": "https://www.caismyhome.com/",
       "certainty": "confirmed",
       "links": [
@@ -42,10 +56,15 @@
       "dates": "Sat, Feb 13, 2027 – Sun, Feb 14, 2027 · 11 AM–7 PM",
       "name": "Elk Grove Lunar New Year Tết",
       "host": "cPALSs / VACOS / NVCC",
-      "location": "Elk Grove Park, Elk Grove",
+      "location": "Elk Grove Park — 9950 Elk Grove-Florin Rd, Elk Grove",
       "href": "/",
       "certainty": "confirmed",
-      "capstone": true
+      "capstone": true,
+      "flier": {
+        "src": "/assets/hero/save-the-date-2027.jpg",
+        "thumb": "/assets/season/eglny-2027-thumb.jpg",
+        "alt": "Elk Grove Lunar New Year Tết 2027 save-the-date flier: February 13–14, 2027, Elk Grove Regional Park, free admission"
+      }
     }
   ],
   "seasons": [
@@ -68,16 +87,30 @@
           "dates": "Sat, Jan 30, 2027 (tentative)",
           "name": "Lunar New Year Celebration",
           "host": "The Creative Space",
-          "location": "Old Town Plaza, Elk Grove",
+          "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
           "href": "https://www.thecreativespacesac.com/events",
           "certainty": "tentative"
+        },
+        {
+          "eventId": "vietnamese-martyrs-tet",
+          "dates": "Sat, Jan 30, 2027 7-11 PM",
+          "name": "Hội Chợ Xuân 2027",
+          "host": "Vietnamese Martyrs Parish",
+          "location": "Vietnamese Martyrs Parish — 8181 Florin Rd, Sacramento",
+          "href": "https://www.facebook.com/permalink.php?story_fbid=pfbid0jziYBL3bNHzcffwumNa1SL9Cao49zRRTPi8LuLaQUrGi3rAGKVkHZTdnkJV1UYBzl&id=100064720656670",
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/vietnamese-martyrs-tet-2027.jpg",
+            "thumb": "/assets/season/vietnamese-martyrs-tet-2027-thumb.jpg",
+            "alt": "Vietnamese Martyrs Parish Hội Chợ Xuân 2027 flier: Saturday, January 30, 2027, 7–11 PM, 8181 Florin Road, Sacramento"
+          }
         },
         {
           "eventId": "ca-is-my-home-lny",
           "dates": "Sun, Jan 31, 2027",
           "name": "Lunar New Year Market Fair",
           "host": "California Is My Home",
-          "location": "District56 - 8230 Civic Center Dr, Elk Grove",
+          "location": "District 56 — 8230 Civic Center Dr, Elk Grove",
           "href": "https://www.caismyhome.com/",
           "certainty": "confirmed",
           "links": [
@@ -92,10 +125,15 @@
           "dates": "Sat, Feb 13, 2027 – Sun, Feb 14, 2027 · 11 AM–7 PM",
           "name": "Elk Grove Lunar New Year Tết",
           "host": "cPALSs / VACOS / NVCC",
-          "location": "Elk Grove Park, Elk Grove",
+          "location": "Elk Grove Park — 9950 Elk Grove-Florin Rd, Elk Grove",
           "href": "/",
           "certainty": "confirmed",
-          "capstone": true
+          "capstone": true,
+          "flier": {
+            "src": "/assets/hero/save-the-date-2027.jpg",
+            "thumb": "/assets/season/eglny-2027-thumb.jpg",
+            "alt": "Elk Grove Lunar New Year Tết 2027 save-the-date flier: February 13–14, 2027, Elk Grove Regional Park, free admission"
+          }
         }
       ]
     },
@@ -109,7 +147,7 @@
           "dates": "Sat, Jan 24, 2026",
           "name": "Sacramento Iu Mien New Year",
           "host": "Iu Mien community (Sacramento)",
-          "location": "Rice Bowl Restaurant, Sacramento",
+          "location": "Rice Bowl Restaurant — 2378 Florin Rd, Sacramento",
           "href": "https://www.unitediumien.org/",
           "certainty": "confirmed"
         },
@@ -118,7 +156,7 @@
           "dates": "Fri, Feb 6, 2026",
           "name": "ARI Lunar New Year Celebration",
           "host": "Asian Resources, Inc. (ARI)",
-          "location": "ARI Headquarters, Sacramento",
+          "location": "Asian Resources, Inc. — 6270 Elder Creek Rd, Sacramento",
           "href": "https://www.arisacramento.org/",
           "certainty": "confirmed"
         },
@@ -127,7 +165,7 @@
           "dates": "Sat, Feb 7, 2026",
           "name": "Chinese New Year Gala & Carnival",
           "host": "Chinese New Year Culture Association (CNYCA)",
-          "location": "Luther Burbank High School, Sacramento",
+          "location": "Luther Burbank High School — 3500 Florin Rd, Sacramento",
           "href": "http://www.cnyca.net/php/",
           "certainty": "confirmed"
         },
@@ -136,7 +174,7 @@
           "dates": "Sat, Feb 7, 2026",
           "name": "Lunar New Year Celebration",
           "host": "The Creative Space",
-          "location": "Old Town Plaza, Elk Grove",
+          "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
           "href": "https://www.thecreativespacesac.com/events",
           "certainty": "confirmed"
         },
@@ -145,7 +183,7 @@
           "dates": "Sat, Feb 7, 2026",
           "name": "Lunar New Year Celebration",
           "host": "Arden Fair + Sacramento Asian Pacific Chamber of Commerce",
-          "location": "Arden Fair (mall), Sacramento",
+          "location": "Arden Fair — 1689 Arden Wy, Sacramento",
           "href": "https://sacasiancc.org/event/arden-fair-x-sacasian-chamber-lunar-new-year-celebration/",
           "certainty": "confirmed"
         },
@@ -154,7 +192,7 @@
           "dates": "Sat, Feb 14, 2026",
           "name": "Lunar New Year Market Fair",
           "host": "California Is My Home",
-          "location": "District56 - 8230 Civic Center Dr, Elk Grove",
+          "location": "District 56 — 8230 Civic Center Dr, Elk Grove",
           "href": "https://www.caismyhome.com/",
           "certainty": "confirmed"
         },
@@ -172,7 +210,7 @@
           "dates": "Sat, Feb 14, 2026",
           "name": "설날 Lunar New Year Festival",
           "host": "Korean School of Sacramento",
-          "location": "Korean School of Sacramento — 3641 South Port Dr",
+          "location": "Korean School of Sacramento — 3641 South Port Dr, Sacramento",
           "href": "https://koreanschoolsc.com/",
           "certainty": "confirmed"
         },
@@ -181,7 +219,7 @@
           "dates": "Sat, Feb 14, 2026 – Sun, Feb 15, 2026 11 AM-7 PM",
           "name": "Elk Grove Lunar New Year Tết",
           "host": "cPALSs / VACOS / NVCC",
-          "location": "Elk Grove Park, Elk Grove",
+          "location": "Elk Grove Park — 9950 Elk Grove-Florin Rd, Elk Grove",
           "href": "https://sites.google.com/elkgrovelunarnewyear.com/www/home",
           "certainty": "confirmed",
           "capstone": true
@@ -191,7 +229,7 @@
           "dates": "Sat, Feb 14, 2026 noon-4 PM",
           "name": "Chinese New Year Celebration",
           "host": "Locke Foundation / State Parks partners",
-          "location": "Locke Boarding House Museum State Park",
+          "location": "Locke Boarding House Museum — 13916 Main St, Locke",
           "href": "https://www.locke-foundation.org/",
           "certainty": "confirmed"
         },
@@ -200,7 +238,7 @@
           "dates": "Sat, Feb 14, 2026 7-11 PM",
           "name": "Hội Chợ Tết Mừng Xuân",
           "host": "Vietnamese Martyrs Church",
-          "location": "Vietnamese Martyrs Church, Sacramento",
+          "location": "Vietnamese Martyrs Parish — 8181 Florin Rd, Sacramento",
           "href": "https://www.scd.org/parish/vietnamese-martyrs-parish-sacramento",
           "certainty": "confirmed"
         },
@@ -209,7 +247,7 @@
           "dates": "Sun, Feb 15, 2026 10 AM-2 PM",
           "name": "Lunar New Year Celebration (Fairytale Town)",
           "host": "Fairytale Town",
-          "location": "Fairytale Town - William Land Park, Sacramento",
+          "location": "Fairytale Town — 3901 Land Park Dr, Sacramento",
           "href": "https://www.fairytaletown.org/calendar/lunar-new-year-2/",
           "certainty": "confirmed"
         },
@@ -218,7 +256,7 @@
           "dates": "Fri, Feb 20, 2026",
           "name": "Tết Dinner Dance (Rice Bowl)",
           "host": "Community organizers (Rice Bowl Restaurant host)",
-          "location": "Rice Bowl Restaurant, Sacramento",
+          "location": "Rice Bowl Restaurant — 2378 Florin Rd, Sacramento",
           "href": "https://ricebowlrestaurant.us/",
           "certainty": "confirmed"
         },
@@ -227,7 +265,7 @@
           "dates": "Sat, Feb 21, 2026 3:00 PM",
           "name": "Lunar New Year Lion Dance (Rooftop Macarons)",
           "host": "Rooftop Macarons",
-          "location": "Rooftop Macarons, Sacramento",
+          "location": "Rooftop Macarons — 8876 Vintage Park Dr, Sacramento",
           "href": "https://www.instagram.com/p/DUZsrvviYU_/",
           "certainty": "confirmed"
         },
@@ -236,7 +274,7 @@
           "dates": "Sun, Mar 1, 2026",
           "name": "Lunar New Year Celebration",
           "host": "Honor Kung Fu",
-          "location": "Honor Kung Fu Academy, Sacramento",
+          "location": "Honor Kung Fu Academy — 7558 Stockton Blvd, Sacramento",
           "href": "https://www.honorkungfu.com/",
           "certainty": "confirmed"
         },
@@ -245,7 +283,7 @@
           "dates": "Sun, Mar 1, 2026 7:00 PM",
           "name": "Chinese/Lunar New Year Celebration (Chason's Crab Stadium)",
           "host": "Chason's Crab Stadium",
-          "location": "Chason's Crab Stadium - 8839 Sheldon Rd, Elk Grove",
+          "location": "Chason's Crab Stadium — 8839 Sheldon Rd, Elk Grove",
           "href": "https://www.instagram.com/p/DUZsrvviYU_/",
           "certainty": "confirmed"
         },
@@ -254,7 +292,7 @@
           "dates": "Sat, Mar 7, 2026 8:00 PM",
           "name": "MỪNG XUÂN BÍNH NGỌ",
           "host": "Cache Creek Casino Resort",
-          "location": "Cache Creek Event Center, Brooks",
+          "location": "Cache Creek Casino Resort — 14455 Hwy 16, Brooks",
           "href": "https://www.cachecreek.com/events/brooks/mng-xun-bnh-ng",
           "certainty": "confirmed"
         }
