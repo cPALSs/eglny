@@ -678,6 +678,8 @@
     --ls-prose-rule: var(--ls-border);
     --ls-prose-accent: var(--ls-primary);
     --ls-prose-code-bg: var(--ls-muted);
+    --ls-prose-table-border: var(--ls-border);
+    --ls-prose-table-head-bg: color-mix(in srgb, var(--ls-muted) 55%, transparent);
     --ls-prose-measure: 42rem;
     --ls-prose-flow: 1em;
     --ls-prose-font-mono:
@@ -830,19 +832,36 @@
   }
   .ls-prose :where(table) {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ls-prose-table-border);
+    border-radius: var(--ls-radius-sm);
+    overflow: hidden;
     font-size: var(--ls-text-sm);
     line-height: var(--ls-line-height-ui);
+    font-variant-numeric: tabular-nums;
   }
   .ls-prose :where(th, td) {
-    padding: 0.55em 0.75em 0.55em 0;
+    padding: 0.6em 0.9em;
     border-bottom: 1px solid var(--ls-prose-rule);
     text-align: start;
     vertical-align: top;
   }
+  .ls-prose :where(tr:last-child > td, tr:last-child > th) {
+    border-bottom: 0;
+  }
+  .ls-prose :where(thead tr:last-child > th) {
+    border-bottom: 1px solid var(--ls-prose-table-border);
+  }
   .ls-prose :where(th) {
     font-weight: 650;
     color: var(--ls-prose-heading);
+  }
+  .ls-prose :where(thead th) {
+    background: var(--ls-prose-table-head-bg);
+  }
+  .ls-prose :where(tbody th) {
+    font-weight: 600;
   }
 }
 

@@ -2969,6 +2969,11 @@ a.co-chair-name {
   padding-left: 1.35rem;
 }
 
+/* Table look comes from .ls-prose (lsds); keep the same space below it as a paragraph. */
+.blog-prose table {
+  margin: 0 0 1rem;
+}
+
 .blog-prose li + li {
   margin-top: 0.35rem;
 }
