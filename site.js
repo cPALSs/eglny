@@ -596,7 +596,7 @@
     const dayOfShiftCol = dayOf?.shiftColumn ?? "Shift";
     const dayOfTasksCol = dayOf?.tasksColumn ?? "Tasks";
     const dayOfTableHtml = dayOfShifts.length
-      ? `<div class="site-doc-table-wrap"><table class="site-doc-table volunteer-shifts-table">
+      ? `<div class="ls-table-wrap site-doc-table-wrap"><table class="ls-table ls-table--framed volunteer-shifts-table">
             <colgroup><col class="volunteer-shifts-table__shift" /><col class="volunteer-shifts-table__tasks" /></colgroup>
             <thead><tr><th scope="col">${escapeHtml(dayOfShiftCol)}</th><th scope="col">${escapeHtml(dayOfTasksCol)}</th></tr></thead>
             <tbody>${dayOfShifts
@@ -2593,7 +2593,7 @@
     const body = (table.rows ?? [])
       .map((row) => `<tr>${row.map((cell) => `<td>${formatBriefProse(cell)}</td>`).join("")}</tr>`)
       .join("");
-    return `<div class="site-doc-table-wrap"><table class="site-doc-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="ls-table-wrap site-doc-table-wrap"><table class="ls-table ls-table--framed"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   /** True when inventory JSON encodes no seats left (numeric 0 or string "0" after trim). */
@@ -2707,7 +2707,7 @@
       })
       .join("");
     return `<div class="inventory-display">
-      <div class="site-doc-table-wrap inventory-table"><table class="site-doc-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      <div class="ls-table-wrap site-doc-table-wrap inventory-table"><table class="ls-table ls-table--framed"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
       <div class="inventory-cards" aria-label="Booth inventory">${cards}</div>
     </div>`;
   }

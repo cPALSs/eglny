@@ -1,8 +1,8 @@
 {
   "designSystem": "cPALSs/design-system",
-  "commit": "af409310a385efff70192978f2add57af9da7796",
-  "shortCommit": "af40931",
-  "syncedAt": "2026-12-13T22:31:28.548Z",
+  "commit": "f3061ad07f4f72a9970e152744d50800fe27dcf9",
+  "shortCommit": "f3061ad",
+  "syncedAt": "2026-12-13T22:35:42.540Z",
   "theme": "vermillion",
   "experimental": [
     "checklist",
@@ -17,7 +17,7 @@
     "toc-drawer"
   ],
   "files": {
-    "lsds.css": "821e0f48b7a34694",
+    "lsds.css": "1d023c628bb9ea5f",
     "lsds.js": "025e7763fa8ce1df",
     "lsds.iife.js": "fc1e8f7376e00d5e",
     "themes/vermillion.css": "6a229b7791de4191"

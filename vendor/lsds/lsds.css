@@ -2226,6 +2226,25 @@
   .ls-table--grid :where(thead th) {
     vertical-align: bottom;
   }
+  .ls-table--framed {
+    --ls-table-head-bg: color-mix(in srgb, var(--ls-muted) 55%, transparent);
+    --ls-table-head-fg: var(--ls-table-fg);
+    --ls-table-frame: var(--ls-border);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--ls-table-frame);
+    border-radius: var(--ls-radius-sm);
+    overflow: hidden;
+  }
+  .ls-table--framed :where(th, td),
+  .ls-table--framed :where(th, td):first-child,
+  .ls-table--framed :where(th, td):last-child {
+    padding: var(--ls-table-pad-y) var(--ls-table-pad-x);
+    vertical-align: top;
+  }
+  .ls-table--framed :where(thead tr:last-child) > :where(th) {
+    border-bottom-color: var(--ls-table-frame);
+  }
   .ls-table--sticky :where(thead th) {
     position: sticky;
     top: 0;

@@ -557,8 +557,8 @@ body.ls-nav-open {
   color: var(--accent);
 }
 
+/* Spacing only: table look is lsds .ls-table--framed. */
 .site-doc-table-wrap {
-  overflow-x: auto;
   margin: 1rem 0 1.25rem;
 }
 
@@ -637,25 +637,6 @@ body.ls-nav-open {
 
 .inventory-progress__key--open::before {
   background: color-mix(in srgb, var(--muted) 22%, var(--surface));
-}
-
-.site-doc-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-}
-
-.site-doc-table th,
-.site-doc-table td {
-  border: 1px solid color-mix(in srgb, var(--muted) 28%, var(--surface));
-  padding: 0.55rem 0.7rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.site-doc-table th {
-  background: color-mix(in srgb, var(--muted) 12%, var(--surface));
-  font-weight: 600;
 }
 
 .volunteer-shifts-table {
