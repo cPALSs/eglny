@@ -2481,14 +2481,13 @@ a.co-chair-name {
   }
 }
 
-.season-event-place,
-.season-event-address {
-  display: block;
-}
-
-/* Street line matches the host size (Bao 12/13). */
+/* Desktop: "Place · street, city" on one line; phones stack them like event + host. */
 .season-event-address {
   font-size: 0.9em;
+}
+
+.season-event-address::before {
+  content: " · ";
 }
 
 .season-event-host {
@@ -2509,6 +2508,15 @@ a.co-chair-name {
   .season-event-host::before {
     content: none;
   }
+
+  .season-event-place,
+  .season-event-address {
+    display: block;
+  }
+
+  .season-event-address::before {
+    content: none;
+  }
 }
 
 /* Row with a flier: text left, tap-to-enlarge thumbnail right (lightbox). */
@@ -2523,7 +2531,7 @@ a.co-chair-name {
   position: relative;
   display: block;
   align-self: start;
-  width: 3.8rem;
+  width: 4.5rem;
   aspect-ratio: 4 / 5;
   padding: 0;
   border: 1px solid var(--border);
@@ -2559,7 +2567,7 @@ a.co-chair-name {
   }
 
   .season-event-flier {
-    width: 5.25rem;
+    width: 6rem;
     margin-right: -0.5rem;
   }
 }
