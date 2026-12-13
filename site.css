@@ -2959,6 +2959,12 @@ a.co-chair-name {
 .blog-prose table + .blog-table-note {
   margin-top: -0.4rem;
   margin-bottom: 1.25rem;
+  font-size: var(--ls-text-sm, 0.875rem);
+  line-height: 1.4;
+}
+
+.blog-table-note small {
+  font-size: inherit;
 }
 
 /* Card sections (front matter card_sections): one .ls-card per h3. */
