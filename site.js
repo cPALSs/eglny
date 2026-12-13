@@ -2667,7 +2667,7 @@
           const breakdown = rest
             .map((line) => `<div class="inventory-fee-line">${formatBriefProse(line)}</div>`)
             .join("");
-          return `<div class="inventory-fee-stack">${primary}<details class="inventory-fee-details"><summary class="inventory-fee-details-toggle"><span class="inventory-fee-details-show">See other expenses</span><span class="inventory-fee-details-hide">Hide other expenses</span></summary><div class="inventory-fee-breakdown">${breakdown}</div></details></div>`;
+          return `<div class="inventory-fee-stack">${primary}<details class="ls-collapsible ls-collapsible--caret-start inventory-fee-details"><summary class="ls-collapsible-summary inventory-fee-details-toggle"><span class="ls-collapsible-caret" aria-hidden="true"></span><span class="inventory-fee-details-show">See other expenses</span><span class="inventory-fee-details-hide">Hide other expenses</span></summary><div class="ls-collapsible-body inventory-fee-breakdown">${breakdown}</div></details></div>`;
         }
         return `<div class="inventory-fee-stack">${lines
           .map((line) => `<div class="inventory-fee-line">${formatBriefProse(line)}</div>`)
