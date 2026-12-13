@@ -2974,6 +2974,33 @@ a.co-chair-name {
   margin: 0 0 1rem;
 }
 
+/* A note that belongs to the table above it: tuck it up under the table. */
+.blog-prose table + .blog-table-note {
+  margin-top: -0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Card sections (front matter card_sections): one .ls-card per h3. */
+.blog-card-stack {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.blog-card-stack .blog-card > * {
+  margin: 0;
+}
+
+.blog-card-stack .blog-card h3 {
+  font-size: 1.05rem;
+}
+
+.blog-card-stack .blog-card > p:last-child:has(> strong:first-child) {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
 .blog-prose li + li {
   margin-top: 0.35rem;
 }
