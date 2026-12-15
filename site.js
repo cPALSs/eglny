@@ -1100,10 +1100,15 @@
    */
   function renderSeasonLocation(raw) {
     const text = String(raw || "").trim();
+    if (!text) return "";
     const m = text.match(/^(.*?)\s+[—–-]\s+(\d.*)$/);
-    if (!m) return escapeHtml(text);
+    const mapQuery = m ? `${m[1]}, ${m[2]}` : text;
+    const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+    const placeName = m ? m[1] : text;
+    const open = `<a class="season-event-map-link" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener" aria-label="${escapeHtml(mapQuery)} on Google Maps">`;
+    if (!m) return `${open}<span class="season-event-place">${escapeHtml(placeName)}</span></a>`;
     const address = m[2].replace(/,?\s*(CA|California)\b\.?(\s*\d{5}(-\d{4})?)?\s*$/i, "").replace(/,?\s*\d{5}(-\d{4})?\s*$/, "").trim();
-    return `<span class="season-event-place">${escapeHtml(m[1])}</span><span class="season-event-address">${escapeHtml(address)}</span>`;
+    return `${open}<span class="season-event-place">${escapeHtml(placeName)}</span><span class="season-event-address">${escapeHtml(address)}</span></a>`;
   }
 
   function renderSeasonEventItem(event) {
@@ -1130,9 +1135,11 @@
     return `<li class="season-event-item${capstoneClass}${softClass}${certaintyClass}${flierClass}" data-certainty="${certainty}">
       <div class="season-event-body">
         <span class="season-event-dates">${escapeHtml(when.date)}${when.gloss ? ` ${escapeHtml(when.gloss)}` : ""}${when.time ? `<span class="season-event-time">${escapeHtml(when.time)}</span>` : ""}</span>
-        <span class="season-event-title">${nameHtml}${hostPart}</span>
-        <span class="season-event-location">${renderSeasonLocation(event.location)}</span>
-        ${renderSeasonEventLinks(event)}
+        <div class="season-event-main">
+          <span class="season-event-title">${nameHtml}${hostPart}</span>
+          <span class="season-event-location">${renderSeasonLocation(event.location)}</span>
+          ${renderSeasonEventLinks(event)}
+        </div>
       </div>
       ${flierHtml}
     </li>`;
@@ -1179,18 +1186,16 @@
 
   function renderSeasonPage(season, seasonData) {
     const blocks = seasonBlocksFromData(season, seasonData);
-    const listNote = season?.listNote
-      ? `<p class="muted season-list-note">${escapeHtml(season.listNote)}</p>`
-      : "";
-    const contactNote = season?.contactNote
-      ? `<p class="muted season-contact-note">${escapeHtml(season.contactNote)}</p>`
+    const noteText = [season?.listNote, season?.contactNote].filter(Boolean).join(" ");
+    const seasonNote = noteText
+      ? `<p class="muted season-list-note">${escapeHtml(noteText)}</p>`
       : "";
     const toc = blocks.map((block) => ({ id: block.id, label: block.title }));
     const seasonSections = blocks
       .map((block, index) => {
         const listItems = (block.events ?? []).map(renderSeasonEventItem).join("");
         const footer =
-          index === blocks.length - 1 ? `${listNote}${contactNote}` : "";
+          index === 0 ? seasonNote : "";
         return `
       <section class="about-section resources-season ls-doc-section" id="${escapeHtml(block.id)}" data-doc-section>
         <h2>${escapeHtml(block.title)}</h2>

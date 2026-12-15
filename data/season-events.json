@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:47:21.457Z",
+  "generatedAt": "2026-12-15T19:54:35.118Z",
   "source": "community-graph",
   "seasonKind": "lny",
   "seasonYear": "2027",
@@ -64,6 +64,29 @@
         "src": "/assets/hero/save-the-date-2027.jpg",
         "thumb": "/assets/season/eglny-2027-thumb.jpg",
         "alt": "Elk Grove Lunar New Year Tết 2027 save-the-date flier: February 13–14, 2027, Elk Grove Regional Park, free admission"
+      }
+    },
+    {
+      "eventId": "scncca-lny",
+      "dates": "Sat, Feb 20, 2027 10:00 AM–4:30 PM",
+      "name": "Chinese New Year Gala & Carnival",
+      "host": "Chinese New Year Culture Association (CNYCA)",
+      "location": "Luther Burbank High School — 3500 Florin Rd, Sacramento",
+      "href": "http://www.cnyca.net/php/",
+      "certainty": "confirmed"
+    },
+    {
+      "eventId": "cache-creek-tet-concert",
+      "dates": "Sat, Feb 20, 2027 8:00 PM",
+      "name": "Mừng Xuân Đinh Mùi",
+      "host": "Cache Creek Casino Resort",
+      "location": "Cache Creek Casino Resort — 14455 Hwy 16, Brooks",
+      "href": "https://www.facebook.com/events/1611306243591890/",
+      "certainty": "confirmed",
+      "flier": {
+        "src": "/assets/season/cache-creek-tet-concert-2027.jpg",
+        "thumb": "/assets/season/cache-creek-tet-concert-2027-thumb.jpg",
+        "alt": "Cache Creek Casino Resort Mừng Xuân Đinh Mùi 2027 concert poster: Saturday, February 20, 2027, 8 PM, Brooks"
       }
     }
   ],
@@ -133,6 +156,29 @@
             "src": "/assets/hero/save-the-date-2027.jpg",
             "thumb": "/assets/season/eglny-2027-thumb.jpg",
             "alt": "Elk Grove Lunar New Year Tết 2027 save-the-date flier: February 13–14, 2027, Elk Grove Regional Park, free admission"
+          }
+        },
+        {
+          "eventId": "scncca-lny",
+          "dates": "Sat, Feb 20, 2027 10:00 AM–4:30 PM",
+          "name": "Chinese New Year Gala & Carnival",
+          "host": "Chinese New Year Culture Association (CNYCA)",
+          "location": "Luther Burbank High School — 3500 Florin Rd, Sacramento",
+          "href": "http://www.cnyca.net/php/",
+          "certainty": "confirmed"
+        },
+        {
+          "eventId": "cache-creek-tet-concert",
+          "dates": "Sat, Feb 20, 2027 8:00 PM",
+          "name": "Mừng Xuân Đinh Mùi",
+          "host": "Cache Creek Casino Resort",
+          "location": "Cache Creek Casino Resort — 14455 Hwy 16, Brooks",
+          "href": "https://www.facebook.com/events/1611306243591890/",
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/cache-creek-tet-concert-2027.jpg",
+            "thumb": "/assets/season/cache-creek-tet-concert-2027-thumb.jpg",
+            "alt": "Cache Creek Casino Resort Mừng Xuân Đinh Mùi 2027 concert poster: Saturday, February 20, 2027, 8 PM, Brooks"
           }
         }
       ]
@@ -288,13 +334,32 @@
           "certainty": "confirmed"
         },
         {
+          "eventId": "isleton-asian-new-year",
+          "dates": "Sat, Mar 7, 2026 11:30 AM–4 PM",
+          "name": "Asian New Year in Isleton",
+          "host": "Delta Educational Cultural Society",
+          "location": "Isleton Asian Park & China Alley",
+          "href": "https://visitcadelta.com/event/asian-new-year-2026-in-isleton/",
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/isleton-asian-new-year-2026.jpg",
+            "thumb": "/assets/season/isleton-asian-new-year-2026-thumb.jpg",
+            "alt": "Asian New Year 2026 in Isleton flier: Saturday, March 7, 2026, 11:30 AM–4 PM"
+          }
+        },
+        {
           "eventId": "cache-creek-tet-concert",
           "dates": "Sat, Mar 7, 2026 8:00 PM",
-          "name": "MỪNG XUÂN BÍNH NGỌ",
+          "name": "Mừng Xuân Bính Ngọ",
           "host": "Cache Creek Casino Resort",
           "location": "Cache Creek Casino Resort — 14455 Hwy 16, Brooks",
           "href": "https://www.cachecreek.com/events/brooks/mng-xun-bnh-ng",
-          "certainty": "confirmed"
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/cache-creek-tet-concert-2026.jpg",
+            "thumb": "/assets/season/cache-creek-tet-concert-2026-thumb.jpg",
+            "alt": "Cache Creek Casino Resort Mừng Xuân Bính Ngọ 2026 concert poster"
+          }
         }
       ]
     }

@@ -2369,10 +2369,23 @@ a.co-chair-name {
 }
 
 .season-event-item {
+  /* Thumb box: width × 5/4 + 2px border. Every row is at least that tall, text centered (Bao 12/15). */
+  --season-thumb-w: 4.5rem;
+  --season-thumb-h: calc(var(--season-thumb-w) * 5 / 4 + 2px);
+  display: grid;
+  align-content: center;
+  box-sizing: content-box;
+  min-height: var(--season-thumb-h);
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--border);
   /* Compact lines inside each data point; clear gaps between them (Bao 12/13). */
   line-height: 1.3;
+}
+
+@media (max-width: 639px) {
+  .season-event-item {
+    --season-thumb-w: 6rem;
+  }
 }
 
 .season-event-item:first-child {
@@ -2457,16 +2470,46 @@ a.co-chair-name {
   content: " · ";
 }
 
+/* Phones: date · time stay on one line; in flier rows that line spans above the thumbnail (Bao 12/15). */
 @media (max-width: 639px) {
-  .season-event-time {
-    display: block;
-    font-weight: 500;
-    margin-top: 0.1rem;
+  .season-event-item--flier {
+    row-gap: 0.45rem;
+    grid-template-areas:
+      "dates dates"
+      "main flier";
   }
 
-  .season-event-time::before {
-    content: none;
+  .season-event-item--flier .season-event-body {
+    display: contents;
   }
+
+  .season-event-item--flier .season-event-dates {
+    grid-area: dates;
+    margin-bottom: 0;
+  }
+
+  .season-event-item--flier .season-event-main {
+    grid-area: main;
+  }
+
+  .season-event-item--flier .season-event-flier {
+    grid-area: flier;
+  }
+}
+
+/* Place name opens Google Maps; stays muted so the event name remains the main link. */
+.season-event-map-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.season-event-map-link:hover,
+.season-event-map-link:focus-visible {
+  color: var(--accent);
+  text-decoration-style: solid;
 }
 
 /* Desktop: "Place · street, city" on one line; phones stack them like event + host. */
@@ -2512,14 +2555,14 @@ a.co-chair-name {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.85rem;
-  align-items: start;
+  align-items: center;
 }
 
 .season-event-flier {
   position: relative;
   display: block;
-  align-self: start;
-  width: 4.5rem;
+  align-self: center;
+  width: var(--season-thumb-w);
   aspect-ratio: 4 / 5;
   padding: 0;
   border: 1px solid var(--border);
@@ -2551,11 +2594,10 @@ a.co-chair-name {
 /* Phones: bigger thumb, tucked toward the right edge. */
 @media (max-width: 639px) {
   .season-event-item--flier {
-    gap: 0.6rem;
+    column-gap: 0.6rem;
   }
 
   .season-event-flier {
-    width: 6rem;
     margin-right: -0.5rem;
   }
 }
@@ -2787,9 +2829,12 @@ a.co-chair-name {
 }
 
 .season-year-note,
-.season-list-note,
 .season-contact-note {
   margin-top: 1.25rem;
+}
+
+.resources-season .season-list-note {
+  margin-top: 2rem;
 }
 
 .season-year-note {
