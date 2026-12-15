@@ -242,7 +242,7 @@ function applyReal3D(){ const mesh=g3dOn&&G3D&&BASE==='sat'; STANDINS.forEach(g=
 function setReal3D(on){ if(!G3D_KEY) return; if(on===g3dOn) return; g3dOn=on; applyReal3D(); }
 document.querySelectorAll('#basesw button').forEach(b=>b.onclick=()=>{ BASE=b.dataset.b; localStorage.setItem('eglnyBase',BASE); applyReal3D(); });
 map.on('load',()=>applyReal3D());
-function applyTrees(){ const on=!document.getElementById('treesOn')||document.getElementById('treesOn').checked;
+function applyTrees(){ const on=!!document.getElementById('treesOn')&&document.getElementById('treesOn').checked;
   if(roofLayer&&roofLayer.parkTrees) roofLayer.parkTrees.visible=on;
   ['canopy-fill','canopy-line'].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',on&&flat?'visible':'none')); map.triggerRepaint(); }
 function setFlat(){ const f=map.getPitch()<=5; if(f===flat||!map.getLayer('poly-ext')) return; flat=f;
@@ -671,7 +671,7 @@ async function addRoofLayer(){
         const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:rf.color,side:THREE.DoubleSide,transparent:rf.opacity!=null,opacity:rf.opacity??1,depthWrite:rf.opacity==null}));
         (groups[rf.L]||(groups[rf.L]=new THREE.Group())).add(mesh);
       }
-      buildModels(THREE,groups,o,k); this.parkTrees=buildParkTrees(THREE,this.scene,o,k); applyReal3D();   // trees stay on over the Google mesh: its winter capture shows bare trees only faintly
+      buildModels(THREE,groups,o,k); this.parkTrees=buildParkTrees(THREE,this.scene,o,k); roofLayer=roofLayer||this; applyReal3D(); setTimeout(applyTrees,0);   // trees stay on over the Google mesh: its winter capture shows bare trees only faintly
       Object.values(groups).forEach(gp=>this.scene.add(gp));
       this.renderer=new THREE.WebGLRenderer({canvas:map.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;
     },
@@ -725,7 +725,7 @@ function drawLabels(){
   LNAMES.forEach((Lname,li)=>{ if(!visible.has(li)) return;
     for(const f of DATA[Lname]){ const cls=labelClass(f,Lname); if(!cls) continue; if(f.label_min_zoom&&z<f.label_min_zoom) continue;
       const [t,sub]=labelText(f,cls); let pos,deg=0,fs;
-      if(f.kind==='pt'){ if(z<15) continue; pos=f.geom; fs=z>=18?10:9; }
+      if(f.kind==='pt'){ if(z<15) continue; pos=f.label_at||f.geom; fs=z>=18?10:9; }
       else{ const fr=shapeFrame(f.geom); pos=fr.c; deg=f.label_angle??fr.deg; if(f.label_at) pos=f.label_at;
         const L_=fr.len/mpp, W_=fr.wid/mpp, chars=Math.max(...t.split('\n').map(x=>x.length),sub.length*0.5,3), sp=cls==='zone'?1.15:cls==='lot'?0.62:0.85;
         fs=Math.min(CL_MAX[cls]||14, W_*(sub?0.33:0.45), L_*0.85/(chars*sp)); if(f.label_keep) fs=Math.max(fs,10); if(fs<8&&!f.label_line) continue; fs=Math.round(fs); }
@@ -745,7 +745,7 @@ function drawLabels(){
         const d='M'+P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L'), pid='arc'+Math.random().toString(36).slice(2,8), wt=fs>=24?400:fs>=17?500:700;
         addLabel(`<svg style="position:absolute;left:0;top:0;overflow:visible" width="1" height="1"><defs><path id="${pid}" d="${d}"/></defs><text class="cl-arc ${cls}" font-size="${fs}" font-weight="${wt}" dy="0.35em"><textPath href="#${pid}" startOffset="50%" text-anchor="middle">${esc(t.toUpperCase())}</textPath></text></svg>`,f.label_arc[0]);
         continue; }
-      let tf=`rotate(${-deg}deg) translate(-50%,${f.kind==='pt'?(f.label_below?'90%':'-160%'):'-50%'})`;
+      let tf=`rotate(${-deg}deg) translate(-50%,${f.kind==='pt'&&!f.label_at?(f.label_below?'90%':'-160%'):'-50%'})`;
       if(f.label_line){ const o=f.label_line[0], B=toM(f.label_line[1],o), len=Math.hypot(B[0],B[1]);
         pos=fromM([B[0]/2,B[1]/2],o); let d=Math.atan2(B[1],B[0])*180/Math.PI; if(d>90)d-=180; if(d<=-90)d+=180; deg=d;
         fs=Math.max(10,Math.round(Math.min(CL_MAX[cls]||14, len/mpp*0.75/(Math.max(...t.split('\n').map(x=>x.length),3)*1.15))));
@@ -777,7 +777,7 @@ function drawLayerList(){
   lb.innerHTML='<input type="checkbox" id="labels" checked><span class="sw aa">Aa</span><span class="n">Labels</span>';
   row.appendChild(lb); lb.querySelector('input').onchange=drawLabels;
   const tb=document.createElement('label'); tb.className='layer lbls';
-  tb.innerHTML='<input type="checkbox" id="treesOn" checked><span class="sw" style="background:#22c55e"></span><span class="n">Trees</span>';
+  tb.innerHTML='<input type="checkbox" id="treesOn"><span class="sw" style="background:#22c55e"></span><span class="n">Trees</span>';
   row.appendChild(tb); tb.querySelector('input').onchange=applyTrees; el.appendChild(row);
   LNAMES.forEach((Lname,li)=>{
     const f0=DATA[Lname].find(f=>f.kind!=='pt')||DATA[Lname][0]||{};
@@ -806,7 +806,7 @@ map.on('load',async()=>{
   DATA=await (await fetch('layout.json?'+Date.now())).json();
   LNAMES=Object.keys(DATA); visible=new Set(LNAMES.map((_,i)=>i));
   try{ TREES=(await (await fetch('trees.json?'+Date.now())).json()).trees||[]; }catch(e){ TREES=[]; }
-  addStyleLayers(buildSources()); addPins(); drawLayerList(); drawLegend(); applyVisibility();
+  addStyleLayers(buildSources()); addPins(); drawLayerList(); drawLegend(); applyVisibility(); applyTrees();
   const b=boundsOf(L=>L.startsWith('2 ')); map.fitBounds(b,{padding:40,duration:0});
   if(!map.getSource('arclbl')){ map.addSource('arclbl',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     map.addLayer({id:'arclbl',type:'symbol',source:'arclbl',layout:{'symbol-placement':'line-center','text-field':['get','t'],'text-font':['Open Sans Bold'],
