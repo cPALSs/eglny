@@ -687,7 +687,7 @@ function buildModels(THREE,groups,o,k){
         g.add(rod(p,p.clone().setZ(4.5),0.07,0x37474F)); const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.22,8,6),new THREE.MeshBasicMaterial({color:0xFFF8E1})); lamp.position.copy(p).setZ(4.6); g.add(lamp); }
       for(const deg of [-50,-20,190,235]){ const a=deg*D, bq=box(0.9,0.6,0.9,0x212121); bq.position.set(Math.cos(a)*R*0.86,Math.sin(a)*R*0.86,0.45); bq.rotation.z=a; g.add(bq); }  // BBQs
       { const a=40*D, w=box(R*0.35,0.3,1.4,0x8D6E63); w.position.set(Math.cos(a)*R*1.08,Math.sin(a)*R*1.08,0.7); w.rotation.z=a+Math.PI/2; g.add(w); }  // Rotary wall of honor
-      g.position.set((c.x-o.x)/k,-(c.y-o.y)/k,0); (groups[li]||(groups[li]=new THREE.Group())).add(g);   // kept over the Google mesh too (Bao 12/15)
+      g.position.set((c.x-o.x)/k,-(c.y-o.y)/k,0); (groups[-1]||(groups[-1]=new THREE.Group())).add(g);   // Rotary Grove: own group, always visible (not tied to its layer); kept over the Google mesh too (Bao 12/15)
       continue; }
     if(f.kind==='poly'&&(f.style==='truck'||f.style==='ambulance'||/sound truck/i.test(f.name))){ buildTruck(f,li); continue; }
     if(f.style!=='rideitem') continue;
@@ -804,7 +804,7 @@ async function addRoofLayer(){
     },
     render(gl,matrix){
       const tt=performance.now()/1000; ANIM.forEach(fn=>fn(tt));
-      for(const [L,gp] of Object.entries(groups)){ gp.visible=visible.has(+L); for(const c of gp.children) if(c.userData.sub) c.visible=!subHidden(+L,c.userData.sub); }
+      for(const [L,gp] of Object.entries(groups)){ gp.visible=+L<0||visible.has(+L); for(const c of gp.children) if(c.userData.sub) c.visible=!subHidden(+L,c.userData.sub); }
       const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(l);
       this.renderer.resetState();
@@ -821,7 +821,7 @@ async function addRoofLayer(){
 }
 
 // ---------- pins (stay upright, like Google's) ----------
-function pinEl(html,title){const el=document.createElement('div');el.className='pinwrap';if(title)el.title=title;el.innerHTML=html;return el;}
+function pinEl(html,title){const el=document.createElement('div');el.className='pinwrap';if(title)el.dataset.name=title;el.innerHTML=html;return el;}   // name shows in the map popup, not a native title
 function addPins(){
   LNAMES.forEach((Lname,li)=>{ for(const f of DATA[Lname]){
     if(f.kind==='pt'){
@@ -949,11 +949,16 @@ document.getElementById('fit').onclick=()=>{const b=boundsOf((L,li)=>visible.has
 // ---------- hover / tap info ----------
 const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
 const HOVER=['poly-ext','poly-fill','ln-std','ln-wide','ln-fire','ln-bar'];
-function showInfo(e){const fs=map.queryRenderedFeatures(e.point,{layers:HOVER.filter(id=>map.getLayer(id))});
+function showInfo(e){
+  // icons are topmost: hovering a pin shows the pin's name, never the zone or booth under it
+  const pw=e.originalEvent&&e.originalEvent.target&&e.originalEvent.target.closest&&e.originalEvent.target.closest('.pinwrap');
+  if(pw){ const m=pinMarkers.find(m=>m.getElement()===pw); if(pw.dataset.name&&m){ map.getCanvas().style.cursor='pointer';
+      pop.setLngLat(m.getLngLat()).setHTML(`<b>${esc(pw.dataset.name)}</b>`).addTo(map); } else pop.remove(); return; }
+  const fs=map.queryRenderedFeatures(e.point,{layers:HOVER.filter(id=>map.getLayer(id))});
   if(!fs.length){pop.remove();map.getCanvas().style.cursor='';return;}
   const p=fs[0].properties; map.getCanvas().style.cursor='pointer';
   pop.setLngLat(e.lngLat).setHTML(`<b>${esc(p.name)}</b>${p.dims?'<br>'+p.dims:''}`).addTo(map);}
-map.on('mousemove',showInfo); map.on('click',showInfo); map.getCanvas().addEventListener('mouseleave',()=>pop.remove());
+map.on('mousemove',showInfo); map.on('click',showInfo); map.getCanvas().addEventListener('mouseleave',e=>{ if(!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.pinwrap'))) pop.remove(); });
 
 // ---------- go ----------
 map.on('load',async()=>{
