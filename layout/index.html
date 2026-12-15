@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>EGLNY 2027 site layout (planning)</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="EGLNY 2027 site layout (planning)">
+<meta property="og:description" content="Working draft of the Elk Grove Lunar New Year 2027 site layout, for permitting and planning.">
+<meta property="og:url" content="https://eglny.com/layout/">
+<meta property="og:image" content="https://eglny.com/layout/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eglny.com/layout/og.jpg">
 <script>
   (function () { try { var t = sessionStorage.getItem("eglny-theme");
     if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.documentElement.setAttribute("data-ls-scheme", t); } } catch (_) {} })();
@@ -59,10 +68,10 @@
   .plannote{margin:6px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.55);font-size:12.5px;line-height:1.4}
   .lblrow{display:flex;gap:14px}
   .compwrap{position:relative;width:64px;height:64px;border-radius:50%;background:var(--ls-card);border:1px solid var(--ls-border);box-shadow:0 1px 4px rgba(0,0,0,.35)}
-  .compwrap #compass{position:absolute;left:17px;top:6px;width:30px;height:52px;border:0;border-radius:15px;background:transparent;box-shadow:none}
+  .compwrap #compass{position:absolute;left:17px;top:6px;width:30px;height:52px;border:0;border-radius:15px;pointer-events:none;background:transparent;box-shadow:none}
   .rotbtn{position:absolute;top:13px;width:16px;height:38px;padding:0;border:0;background:transparent;color:var(--ls-muted-foreground);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px}
   .rotbtn:hover{color:var(--ls-card-foreground);background:var(--ls-surface-raised)}
-  #rotl{left:3px} #rotr{right:3px}
+  #rotl{left:3px} #rotr{right:3px} .rotbtn{z-index:2}
   .zoomgrp{display:flex;flex-direction:column;border:1px solid var(--ls-border);border-radius:var(--ls-radius-sm);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.35)}
   .zoomgrp .mapbtn{border:0;border-radius:0;box-shadow:none;font-size:19px;font-weight:400}
   .zoomgrp .mapbtn+.mapbtn{border-top:1px solid var(--ls-border)}
@@ -120,7 +129,7 @@
       <div class="compwrap">
         <button id="rotl" class="rotbtn" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 14 32" width="14" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3C3 9 3 21 9 28"/><path d="M9 28 3.6 27M9 28l.4-5.4"/></svg></button>
         <button id="compass" class="mapbtn" type="button" aria-label="Face north" title="Drag to turn the map; click to face north">
-          <svg viewBox="0 0 24 24" width="30" height="52" preserveAspectRatio="xMidYMid meet"><path d="M12 1.5 15.6 12H8.4z" fill="#E4180C"/><path d="M12 22.5 8.4 12h7.2z" fill="#9E9E9E"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" width="30" height="52" preserveAspectRatio="xMidYMid meet" style="pointer-events:none"><path d="M12 1.5 15.6 12H8.4z" fill="#E4180C"/><path d="M12 22.5 8.4 12h7.2z" fill="#9E9E9E"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
         </button>
         <button id="rotr" class="rotbtn" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 14 32" width="14" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3c8 6 8 18 2 25"/><path d="M5 28l5.4-1M5 28l-.4-5.4"/></svg></button>
       </div>
@@ -244,12 +253,17 @@ document.getElementById('zin').onclick=()=>map.zoomIn();
 document.getElementById('zout').onclick=()=>map.zoomOut();
 tilt.onclick=()=>map.easeTo({pitch:map.getPitch()>5?0:60,duration:700});
 (function(){ let sx=null,sb=0,moved=false;
-  compass.addEventListener('pointerdown',e=>{sx=e.clientX;sb=map.getBearing();moved=false;compass.setPointerCapture(e.pointerId);});
-  compass.addEventListener('pointermove',e=>{if(sx===null)return; const dx=e.clientX-sx; if(Math.abs(dx)>3)moved=true; if(moved)map.setBearing(sb-dx*1.2);});
+  // only the needle itself grabs the pointer (hit-tested against its rotated shape), so the turn arrows beside it always work
+  const wrap=document.querySelector('.compwrap');
+  const onNeedle=e=>{ const b=wrap.getBoundingClientRect(), dx=e.clientX-(b.x+b.width/2), dy=e.clientY-(b.y+b.height/2), a=map.getBearing()*Math.PI/180;
+    const u=dx*Math.cos(a)-dy*Math.sin(a), v=dx*Math.sin(a)+dy*Math.cos(a); return Math.abs(u)<=6 && Math.abs(v)<=15; };
+  wrap.addEventListener('pointermove',e=>{ if(sx===null) wrap.style.cursor=onNeedle(e)?'grab':''; });
+  wrap.addEventListener('pointerdown',e=>{ if(e.target.closest('.rotbtn')||!onNeedle(e)) return; sx=e.clientX;sb=map.getBearing();moved=false;wrap.setPointerCapture(e.pointerId);});
+  wrap.addEventListener('pointermove',e=>{if(sx===null)return; const dx=e.clientX-sx; if(Math.abs(dx)>3)moved=true; if(moved)map.setBearing(sb-dx*1.2);});
   // rotate arrows: turn the map 30 degrees per click (left = counter-clockwise view turn, like Google Maps)
   document.getElementById('rotl').addEventListener('click',()=>map.easeTo({bearing:map.getBearing()+30,duration:350}));
   document.getElementById('rotr').addEventListener('click',()=>map.easeTo({bearing:map.getBearing()-30,duration:350}));
-  compass.addEventListener('pointerup',()=>{ if(sx!==null&&!moved) map.easeTo({bearing:0,duration:600}); sx=null; });
+  wrap.addEventListener('pointerup',()=>{ if(sx!==null&&!moved) map.easeTo({bearing:0,duration:600}); sx=null; });
 })();
 (function(){const app=document.getElementById('app'),b=document.getElementById('sidetoggle');
   const set=hide=>{app.classList.toggle('noside',hide);const t=hide?'Show layers':'Hide layers';b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>map.resize(),50);};
