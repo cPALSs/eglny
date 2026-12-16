@@ -632,13 +632,13 @@
         "id": "stage-programming",
         "title": "Stage programming",
         "body": "Interested in performing or speaking on stage? Send a request below.",
-        "links": [
+        "buttons": [
           {
-            "label": "Request to perform on stage",
+            "label": "Request performance",
             "href": "https://docs.google.com/forms/d/e/1FAIpQLSfp4d6p5dx1LX9MdqX1T4v2cqVp15JzwPRfbVv_3wr-A5tbTg/viewform"
           },
           {
-            "label": "Request to speak on stage",
+            "label": "Request speaking time",
             "href": "https://forms.gle/WhpxofeVbej5G8PJ6"
           }
         ]

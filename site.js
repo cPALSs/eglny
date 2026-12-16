@@ -1525,8 +1525,15 @@
           p.ctaHref && p.ctaLabel
             ? `<a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(p.ctaHref)}" target="_blank" rel="noopener">${escapeHtml(p.ctaLabel)}</a>`
             : "";
-        const ctaHtml = registerHtml
-          ? `<p class="cta-row programming-signup-cta">${registerHtml}</p>`
+        const buttonsHtml = (Array.isArray(p.buttons) ? p.buttons : [])
+          .filter((b) => b?.href && b?.label)
+          .map(
+            (b) =>
+              `<a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(b.href)}" target="_blank" rel="noopener">${escapeHtml(b.label)}</a>`,
+          )
+          .join("");
+        const ctaHtml = registerHtml || buttonsHtml
+          ? `<p class="cta-row programming-signup-cta">${registerHtml}${buttonsHtml}</p>`
           : "";
         const flierAlt = flier?.alt || p.title || "Program flier";
         const qr = flier?.qr;
