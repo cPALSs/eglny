@@ -1634,7 +1634,7 @@
     const items = programs.map((p) => ({
       src: p.flier.src,
       alt: p.flier.alt || p.title || "Program flier",
-      captionHtml: `<strong>${escapeHtml(p.title || "Program")}</strong>${p.body ? `<br>${escapeHtml(p.body)}` : ""}`,
+      captionHtml: `<strong>${escapeHtml(p.title || "Program")}</strong>${p.host ? ` · ${escapeHtml(p.host)}` : ""}${p.body ? `<br>${escapeHtml(p.body)}` : ""}`,
       cta: p.ctaHref && p.ctaLabel ? { href: p.ctaHref, label: p.ctaLabel } : null,
       id: p.id || slugifyHeading(p.title || "program"),
     }));
