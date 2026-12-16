@@ -1516,11 +1516,6 @@
       Array.isArray(p.subsections) && p.subsections.length
         ? [
             { id: p.id || slugifyHeading(p.title || "program"), label: p.title || "Program" },
-            ...p.subsections.map((sub) => ({
-              id: sub.id || slugifyHeading(sub.title || "program"),
-              label: sub.title || "Program",
-              sub: true,
-            })),
           ]
         : [{ id: p.id || slugifyHeading(p.title || "program"), label: p.title || "Program" }],
     );
@@ -1584,7 +1579,7 @@
           .join("");
         const h = `h${level}`;
         return `
-      <section class="content-section ls-doc-section${level > 2 ? " programming-subsection" : ""}" id="${escapeHtml(id)}" data-doc-section>
+      <section class="content-section${level > 2 ? " programming-subsection" : " ls-doc-section"}" id="${escapeHtml(id)}"${level > 2 ? "" : " data-doc-section"}>
         <${h}>${escapeHtml(p.title || "Program")}</${h}>
         ${flierHtml}
         <div class="programming-signup-copy">
@@ -1599,7 +1594,7 @@
         if (Array.isArray(p.subsections) && p.subsections.length) {
           const id = p.id || slugifyHeading(p.title || "program");
           return `
-      <section class="content-section programming-group" id="${escapeHtml(id)}">
+      <section class="content-section ls-doc-section programming-group" id="${escapeHtml(id)}" data-doc-section>
         <h2>${escapeHtml(p.title || "Program")}</h2>
         ${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}
         ${p.subsections.map((sub) => renderProgram(sub, 3)).join("")}
