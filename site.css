@@ -5084,5 +5084,5 @@ a.co-chair-name {
   .ls-lightbox-caption { font-size: 0.72rem; line-height: 1.4; }
   .shows-caption-host { display: block; margin-bottom: 0.4rem; }
   .shows-caption-sep { display: none; }
-  .ls-lightbox-action.shows-lightbox-cta { font-size: 0.78rem; }
+  .ls-lightbox-action.shows-lightbox-cta { font-size: 0.7rem; padding: 0.35rem 0.7rem; }
 }
