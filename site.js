@@ -1512,12 +1512,18 @@
 
   function renderActivitySignupsPage(page) {
     const programs = page?.programs ?? [];
-    const toc = programs.map((p) => ({
-      id: p.id || slugifyHeading(p.title || "program"),
-      label: p.title || "Program",
-    }));
-    const programsHtml = programs
-      .map((p) => {
+    const toc = programs.flatMap((p) =>
+      Array.isArray(p.subsections) && p.subsections.length
+        ? [
+            { divider: true, label: p.title || "Program" },
+            ...p.subsections.map((sub) => ({
+              id: sub.id || slugifyHeading(sub.title || "program"),
+              label: sub.title || "Program",
+            })),
+          ]
+        : [{ id: p.id || slugifyHeading(p.title || "program"), label: p.title || "Program" }],
+    );
+    const renderProgram = (p, level = 2) => {
         const id = p.id || slugifyHeading(p.title || "program");
         const flier = p.flier;
         const shareTitle = p.title || "Program flier";
@@ -1569,9 +1575,10 @@
               `<p><a href="${escapeHtml(l.href)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a></p>`,
           )
           .join("");
+        const h = `h${level}`;
         return `
-      <section class="content-section ls-doc-section" id="${escapeHtml(id)}" data-doc-section>
-        <h2>${escapeHtml(p.title || "Program")}</h2>
+      <section class="content-section ls-doc-section${level > 2 ? " programming-subsection" : ""}" id="${escapeHtml(id)}" data-doc-section>
+        <${h}>${escapeHtml(p.title || "Program")}</${h}>
         ${flierHtml}
         <div class="programming-signup-copy">
           ${bodyHtml}
@@ -1579,6 +1586,19 @@
           ${ctaHtml}
         </div>
       </section>`;
+    };
+    const programsHtml = programs
+      .map((p) => {
+        if (Array.isArray(p.subsections) && p.subsections.length) {
+          const id = p.id || slugifyHeading(p.title || "program");
+          return `
+      <section class="content-section programming-group" id="${escapeHtml(id)}">
+        <h2>${escapeHtml(p.title || "Program")}</h2>
+        ${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}
+        ${p.subsections.map((sub) => renderProgram(sub, 3)).join("")}
+      </section>`;
+        }
+        return renderProgram(p, 2);
       })
       .join("");
 

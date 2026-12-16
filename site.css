@@ -5086,3 +5086,8 @@ a.co-chair-name {
   .shows-caption-sep { display: none; }
   .ls-lightbox-action.shows-lightbox-cta { font-size: 0.7rem; padding: 0.35rem 0.7rem; }
 }
+
+/* Activity sign-ups: grouped sections (h2) with h3 subsections */
+.programming-group .content-section.programming-subsection { padding: 1.25rem 0 0.5rem; }
+.programming-group .content-section.programming-subsection + .content-section.programming-subsection { border-top: none; margin-top: 1rem; }
+.programming-subsection h3 { margin: 0 0 0.6rem; font-size: 1.15rem; }

@@ -631,35 +631,41 @@
       {
         "id": "stage-programming",
         "title": "Stage programming",
-        "body": "Interested in performing or speaking on stage? Send a request below.",
-        "buttons": [
+        "subsections": [
           {
-            "label": "Request performance",
-            "href": "https://docs.google.com/forms/d/e/1FAIpQLSfp4d6p5dx1LX9MdqX1T4v2cqVp15JzwPRfbVv_3wr-A5tbTg/viewform"
+            "id": "stage-requests",
+            "title": "Stage requests",
+            "body": "Interested in performing or speaking on stage? Send a request below.",
+            "buttons": [
+              {
+                "label": "Request performance",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSfp4d6p5dx1LX9MdqX1T4v2cqVp15JzwPRfbVv_3wr-A5tbTg/viewform"
+              },
+              {
+                "label": "Request speaking time",
+                "href": "https://forms.gle/WhpxofeVbej5G8PJ6"
+              }
+            ]
           },
           {
-            "label": "Request speaking time",
-            "href": "https://forms.gle/WhpxofeVbej5G8PJ6"
+            "id": "star-of-spring",
+            "title": "Star of Spring Mini-Pageant",
+            "body": "Hosted by Miss & Miss Teen Vietnam Northern California. Princess (ages 6–9) and Junior Princess (ages 10–13). Date TBD. $20 · all backgrounds welcome · no pageant experience needed.",
+            "ctaLabel": "Register on Tally",
+            "ctaHref": "https://tally.so/r/dbb7po",
+            "flier": {
+              "src": "/assets/programming/star-of-spring-mini-pageant-2027.jpg",
+              "alt": "Star of Spring 2027 Mini Pageant flyer — Miss & Miss Teen Vietnam Northern California",
+              "qr": {
+                "href": "https://tally.so/r/dbb7po",
+                "left": 10.1,
+                "top": 75.1,
+                "width": 22.2,
+                "height": 17.5
+              }
+            }
           }
         ]
-      },
-      {
-        "id": "star-of-spring",
-        "title": "Star of Spring Mini-Pageant",
-        "body": "Princess (ages 6–9) and Junior Princess (ages 10–13). Tentative Saturday or Sunday, February 13 or 14, 2027 · Elk Grove Regional Park. $20 · all backgrounds welcome · no pageant experience needed. Hosted by Miss & Miss Teen Vietnam Northern California.",
-        "ctaLabel": "Register on Tally",
-        "ctaHref": "https://tally.so/r/dbb7po",
-        "flier": {
-          "src": "/assets/programming/star-of-spring-mini-pageant-2027.jpg",
-          "alt": "Star of Spring 2027 Mini Pageant flyer — Miss & Miss Teen Vietnam Northern California",
-          "qr": {
-            "href": "https://tally.so/r/dbb7po",
-            "left": 10.1,
-            "top": 75.1,
-            "width": 22.2,
-            "height": 17.5
-          }
-        }
       }
     ]
   },
