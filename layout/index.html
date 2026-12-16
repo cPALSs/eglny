@@ -77,6 +77,9 @@
   #compass svg{transition:transform .1s linear}
   #g3dcredit{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;z-index:5;align-items:center;gap:8px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.85);color:#333;font:11px Arial,sans-serif}
   #g3dcredit b{font:700 14px 'Product Sans',Arial,sans-serif;color:#5f6368}
+  .hlnote{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:rgba(0,229,255,.12);border:1px solid #00E5FF;font-size:12.5px;line-height:1.4}
+  .hlnote button{margin-top:6px;font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid #00E5FF;background:transparent;color:inherit;cursor:pointer}
+  .hltag{white-space:nowrap;background:#00E5FF;color:#002;font:700 12px/1 system-ui,sans-serif;padding:5px 8px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.5);pointer-events:none}
   .plannote{margin:6px 0 8px;padding:8px 10px;border-radius:8px;background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.55);font-size:12.5px;line-height:1.4}
   .lblrow{display:flex;gap:14px}
   .compwrap{position:relative;width:64px;height:64px;border-radius:50%;background:var(--ls-card);border:1px solid var(--ls-border);box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -129,6 +132,7 @@
 <div id="app">
   <div id="side">
     <h1>EGLNY 2027 site layout</h1>
+    <div class="hlnote" id="hlnote" hidden></div>
     <div class="plannote"><b>For permitting and planning.</b> This is a working draft for the City, vendors and crews, not the festival map for visitors. It will change.</div>
     <div id="layers"></div>
     <div id="legend"><h2>Icons</h2><div class="lg"></div><div class="muted">Icons show when you zoom in.</div></div>
@@ -323,7 +327,7 @@ function buildSources(){
   const polys=[],lines=[],trees=[]; roofs=[];
   LNAMES.forEach((Lname,li)=>{ for(const f of DATA[Lname]){
     if(f.kind==='pt'&&f.style!=='tree') continue;
-    const col=COLORS[f.style]||'#ff00ff', base={L:li,sub:subOf(f,Lname),name:f.name,dims:dims(f)};
+    const col=isHL(f)?'#00E5FF':(COLORS[f.style]||'#ff00ff'), base={L:li,sub:subOf(f,Lname),name:f.name,dims:dims(f)};
     if(f.kind==='pt'&&f.style==='tree'){ // trunk + crown (3D only)
       const R=(f.radius_ft||12)*FT, H=(f.height_ft||30)*FT, circ=(r,n=14)=>closeRing([...Array(n)].map((_,i)=>fromM([r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n)],f.geom)));
       trees.push({type:'Feature',properties:{L:li,color:'#5D4037',b:0,h:H*0.45},geometry:{type:'Polygon',coordinates:[circ(Math.max(0.2,R*0.06),8)]}});
@@ -946,6 +950,33 @@ function boundsOf(pred){const b=new maplibregl.LngLatBounds();
 document.getElementById('fit').onclick=()=>{const b=boundsOf((L,li)=>visible.has(li)); if(!b.isEmpty()) map.fitBounds(b,{padding:40,bearing:map.getBearing(),pitch:map.getPitch()});};
 
 
+// ---------- vendor share link: ?for=AFG highlights the booths tagged "(AFG)" ----------
+const VENDOR_NAMES={AFG:'America Furniture Gallery'};   // tag in booth names -> display name
+const HL_TAG=(new URLSearchParams(location.search).get('for')||'').replace(/[^\w-]/g,''), HL_RE=HL_TAG?new RegExp('\\('+HL_TAG+'\\)','i'):null;
+function isHL(f){ return !!HL_RE&&f.kind==='poly'&&/booth/i.test(f.name)&&HL_RE.test(f.name); }   // highlighted booths also turn cyan in 3D
+function highlightVendor(){
+  const tag=HL_TAG; if(!tag) return;
+  const feats=[], b=new maplibregl.LngLatBounds();
+  for(const L of LNAMES) for(const f of DATA[L]) if(isHL(f)){
+    feats.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[closeRing(f.geom)]}}); f.geom.forEach(p=>b.extend(p)); }
+  const note=document.getElementById('hlnote'), who=VENDOR_NAMES[tag.toUpperCase()]||tag;
+  if(!feats.length){ note.hidden=false; note.textContent=`No booths are marked for ${who} yet.`; return; }
+  map.addSource('hl',{type:'geojson',data:{type:'FeatureCollection',features:feats}});
+  map.addLayer({id:'hl-fill',type:'fill',source:'hl',paint:{'fill-color':'#00E5FF','fill-opacity':.45}});
+  map.addLayer({id:'hl-glow',type:'line',source:'hl',paint:{'line-color':'#00E5FF','line-width':14,'line-blur':6,'line-opacity':.9}});
+  map.addLayer({id:'hl-line',type:'line',source:'hl',paint:{'line-color':'#fff','line-width':3}});
+  let t=0; setInterval(()=>{ t+=.12; if(map.getLayer('hl-glow')) map.setPaintProperty('hl-glow','line-opacity',.45+.45*Math.abs(Math.sin(t))); },120);
+  const el=document.createElement('div'); el.className='hltag'; el.textContent=`${who} · ${feats.length} booth${feats.length>1?'s':''}`;
+  const tagM=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-8]}).setLngLat(b.getCenter()).addTo(map);
+  const placeTag=()=>{ let top=null; for(const ft of feats) for(const q of ft.geometry.coordinates[0]){ const pt=map.project(q); if(!top||pt.y<top.y) top=pt; }   // sit just above the highest corner on screen, never on the booths
+    if(top) tagM.setLngLat(map.unproject([map.project(b.getCenter()).x,top.y])); };
+  map.on('move',placeTag); placeTag();
+  note.hidden=false;
+  note.innerHTML=`<b>Highlighted for ${esc(who)}:</b> your ${feats.length} booth${feats.length>1?'s':''}, outlined in cyan. Booth numbers aren't final yet; they come with your assignment.<br><button type="button" id="hlgo">Show my booths</button>`;
+  const go=()=>map.fitBounds(b,{padding:120,maxZoom:19.6,bearing:map.getBearing(),pitch:map.getPitch()});
+  document.getElementById('hlgo').onclick=go; go();
+}
+
 // ---------- hover / tap info ----------
 const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
 const HOVER=['poly-ext','poly-fill','ln-std','ln-wide','ln-fire','ln-bar'];
@@ -971,6 +1002,7 @@ map.on('load',async()=>{
     map.addLayer({id:'arclbl',type:'symbol',source:'arclbl',layout:{'symbol-placement':'line-center','text-field':['get','t'],'text-font':['Open Sans Bold'],
       'text-size':['get','size'],'text-letter-spacing':0.3,'text-pitch-alignment':'map','text-rotation-alignment':'map','text-keep-upright':true,'text-allow-overlap':true,'text-ignore-placement':true,'text-max-angle':60},
       paint:{'text-color':['get','color'],'text-halo-color':'rgba(0,0,0,.8)','text-halo-width':1.6}}); }
+  highlightVendor();
   sizePins(); drawLabels(); syncCtrls(); setFlat(); addRoofLayer().then(()=>map.triggerRepaint());
   map.on('zoom',sizePins); map.on('zoomstart',()=>map.getContainer().classList.add('zooming')); map.on('zoomend',()=>{map.getContainer().classList.remove('zooming');drawLabels();});
 });
