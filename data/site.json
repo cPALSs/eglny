@@ -666,6 +666,15 @@
             }
           }
         ]
+      },
+      {
+        "id": "volunteering",
+        "title": "Volunteering",
+        "body": "Interested in volunteering? Visit the Volunteering page.",
+        "bodyLink": {
+          "label": "Volunteering page",
+          "href": "/volunteer/"
+        }
       }
     ]
   },

@@ -843,7 +843,7 @@
             item.label ?? "",
           )}</p>`;
         }
-        return `<a class="ls-doc-toc-link" href="#${escapeHtml(item.id)}" data-toc-target="${escapeHtml(item.id)}">${escapeHtml(item.label)}</a>`;
+        return `<a class="ls-doc-toc-link${item.sub ? " ls-doc-toc-link--sub" : ""}" href="#${escapeHtml(item.id)}" data-toc-target="${escapeHtml(item.id)}">${escapeHtml(item.label)}</a>`;
       })
       .join("");
     const back =
@@ -1515,10 +1515,11 @@
     const toc = programs.flatMap((p) =>
       Array.isArray(p.subsections) && p.subsections.length
         ? [
-            { divider: true, label: p.title || "Program" },
+            { id: p.id || slugifyHeading(p.title || "program"), label: p.title || "Program" },
             ...p.subsections.map((sub) => ({
               id: sub.id || slugifyHeading(sub.title || "program"),
               label: sub.title || "Program",
+              sub: true,
             })),
           ]
         : [{ id: p.id || slugifyHeading(p.title || "program"), label: p.title || "Program" }],
@@ -1557,6 +1558,12 @@
           : "";
         const contactEmail = p.contactEmail;
         let bodyHtml = p.body ? `<p>${escapeHtml(p.body)}</p>` : "";
+        if (p.body && p.bodyLink?.label && p.bodyLink?.href && p.body.includes(p.bodyLink.label)) {
+          bodyHtml = `<p>${escapeHtml(p.body).replace(
+            escapeHtml(p.bodyLink.label),
+            `<a href="${escapeHtml(p.bodyLink.href)}">${escapeHtml(p.bodyLink.label)}</a>`,
+          )}</p>`;
+        }
         if (contactEmail) {
           const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(
             p.emailSubject ?? "EGLNY 2027 programming",
