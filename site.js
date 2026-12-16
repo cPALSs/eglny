@@ -197,7 +197,9 @@
         label: "Visit",
         href: "/visit/",
         children: [
-          { id: "activities", label: "Activities", navLabel: "Activities", href: "/activities/" },
+          { id: "getting-here", label: "Getting here & parking", navLabel: "Getting here & parking", href: "/getting-here/" },
+          { id: "activities", label: "Shows & activities", navLabel: "Shows & activities", href: "/activities/" },
+          { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
           { id: "food-menu", label: "Food menu", navLabel: "Food menu", href: "/food/" },
           {
             id: "vendors-list",
@@ -205,8 +207,6 @@
             navLabel: "Vendors",
             href: "/vendors/",
           },
-          { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
-          { id: "getting-here", label: "Getting here & parking", navLabel: "Getting here & parking", href: "/getting-here/" },
         ],
       },
       {
@@ -1581,6 +1581,114 @@
         ${page?.lead ? `<p class="hero-lead">${escapeHtml(page.lead)}</p>` : ""}
       </section>
       ${wrapDocLayout(renderDocToc(toc), programsHtml)}`;
+  }
+
+  /** Shows & activities: flier cards (flier left, title + summary right; stacked on mobile). Tap opens a details modal. */
+  function renderShowsActivitiesPage(page) {
+    const programs = page?.programs ?? [];
+    const intro = page?.intro;
+    let introHtml = "";
+    if (intro?.text) {
+      let text = escapeHtml(intro.text);
+      if (intro.linkLabel && intro.linkHref && text.includes(escapeHtml(intro.linkLabel))) {
+        text = text.replace(
+          escapeHtml(intro.linkLabel),
+          `<a href="${escapeHtml(intro.linkHref)}">${escapeHtml(intro.linkLabel)}</a>`,
+        );
+      }
+      introHtml = `<p class="shows-intro">${text}</p>`;
+    }
+    const cards = programs
+      .map((p, i) => {
+        const id = p.id || slugifyHeading(p.title || "program");
+        const flier = p.flier;
+        const thumb = flier?.src
+          ? `<span class="shows-card-flier"><img src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async" width="1080" height="1334" /></span>`
+          : "";
+        return `
+        <li class="shows-card-item" id="${escapeHtml(id)}">
+          <button type="button" class="ls-card ls-card--interactive shows-card" data-show-index="${i}" aria-haspopup="dialog">
+            ${thumb}
+            <span class="shows-card-copy">
+              <span class="ls-card-title shows-card-title">${escapeHtml(p.title || "Program")}</span>
+              ${p.summary ? `<span class="ls-card-body shows-card-summary">${escapeHtml(p.summary)}</span>` : ""}
+              <span class="shows-card-more">Details${p.ctaLabel ? " &amp; how to join" : ""}</span>
+            </span>
+          </button>
+        </li>`;
+      })
+      .join("");
+    return `
+      <section class="hero">
+        <h1>${escapeHtml(page?.headline ?? "Shows & activities")}</h1>
+        ${page?.lead ? `<p class="hero-lead">${escapeHtml(page.lead)}</p>` : ""}
+      </section>
+      <section class="content-section shows-section">
+        ${introHtml}
+        <ul class="shows-cards">${cards}</ul>
+      </section>`;
+  }
+
+  function ensureShowsModal() {
+    let dialog = document.getElementById("shows-modal");
+    if (dialog) return dialog;
+    dialog = document.createElement("dialog");
+    dialog.id = "shows-modal";
+    dialog.className = "ls-dialog shows-modal";
+    dialog.setAttribute("aria-labelledby", "shows-modal-title");
+    dialog.innerHTML = `
+      <div class="ls-dialog-inner">
+        <form method="dialog" class="ls-dialog-header">
+          <h2 class="ls-dialog-title" id="shows-modal-title"></h2>
+          <button type="submit" class="shows-modal-close" aria-label="Close">&times;</button>
+        </form>
+        <div class="ls-dialog-body shows-modal-body"></div>
+      </div>`;
+    document.body.appendChild(dialog);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    return dialog;
+  }
+
+  function initShowsActivities(page, root = document) {
+    const programs = page?.programs ?? [];
+    const dialog = ensureShowsModal();
+    const titleEl = dialog.querySelector(".ls-dialog-title");
+    const bodyEl = dialog.querySelector(".shows-modal-body");
+    const open = (p) => {
+      const flier = p.flier;
+      const flierAlt = flier?.alt || p.title || "Program flier";
+      const qr = flier?.qr;
+      const qrHtml =
+        qr?.href && [qr.left, qr.top, qr.width, qr.height].every(Number.isFinite)
+          ? `<a class="ls-flier-qr" href="${escapeHtml(qr.href)}" target="_blank" rel="noopener" style="--ls-flier-qr-x:${qr.left}%;--ls-flier-qr-y:${qr.top}%;--ls-flier-qr-w:${qr.width}%;--ls-flier-qr-h:${qr.height}%" aria-label="Scan QR code to register for ${escapeHtml(p.title || "this program")}"></a>`
+          : "";
+      const flierHtml = flier?.src
+        ? `<figure class="ls-flier programming-flier shows-modal-flier" data-ls-flier-title="${escapeHtml(p.title || "Program flier")}">
+            <a class="ls-flier-open" href="${escapeHtml(flier.src)}" data-ls-flier-src="${escapeHtml(flier.src)}" data-ls-flier-alt="${escapeHtml(flierAlt)}" data-ls-flier-caption="${escapeHtml(p.title || "")}">
+              <img class="ls-flier-img" src="${escapeHtml(flier.src)}" alt="${escapeHtml(flierAlt)}" width="1080" height="1334" />
+            </a>${qrHtml}
+          </figure>`
+        : "";
+      const cta =
+        p.ctaHref && p.ctaLabel
+          ? `<p class="ls-dialog-actions shows-modal-actions"><a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(p.ctaHref)}" target="_blank" rel="noopener">${escapeHtml(p.ctaLabel)}</a></p>`
+          : "";
+      titleEl.textContent = p.title || "Program";
+      bodyEl.innerHTML = `${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}${cta}${flierHtml}`;
+      window.LSDS?.initFliers?.(bodyEl);
+      dialog.showModal();
+    };
+    root.querySelectorAll("[data-show-index]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = programs[Number(btn.dataset.showIndex)];
+        if (p) open(p);
+      });
+    });
+    const hash = decodeURIComponent((location.hash || "").slice(1));
+    const fromHash = hash && programs.find((p) => (p.id || slugifyHeading(p.title || "program")) === hash);
+    if (fromHash) open(fromHash);
   }
 
   /** Flier zoom, share/copy, and QR hotspot live in LSDS (`.ls-flier`). Call after rendering flier markup. */
@@ -4072,6 +4180,8 @@
     renderVendorsDirectoryPage,
     renderProductionPage,
     renderActivitySignupsPage,
+    renderShowsActivitiesPage,
+    initShowsActivities,
     initProgrammingFlierShare,
     renderAttendeesPage,
     renderSponsorshipPage,

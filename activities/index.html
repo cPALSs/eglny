@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <title>Activities — Elk Grove Lunar New Year Tết</title>
+  <title>Shows &amp; activities — Elk Grove Lunar New Year Tết</title>
   <script src="../clean-urls.js"></script>
   <script>
     (function () {
@@ -31,15 +31,15 @@
 <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
   <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
   <link rel="stylesheet" href="../site.css" />
-  <meta name="description" content="Activities at Elk Grove Lunar New Year Tết 2027 — programming and things to do at the festival." />
+  <meta name="description" content="Shows &amp; activities at Elk Grove Lunar New Year Tết 2027: stage shows, pageants and things to do at the festival." />
   <link rel="canonical" href="https://eglny.com/activities/" />
-  <meta property="og:title" content="Activities — Elk Grove Lunar New Year Tết" />
-  <meta property="og:description" content="Activities at Elk Grove Lunar New Year Tết 2027 — programming and things to do at the festival." />
+  <meta property="og:title" content="Shows &amp; activities — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Shows &amp; activities at Elk Grove Lunar New Year Tết 2027: stage shows, pageants and things to do at the festival." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eglny.com/activities/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Activities — Elk Grove Lunar New Year Tết" />
-  <meta name="twitter:description" content="Activities at Elk Grove Lunar New Year Tết 2027 — programming and things to do at the festival." />
+  <meta name="twitter:title" content="Shows &amp; activities — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Shows &amp; activities at Elk Grove Lunar New Year Tết 2027: stage shows, pageants and things to do at the festival." />
   <meta property="og:image" content="https://eglny.com/assets/programming/star-of-spring-mini-pageant-2027.jpg" />
   <meta name="twitter:image" content="https://eglny.com/assets/programming/star-of-spring-mini-pageant-2027.jpg" />
 
@@ -48,11 +48,12 @@
 </head>
 <body>
   <div id="site-nav"></div>
-  <main class="page-wrap page-wrap--doc" id="main">
+  <main class="page-wrap" id="main">
     <div id="seo-prerender" class="seo-prerender">
       <section class="hero">
-        <h1>Activities</h1>
-        <p>Programming and things to do at the festival.</p>
+        <h1>Shows &amp; activities</h1>
+        <p>Stage shows, pageants and things to do at the festival. Tap a card for details and how to take part.</p>
+        <p>Want to perform or speak on stage? Send a request on <a href="/activity-signups/">Activity sign-ups</a>.</p>
       </section>
       <section>
         <h2>Star of Spring Mini-Pageant</h2>
@@ -71,9 +72,8 @@
         initPageShell,
         loadSiteData,
         mountFooter,
-        renderActivitySignupsPage,
-        initProgrammingFlierShare,
-        initDocToc,
+        renderShowsActivitiesPage,
+        initShowsActivities,
         setPageTitle,
         escapeHtml,
         revealPage,
@@ -82,15 +82,14 @@
       try {
         const site = await loadSiteData();
         const page = site.activities;
-        setPageTitle(site, page?.headline ?? "Activities");
+        setPageTitle(site, page?.headline ?? "Shows & activities");
         document.querySelector('meta[name="description"]').setAttribute(
           "content",
           page?.metaDescription ??
-            "Activities at Elk Grove Lunar New Year Tết 2027 — programming and things to do at the festival.",
+            "Shows & activities at Elk Grove Lunar New Year Tết 2027: stage shows, pageants and things to do at the festival.",
         );
-        document.getElementById("main").innerHTML = renderActivitySignupsPage(page);
-        initDocToc();
-        if (typeof initProgrammingFlierShare === "function") initProgrammingFlierShare();
+        document.getElementById("main").innerHTML = renderShowsActivitiesPage(page);
+        initShowsActivities(page);
         mountFooter(site);
         if (typeof revealPage === "function") revealPage();
       } catch (err) {

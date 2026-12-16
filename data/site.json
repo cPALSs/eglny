@@ -13,8 +13,14 @@
     "endDate": "2027-02-14",
     "weekdayHint": "SAT & SUN",
     "weatherStatus": "Planning",
-    "weatherStatusByDay": { "sat": "Planning", "sun": "Planning" },
-    "weatherNoteByDay": { "sat": "", "sun": "" },
+    "weatherStatusByDay": {
+      "sat": "Planning",
+      "sun": "Planning"
+    },
+    "weatherNoteByDay": {
+      "sat": "",
+      "sun": ""
+    },
     "weatherStatusHref": "/weather/",
     "venue": "Elk Grove Park, California",
     "venueShort": "Elk Grove Park",
@@ -75,7 +81,7 @@
   "sneakPreview": {
     "headline": "Sneak preview",
     "lead": "See what's in store for the Year of the Goat!",
-    "activitiesLabel": "Activities",
+    "activitiesLabel": "Shows & activities",
     "activitiesHref": "/activities/",
     "foodLabel": "Food menu",
     "foodHref": "/food/",
@@ -658,9 +664,9 @@
     ]
   },
   "activities": {
-    "headline": "Activities",
-    "lead": "Programming and things to do at the festival.",
-    "metaDescription": "Activities at Elk Grove Lunar New Year Tết 2027 — programming and things to do at the festival.",
+    "headline": "Shows & activities",
+    "lead": "Stage shows, pageants and things to do at the festival. Tap a card for details and how to take part.",
+    "metaDescription": "Shows & activities at Elk Grove Lunar New Year Tết 2027: stage shows, pageants and things to do at the festival.",
     "programs": [
       {
         "id": "star-of-spring",
@@ -678,18 +684,34 @@
             "width": 22.2,
             "height": 17.5
           }
-        }
+        },
+        "summary": "A mini-pageant for girls ages 6–13, hosted by Miss & Miss Teen Vietnam Northern California."
       }
-    ]
+    ],
+    "intro": {
+      "text": "Want to perform or speak on stage? Send a request on Activity sign-ups.",
+      "linkLabel": "Activity sign-ups",
+      "linkHref": "/activity-signups/"
+    }
   },
   "attendees": {
     "headline": "Visit",
-    "lead": "Guest guides for the festival weekend — activities, food, maps, and what to expect on site.",
+    "lead": "Guest guides for the festival weekend: getting here, shows and activities, food, and what to expect on site.",
     "links": [
       {
-        "title": "Activities",
-        "body": "Programming and things to do at the festival.",
+        "title": "Getting here & parking",
+        "body": "Directions, $5 presale parking ($10 at the gate), free accessible parking, rideshare, and transit.",
+        "href": "/getting-here/"
+      },
+      {
+        "title": "Shows & activities",
+        "body": "Stage shows, pageants and things to do at the festival.",
         "href": "/activities/"
+      },
+      {
+        "title": "Kids Village",
+        "body": "Family play area — details and a feed-the-lion demo while the full program lands.",
+        "href": "/kids-village/"
       },
       {
         "title": "Food menu",
@@ -700,16 +722,6 @@
         "title": "Vendors",
         "body": "Round 1 craft merchants and nonprofit community tables. Food is on the food menu; children’s activity tables will be on Kids Village.",
         "href": "/vendors/"
-      },
-      {
-        "title": "Kids Village",
-        "body": "Family play area — details and a feed-the-lion demo while the full program lands.",
-        "href": "/kids-village/"
-      },
-      {
-        "title": "Getting here & parking",
-        "body": "Directions, $5 presale parking ($10 at the gate), free accessible parking, rideshare, and transit.",
-        "href": "/getting-here/"
       }
     ]
   },

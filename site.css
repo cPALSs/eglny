@@ -5031,3 +5031,51 @@ a.co-chair-name {
 
 /* .weather-day-square p { margin: 0 } would otherwise zero the flag's spacing. */
 .weather-day-square .live-forecast-flag { margin-bottom: 1rem; }
+
+/* Shows & activities: flier cards + details modal */
+.shows-section { padding-top: 0; margin-top: 0; }
+.shows-intro { margin: 0 0 1.25rem; }
+.shows-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.shows-card {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.shows-card-flier {
+  flex: 0 0 9.5rem;
+  border-radius: calc(var(--ls-radius, 0.75rem) - 0.25rem);
+  overflow: hidden;
+  line-height: 0;
+}
+.shows-card-flier img { width: 100%; height: auto; display: block; }
+.shows-card-copy { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.shows-card-title { font-size: 1.2rem; }
+.shows-card-more { color: var(--ls-primary); font-weight: 600; font-size: 0.95rem; margin-top: 0.25rem; }
+@media (max-width: 560px) {
+  .shows-card { flex-direction: column; align-items: stretch; }
+  .shows-card-flier { flex-basis: auto; }
+}
+.shows-modal { --ls-dialog-width: 34rem; }
+.shows-modal-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  padding: 0.15rem 0.4rem;
+  cursor: pointer;
+}
+.shows-modal-flier { margin: 1rem 0 0; }
+.shows-modal-body p { margin: 0 0 0.85rem; }
+.shows-modal-actions { justify-content: flex-start; margin-top: 0.25rem; }
