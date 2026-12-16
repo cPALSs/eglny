@@ -953,7 +953,7 @@ document.getElementById('fit').onclick=()=>{const b=boundsOf((L,li)=>visible.has
 // ---------- vendor share link: ?for=AFG highlights the booths tagged "(AFG)" ----------
 const VENDOR_NAMES={AFG:'America Furniture Gallery'};   // tag in booth names -> display name
 const HL_TAG=(new URLSearchParams(location.search).get('for')||'').replace(/[^\w-]/g,''), HL_RE=HL_TAG?new RegExp('\\('+HL_TAG+'\\)','i'):null;
-function isHL(f){ return !!HL_RE&&f.kind==='poly'&&/booth/i.test(f.name)&&HL_RE.test(f.name); }   // highlighted booths also turn cyan in 3D
+function isHL(f){ return !!HL_RE&&f.kind==='poly'&&/booth/i.test(f.name)&&((f.share||'').toUpperCase()===HL_TAG.toUpperCase()||HL_RE.test(f.name)); }   // f.share = vendor tag for share links (not shown)   // highlighted booths also turn cyan in 3D
 function highlightVendor(){
   const tag=HL_TAG; if(!tag) return;
   const feats=[], b=new maplibregl.LngLatBounds();
