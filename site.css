@@ -5072,6 +5072,7 @@ a.co-chair-name {
   .shows-card-flier { flex-basis: auto; }
 }
 .ls-lightbox-caption strong { font-size: 1.05em; }
+.shows-caption-body { display: block; }
 .ls-lightbox-action.shows-lightbox-cta {
   background: var(--ls-primary);
   color: var(--ls-primary-foreground, #fff);
