@@ -1596,7 +1596,7 @@
           `<a href="${escapeHtml(intro.linkHref)}">${escapeHtml(intro.linkLabel)}</a>`,
         );
       }
-      introHtml = `<p class="shows-intro">${text}</p>`;
+      introHtml = text;
     }
     const cards = programs
       .map((p, i) => {
@@ -1621,10 +1621,9 @@
     return `
       <section class="hero">
         <h1>${escapeHtml(page?.headline ?? "Shows & activities")}</h1>
-        ${page?.lead ? `<p class="hero-lead">${escapeHtml(page.lead)}</p>` : ""}
+        ${page?.lead || introHtml ? `<p class="hero-lead">${[page?.lead ? escapeHtml(page.lead) : "", introHtml].filter(Boolean).join(" ")}</p>` : ""}
       </section>
       <section class="content-section shows-section">
-        ${introHtml}
         <ul class="shows-cards">${cards}</ul>
       </section>`;
   }
