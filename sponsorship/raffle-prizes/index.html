@@ -80,9 +80,6 @@
       </ul>
       <p>We'll reply to arrange drop-off or pickup.</p>
 
-      <h2 id="prizes">Prizes so far</h2>
-      <div id="prize-list"><p>We'll list prizes here as they're confirmed.</p></div>
-
       <h2>Good to know</h2>
       <p>Raffle tickets are sold in person at the festival. Winners are drawn on stage during the festival weekend.</p>
       <p>Want to do more? See <a href="/fund-the-festival/">Fund The Festival</a> and our other <a href="/sponsorship/#partner">ways to partner with us</a>.</p>
@@ -95,23 +92,11 @@
   <script src="../../site.js"></script>
   <script>
     (async function () {
-      const { initPageShell, loadSiteData, loadJsonData, mountFooter, revealPage, escapeHtml } = window.EglnySite;
+      const { initPageShell, loadSiteData, mountFooter, revealPage } = window.EglnySite;
       initPageShell("sponsorship");
       try {
         const site = await loadSiteData();
         mountFooter(site);
-      } catch (_) {}
-      try {
-        const data = await loadJsonData("data/raffle-prizes-2027.json");
-        const prizes = (data && data.prizes) || [];
-        if (prizes.length) {
-          const items = prizes.map((p) => {
-            const value = p.value ? ` <span class="muted">($${Number(p.value).toLocaleString()} value)</span>` : "";
-            const donor = p.donor ? `, donated by ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.donor)}</a>` : escapeHtml(p.donor)}` : "";
-            return `<li><strong>${escapeHtml(p.prize)}</strong>${donor}${value}</li>`;
-          }).join("");
-          document.getElementById("prize-list").innerHTML = `<ul>${items}</ul>`;
-        }
       } catch (_) {}
       if (typeof revealPage === "function") revealPage();
     })();
