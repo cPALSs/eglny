@@ -5080,6 +5080,6 @@ a.co-chair-name {
 }
 .ls-lightbox-action.shows-lightbox-cta:hover { background: var(--ls-primary-hover, var(--ls-primary)); }
 @media (max-width: 560px) {
-  .ls-lightbox-caption { font-size: 0.8rem; line-height: 1.4; }
-  .ls-lightbox-action.shows-lightbox-cta { font-size: 0.85rem; }
+  .ls-lightbox-caption { font-size: 0.72rem; line-height: 1.4; }
+  .ls-lightbox-action.shows-lightbox-cta { font-size: 0.78rem; }
 }
