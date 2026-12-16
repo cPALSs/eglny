@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-ls-theme="vermillion" data-ls-scheme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html { background: #1a0806; color-scheme: dark; }
+    html[data-theme="light"] { background: #ffffff; color-scheme: light; }
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] { background: #ffffff; color-scheme: light; }
+    }
+    html.js:not(.is-hydrated) body { visibility: hidden; }
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Donate a Raffle Prize — Elk Grove Lunar New Year Tết</title>
+  <script src="../../clean-urls.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = sessionStorage.getItem("eglny-theme");
+        if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.documentElement.setAttribute("data-ls-scheme", t); }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
+  <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
+  <link rel="stylesheet" href="../../site.css" />
+  <meta name="description" content="Donate a raffle prize for Elk Grove Lunar New Year Tết 2027. Restaurant gift cards are our top ask; proceeds go to local charities." />
+  <link rel="canonical" href="https://eglny.com/sponsorship/raffle-prizes/" />
+  <meta property="og:title" content="Donate a Raffle Prize — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Donate a raffle prize for Elk Grove Lunar New Year Tết 2027. Restaurant gift cards are our top ask; proceeds go to local charities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eglny.com/sponsorship/raffle-prizes/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Donate a Raffle Prize — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Donate a raffle prize for Elk Grove Lunar New Year Tết 2027. Restaurant gift cards are our top ask; proceeds go to local charities." />
+  <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+  <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
+  <script src="../../analytics.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="page-wrap" id="main">
+    <div style="max-width: 42rem; margin: 0 auto;">
+      <section class="hero">
+        <h1>Donate a Raffle Prize</h1>
+        <p class="hero-lead">Help fill the prize table for our first festival raffle at Elk Grove Lunar New Year Tết 2027, Saturday and Sunday, February 13–14, at Elk Grove Regional Park. Raffle proceeds go to the local charities we're featuring at the festival.</p>
+      </section>
+
+      <article class="blog-prose">
+      <h2>What we're looking for</h2>
+      <ol>
+        <li><strong>Restaurant gift cards.</strong> Our top ask, and the easiest to give. Any amount is welcome, and we can bundle a few cards into one prize.</li>
+        <li><strong>Gift cards to local shops and services.</strong> Groceries, salons, coffee, entertainment and more.</li>
+        <li><strong>Products and experiences.</strong> Gift baskets, a Tết treat basket, electronics, home goods, or passes to a class or attraction.</li>
+      </ol>
+
+      <h2>How your business is thanked</h2>
+      <ul>
+        <li>Your business is named on the main stage when your prize is drawn.</li>
+        <li>Your business is named with your prize at the raffle table all weekend.</li>
+        <li>You receive a donation acknowledgment from Community Partners Advocate of Little Saigon Sacramento (cPALSs), a 501(c)(3) nonprofit, for your records.</li>
+      </ul>
+
+      <h2>How to donate</h2>
+      <p>Email <a href="mailto:sponsorship@eglny.com?subject=Raffle%20prize%20donation">sponsorship@eglny.com</a> with:</p>
+      <ul>
+        <li>Your business name and a contact person</li>
+        <li>What you're donating and its value</li>
+        <li>How you'd like your business named on stage</li>
+      </ul>
+      <p>We'll reply to arrange drop-off or pickup.</p>
+
+      <h2>Good to know</h2>
+      <p>Raffle tickets are sold in person at the festival. Winners are drawn on stage during the festival weekend.</p>
+      <p>Want to do more? See <a href="/fund-the-festival/">Fund The Festival</a> and our other <a href="/sponsorship/#partner">ways to partner with us</a>.</p>
+      </article>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/vendor/lsds/lsds.iife.js"></script>
+  <script src="../../doc-scroll.js"></script>
+  <script src="../../site.js"></script>
+  <script>
+    (async function () {
+      const { initPageShell, loadSiteData, mountFooter, revealPage } = window.EglnySite;
+      initPageShell("sponsorship");
+      try {
+        const site = await loadSiteData();
+        mountFooter(site);
+      } catch (_) {}
+      if (typeof revealPage === "function") revealPage();
+    })();
+  </script>
+</body>
+</html>

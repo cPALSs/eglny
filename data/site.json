@@ -1257,7 +1257,7 @@
     "headline": "Sponsorship",
     "lead": "Partner with Elk Grove Lunar New Year Tết 2027 — unlock named experiences on the ground, or start from the leave-behind packet.",
     "partnerTitle": "Partner with us",
-    "partnerIntro": "Two ways to start: build a package in Fund The Festival, or download the cash sponsorship packet PDF.",
+    "partnerIntro": "Build a package in Fund The Festival, download the cash sponsorship packet PDF, or donate a prize for the festival raffle.",
     "partnerContactNote": "Questions? Email sponsorship@eglny.com.",
     "partnerContactEmail": "sponsorship@eglny.com",
     "thankYouTitle": "Thank You, 2026 Festival Sponsors",
@@ -1275,6 +1275,11 @@
         "body": "PDF overview of sponsorship opportunities, benefits, and how to partner with the festival.",
         "href": "https://drive.google.com/file/d/1lcY0v0KhtJf_gxRvhqQPTJRiHPVRB4IO/view",
         "external": true
+      },
+      {
+        "title": "Donate a Raffle Prize",
+        "body": "Give a restaurant gift card or other prize for our first festival raffle. Your business is thanked on stage at the drawing.",
+        "href": "/sponsorship/raffle-prizes/"
       }
     ]
   }
