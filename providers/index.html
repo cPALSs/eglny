@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-ls-theme="vermillion" data-ls-scheme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html { background: #1a0806; color-scheme: dark; }
+    html[data-theme="light"] { background: #ffffff; color-scheme: light; }
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] { background: #ffffff; color-scheme: light; }
+    }
+    html.js:not(.is-hydrated) body { visibility: hidden; }
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Providers — Elk Grove Lunar New Year Tết</title>
+  <script src="../clean-urls.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = sessionStorage.getItem("eglny-theme");
+        if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.documentElement.setAttribute("data-ls-scheme", t); }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
+  <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <meta name="description" content="Production services, insurance, print, photo and the tools we use to produce Elk Grove Lunar New Year Tết, listed on the Festival Organizer Resource." />
+  <link rel="canonical" href="https://eglny.com/providers/" />
+  <meta property="og:title" content="Providers — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Production services, insurance, print, photo and the tools we use to produce Elk Grove Lunar New Year Tết, listed on the Festival Organizer Resource." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eglny.com/providers/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Providers — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Production services, insurance, print, photo and the tools we use to produce Elk Grove Lunar New Year Tết, listed on the Festival Organizer Resource." />
+  <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+  <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
+  <script src="../analytics.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="page-wrap" id="main">
+    <div style="max-width: 42rem; margin: 0 auto;">
+      <section class="hero">
+        <h1>Providers</h1>
+        <p class="hero-lead">The businesses and tools behind the festival weekend.</p>
+      </section>
+      <article class="blog-prose">
+        <p>Venues, production services, insurance, print, photography and the tools we use to produce Elk Grove Lunar New Year Tết are listed on the <strong>Festival Organizer Resource</strong>, a shared page for festival organizers in the Sacramento area. It shows the years we have worked with each provider.</p>
+        <p>We keep the list in the open to build toward a fair bid process: when the festival needs a service, we look to the providers on the list for quotes.</p>
+        <p><a class="ls-btn ls-btn--primary btn btn-primary" href="https://festival.cpalss.com/providers" target="_blank" rel="noopener">See the providers list</a></p>
+        <p>Offer a service for festivals, or see something to correct? Write to <a class="ls-link" href="mailto:contact@eglny.com">contact@eglny.com</a>.</p>
+      </article>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/vendor/lsds/lsds.iife.js"></script>
+  <script src="../doc-scroll.js"></script>
+  <script src="../site.js"></script>
+  <script>
+    (async function () {
+      const { initPageShell, loadSiteData, mountFooter, revealPage } = window.EglnySite;
+      initPageShell("providers");
+      try {
+        const site = await loadSiteData();
+        mountFooter(site);
+      } catch (_) {}
+      if (typeof revealPage === "function") revealPage();
+    })();
+  </script>
+</body>
+</html>

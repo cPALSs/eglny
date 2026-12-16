@@ -584,7 +584,7 @@
   },
   "production": {
     "headline": "Production",
-    "lead": "Team, volunteering, activity sign-ups, sponsorship, vendor booths, and the tools that build the festival weekend.",
+    "lead": "Team, volunteering, activity sign-ups, sponsorship, vendor booths, providers, and the tools that build the festival weekend.",
     "links": [
       {
         "title": "Team",
@@ -610,6 +610,11 @@
         "title": "Vendor booths",
         "body": "Single booths on Eventeny, Custom Zones for a named corner, selection rounds, and fees.",
         "href": "/vendor-booths/"
+      },
+      {
+        "title": "Providers",
+        "body": "Venues, production services, insurance, print, photo and the tools we use, on the Festival Organizer Resource.",
+        "href": "/providers/"
       }
     ]
   },

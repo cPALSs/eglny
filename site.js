@@ -189,6 +189,7 @@
           { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "booths", label: "Vendor booths", navLabel: "Vendor booths", href: "/vendor-booths/" },
           { id: "weather", label: "Weather policy", navLabel: "Weather policy", href: "/weather/" },
+          { id: "providers", label: "Providers", navLabel: "Providers", href: "/providers/" },
         ],
       },
       {
