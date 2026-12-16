@@ -1632,18 +1632,18 @@
         const id = p.id || slugifyHeading(p.title || "program");
         const flier = p.flier;
         const thumb = flier?.src
-          ? `<span class="shows-card-flier"><img src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async" width="1080" height="1334" /></span>`
+          ? `<button type="button" class="shows-card-flier" data-show-index="${i}" aria-haspopup="dialog" aria-label="View flier: ${escapeHtml(p.title || "Program")}"><img src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async" width="1080" height="1334" /></button>`
           : "";
         return `
         <li class="shows-card-item" id="${escapeHtml(id)}">
-          <button type="button" class="ls-card ls-card--interactive shows-card" data-show-index="${i}" aria-haspopup="dialog">
+          <div class="ls-card shows-card">
             ${thumb}
-            <span class="shows-card-copy">
-              <span class="ls-card-title shows-card-title">${escapeHtml(p.title || "Program")}</span>
-              ${p.summary ? `<span class="ls-card-body shows-card-summary">${escapeHtml(p.summary)}</span>` : ""}
-              <span class="shows-card-more">Details${p.ctaLabel ? " &amp; how to join" : ""}</span>
-            </span>
-          </button>
+            <div class="shows-card-copy">
+              <h2 class="ls-card-title shows-card-title">${escapeHtml(p.title || "Program")}</h2>
+              ${p.summary ? `<p class="ls-card-body shows-card-summary">${escapeHtml(p.summary)}</p>` : ""}
+              <button type="button" class="shows-card-more" data-show-index="${i}" aria-haspopup="dialog">Details${p.ctaLabel ? " &amp; how to join" : ""}</button>
+            </div>
+          </div>
         </li>`;
       })
       .join("");
@@ -1683,13 +1683,14 @@
     };
     root.querySelectorAll("[data-show-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = items.findIndex((it) => it.id === btn.closest(".shows-card-item")?.id);
-        open(idx, btn);
+        const card = btn.closest(".shows-card-item");
+        const idx = items.findIndex((it) => it.id === card?.id);
+        open(idx, card?.querySelector(".shows-card-flier") || btn);
       });
     });
     const hash = decodeURIComponent((location.hash || "").slice(1));
     const fromHash = hash ? items.findIndex((it) => it.id === hash) : -1;
-    if (fromHash >= 0) open(fromHash, root.querySelector(`#${CSS.escape(hash)} [data-show-index]`));
+    if (fromHash >= 0) open(fromHash, root.querySelector(`#${CSS.escape(hash)} .shows-card-flier`));
   }
 
   /** Flier zoom, share/copy, and QR hotspot live in LSDS (`.ls-flier`). Call after rendering flier markup. */
