@@ -5092,3 +5092,6 @@ a.co-chair-name {
 .programming-group .content-section.programming-subsection + .content-section.programming-subsection { border-top: none; margin-top: 1rem; }
 .programming-subsection h3 { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .ls-doc-toc-link.ls-doc-toc-link--sub { padding-left: 1.6rem; font-size: 0.92em; }
+.ls-card.shows-card { border: none; padding: 0; background: transparent; box-shadow: none; }
+.ls-card.shows-card:hover { background: transparent; }
+.ls-card.shows-card:hover .shows-card-title { color: var(--ls-primary); }
