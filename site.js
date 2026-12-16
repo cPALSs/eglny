@@ -1676,7 +1676,7 @@
           ? `<p class="ls-dialog-actions shows-modal-actions"><a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(p.ctaHref)}" target="_blank" rel="noopener">${escapeHtml(p.ctaLabel)}</a></p>`
           : "";
       titleEl.textContent = p.title || "Program";
-      bodyEl.innerHTML = `${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}${cta}${flierHtml}`;
+      bodyEl.innerHTML = `${flierHtml}${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}${cta}`;
       window.LSDS?.initFliers?.(bodyEl);
       dialog.showModal();
     };

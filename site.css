@@ -5040,10 +5040,15 @@ a.co-chair-name {
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+@media (max-width: 860px) {
+  .shows-cards { grid-template-columns: 1fr; }
 }
 .shows-card {
   width: 100%;
+  height: 100%;
   flex-direction: row;
   align-items: center;
   gap: 1.25rem;
@@ -5053,7 +5058,7 @@ a.co-chair-name {
   cursor: pointer;
 }
 .shows-card-flier {
-  flex: 0 0 9.5rem;
+  flex: 0 0 8rem;
   border-radius: calc(var(--ls-radius, 0.75rem) - 0.25rem);
   overflow: hidden;
   line-height: 0;
@@ -5076,6 +5081,7 @@ a.co-chair-name {
   padding: 0.15rem 0.4rem;
   cursor: pointer;
 }
-.shows-modal-flier { margin: 1rem 0 0; }
+.shows-modal-flier { margin: 0 0 1rem; width: 100%; max-width: none; }
+.shows-modal-flier .ls-flier-img { width: 100%; height: auto; }
 .shows-modal-body p { margin: 0 0 0.85rem; }
-.shows-modal-actions { justify-content: flex-start; margin-top: 0.25rem; }
+.shows-modal-actions { justify-content: flex-start; margin: 0.25rem 0 0; }
