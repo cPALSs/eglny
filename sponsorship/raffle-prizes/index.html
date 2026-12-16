@@ -49,42 +49,61 @@
 </head>
 <body>
   <div id="site-nav"></div>
-  <main class="page-wrap" id="main">
-    <div style="max-width: 42rem; margin: 0 auto;">
-      <section class="hero">
-        <h1>Donate a Raffle Prize</h1>
-        <p class="hero-lead">Help fill the prize table for our first festival raffle at Elk Grove Lunar New Year Tết 2027, Saturday and Sunday, February 13–14, at Elk Grove Regional Park. Raffle proceeds go to the local charities we're featuring at the festival.</p>
+  <main class="page-wrap page-wrap--doc" id="main">
+    <section class="hero">
+      <h1>Donate a Raffle Prize</h1>
+      <p class="ls-lead">Help fill the prize table for our first festival raffle at Elk Grove Lunar New Year Tết 2027, Saturday and Sunday, February 13–14, at Elk Grove Regional Park. Raffle proceeds go to the local charities we're featuring at the festival.</p>
+    </section>
+    <div class="ls-doc-layout" data-ls-toc-drawer>
+      <nav class="ls-doc-toc" data-ls-toc aria-label="On this page">
+      <p class="ls-doc-toc-label">On this page</p>
+      <a class="ls-doc-toc-link" href="#looking-for" data-toc-target="looking-for">What we're looking for</a>
+      <a class="ls-doc-toc-link" href="#thank-you" data-toc-target="thank-you">How your business is thanked</a>
+      <a class="ls-doc-toc-link" href="#how-to-donate" data-toc-target="how-to-donate">How to donate</a>
+      <a class="ls-doc-toc-link" href="#good-to-know" data-toc-target="good-to-know">Good to know</a>
+      </nav>
+      <div class="ls-doc-main">
+      <section class="ls-doc-section" id="looking-for" data-doc-section>
+        <h2 class="ls-section-heading">What we're looking for</h2>
+        <div class="ls-prose">
+          <ol>
+            <li><strong>Restaurant gift cards.</strong> Our top ask, and the easiest to give. Any amount is welcome, and we can bundle a few cards into one prize.</li>
+            <li><strong>Gift cards to local shops and services.</strong> Groceries, salons, coffee, entertainment and more.</li>
+            <li><strong>Products and experiences.</strong> Gift baskets, a Tết treat basket, electronics, home goods, or passes to a class or attraction.</li>
+          </ol>
+        </div>
       </section>
-
-      <article class="blog-prose">
-      <h2>What we're looking for</h2>
-      <ol>
-        <li><strong>Restaurant gift cards.</strong> Our top ask, and the easiest to give. Any amount is welcome, and we can bundle a few cards into one prize.</li>
-        <li><strong>Gift cards to local shops and services.</strong> Groceries, salons, coffee, entertainment and more.</li>
-        <li><strong>Products and experiences.</strong> Gift baskets, a Tết treat basket, electronics, home goods, or passes to a class or attraction.</li>
-      </ol>
-
-      <h2>How your business is thanked</h2>
-      <ul>
-        <li>Your business and prize are listed on eglny.com, with a link to your website (optional).</li>
-        <li>Your business is named on the main stage when your prize is drawn.</li>
-        <li>Your business is named with your prize at the raffle table all weekend.</li>
-        <li>You receive a donation acknowledgment for your records from the Vietnamese American Community of Sacramento (VACOS), the 501(c)(3) nonprofit that runs the raffle.</li>
-      </ul>
-
-      <h2>How to donate</h2>
-      <p>Email <a href="mailto:sponsorship@eglny.com?subject=Raffle%20prize%20donation">sponsorship@eglny.com</a> with:</p>
-      <ul>
-        <li>Your business name and a contact person</li>
-        <li>What you're donating and its value</li>
-        <li>How you'd like your business named, or if you'd rather not be listed</li>
-      </ul>
-      <p>We'll reply to arrange drop-off or pickup.</p>
-
-      <h2>Good to know</h2>
-      <p>Raffle tickets are sold in person at the festival. Winners are drawn on stage during the festival weekend.</p>
-      <p>Want to do more? See <a href="/fund-the-festival/">Fund The Festival</a> and our other <a href="/sponsorship/#partner">ways to partner with us</a>.</p>
-      </article>
+      <section class="ls-doc-section" id="thank-you" data-doc-section>
+        <h2 class="ls-section-heading">How your business is thanked</h2>
+        <div class="ls-prose">
+          <ul>
+            <li>Your business and prize are listed on eglny.com, with a link to your website (optional).</li>
+            <li>Your business is named on the main stage when your prize is drawn.</li>
+            <li>Your business is named with your prize at the raffle table all weekend.</li>
+            <li>You receive a donation acknowledgment for your records from the Vietnamese American Community of Sacramento (VACOS), the 501(c)(3) nonprofit that runs the raffle.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="ls-doc-section" id="how-to-donate" data-doc-section>
+        <h2 class="ls-section-heading">How to donate</h2>
+        <div class="ls-prose">
+          <p>Email <a class="ls-link" href="mailto:sponsorship@eglny.com?subject=Raffle%20prize%20donation">sponsorship@eglny.com</a> with:</p>
+          <ul>
+            <li>Your business name and a contact person</li>
+            <li>What you're donating and its value</li>
+            <li>How you'd like your business named, or if you'd rather not be listed</li>
+          </ul>
+          <p>We'll reply to arrange drop-off or pickup.</p>
+        </div>
+      </section>
+      <section class="ls-doc-section" id="good-to-know" data-doc-section>
+        <h2 class="ls-section-heading">Good to know</h2>
+        <div class="ls-prose">
+          <p>Raffle tickets are sold in person at the festival. Winners are drawn on stage during the festival weekend.</p>
+          <p>Want to do more? See <a class="ls-link" href="/fund-the-festival/">Fund The Festival</a> and our other <a class="ls-link" href="/sponsorship/#partner">ways to partner with us</a>.</p>
+        </div>
+      </section>
+      </div>
     </div>
   </main>
   <div id="site-footer"></div>
@@ -93,8 +112,9 @@
   <script src="../../site.js"></script>
   <script>
     (async function () {
-      const { initPageShell, loadSiteData, mountFooter, revealPage } = window.EglnySite;
+      const { initPageShell, loadSiteData, mountFooter, revealPage, initDocToc } = window.EglnySite;
       initPageShell("sponsorship");
+      initDocToc();
       try {
         const site = await loadSiteData();
         mountFooter(site);
