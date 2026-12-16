@@ -584,7 +584,7 @@
   },
   "production": {
     "headline": "Production",
-    "lead": "Team, volunteering, activity sign-ups, sponsorship, vendor booths, providers, and the tools that build the festival weekend.",
+    "lead": "Team, volunteering, activity sign-ups, vendor booths, sponsorship, providers, and the tools that build the festival weekend.",
     "links": [
       {
         "title": "Team",
@@ -602,14 +602,14 @@
         "href": "/activity-signups/"
       },
       {
-        "title": "Sponsorship",
-        "body": "Partner pathways — Fund The Festival, sponsorship packet, and thank you to our 2026 sponsors.",
-        "href": "/sponsorship/"
-      },
-      {
         "title": "Vendor booths",
         "body": "Single booths on Eventeny, Custom Zones for a named corner, selection rounds, and fees.",
         "href": "/vendor-booths/"
+      },
+      {
+        "title": "Sponsorship",
+        "body": "Partner pathways — Fund The Festival, sponsorship packet, and thank you to our 2026 sponsors.",
+        "href": "/sponsorship/"
       },
       {
         "title": "Providers",

@@ -186,10 +186,10 @@
             navLabel: "Activity sign-ups",
             href: "/activity-signups/",
           },
-          { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "booths", label: "Vendor booths", navLabel: "Vendor booths", href: "/vendor-booths/" },
-          { id: "weather", label: "Weather policy", navLabel: "Weather policy", href: "/weather/" },
+          { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "providers", label: "Providers", navLabel: "Providers", href: "/providers/" },
+          { id: "weather", label: "Weather policy", navLabel: "Weather policy", href: "/weather/" },
         ],
       },
       {
