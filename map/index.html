@@ -187,7 +187,7 @@ const CL_MAX={zone:34,venue:22,feature:16,lot:15,flood:12};
 function labelClass(f,Lname){
   if(f.no_label) return null;
   if(f.label) return 'venue';
-  if(shortName(Lname)!=='Zones, parking & gates') return null;
+  if(!Lname.startsWith('1 ')) return null;
   if(f.kind==='pt') return f.style==='gate'?'gate':null;
   return {zone:'zone',park:'lot',ada:'lot',load:'lot',ride:'feature',beer:'feature',flood:'flood'}[f.style]||null;
 }
