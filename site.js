@@ -1628,66 +1628,39 @@
       </section>`;
   }
 
-  function ensureShowsModal() {
-    let dialog = document.getElementById("shows-modal");
-    if (dialog) return dialog;
-    dialog = document.createElement("dialog");
-    dialog.id = "shows-modal";
-    dialog.className = "ls-dialog shows-modal";
-    dialog.setAttribute("aria-labelledby", "shows-modal-title");
-    dialog.innerHTML = `
-      <div class="ls-dialog-inner">
-        <form method="dialog" class="ls-dialog-header">
-          <h2 class="ls-dialog-title" id="shows-modal-title"></h2>
-          <button type="submit" class="shows-modal-close" aria-label="Close">&times;</button>
-        </form>
-        <div class="ls-dialog-body shows-modal-body"></div>
-      </div>`;
-    document.body.appendChild(dialog);
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    return dialog;
-  }
-
+  /** Card tap opens the LSDS lightbox: flier + caption (title, details) + register action. Arrows step through all shows. */
   function initShowsActivities(page, root = document) {
-    const programs = page?.programs ?? [];
-    const dialog = ensureShowsModal();
-    const titleEl = dialog.querySelector(".ls-dialog-title");
-    const bodyEl = dialog.querySelector(".shows-modal-body");
-    const open = (p) => {
-      const flier = p.flier;
-      const flierAlt = flier?.alt || p.title || "Program flier";
-      const qr = flier?.qr;
-      const qrHtml =
-        qr?.href && [qr.left, qr.top, qr.width, qr.height].every(Number.isFinite)
-          ? `<a class="ls-flier-qr" href="${escapeHtml(qr.href)}" target="_blank" rel="noopener" style="--ls-flier-qr-x:${qr.left}%;--ls-flier-qr-y:${qr.top}%;--ls-flier-qr-w:${qr.width}%;--ls-flier-qr-h:${qr.height}%" aria-label="Scan QR code to register for ${escapeHtml(p.title || "this program")}"></a>`
-          : "";
-      const flierHtml = flier?.src
-        ? `<figure class="ls-flier programming-flier shows-modal-flier" data-ls-flier-title="${escapeHtml(p.title || "Program flier")}">
-            <a class="ls-flier-open" href="${escapeHtml(flier.src)}" data-ls-flier-src="${escapeHtml(flier.src)}" data-ls-flier-alt="${escapeHtml(flierAlt)}" data-ls-flier-caption="${escapeHtml(p.title || "")}">
-              <img class="ls-flier-img" src="${escapeHtml(flier.src)}" alt="${escapeHtml(flierAlt)}" width="1080" height="1334" />
-            </a>${qrHtml}
-          </figure>`
-        : "";
-      const cta =
-        p.ctaHref && p.ctaLabel
-          ? `<p class="ls-dialog-actions shows-modal-actions"><a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(p.ctaHref)}" target="_blank" rel="noopener">${escapeHtml(p.ctaLabel)}</a></p>`
-          : "";
-      titleEl.textContent = p.title || "Program";
-      bodyEl.innerHTML = `${flierHtml}${p.body ? `<p>${escapeHtml(p.body)}</p>` : ""}${cta}`;
-      window.LSDS?.initFliers?.(bodyEl);
-      dialog.showModal();
+    const programs = (page?.programs ?? []).filter((p) => p.flier?.src);
+    const items = programs.map((p) => ({
+      src: p.flier.src,
+      alt: p.flier.alt || p.title || "Program flier",
+      captionHtml: `<strong>${escapeHtml(p.title || "Program")}</strong>${p.body ? `<br>${escapeHtml(p.body)}` : ""}`,
+      cta: p.ctaHref && p.ctaLabel ? { href: p.ctaHref, label: p.ctaLabel } : null,
+      id: p.id || slugifyHeading(p.title || "program"),
+    }));
+    const renderChrome = (item, actions) => {
+      if (!item.cta) return;
+      const a = document.createElement("a");
+      a.className = "ls-lightbox-action shows-lightbox-cta";
+      a.href = item.cta.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = item.cta.label;
+      actions.appendChild(a);
+    };
+    const open = (index, trigger) => {
+      if (!window.LSDS?.openLightbox || !items[index]) return;
+      window.LSDS.openLightbox(items, index, { renderChrome, trigger });
     };
     root.querySelectorAll("[data-show-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const p = programs[Number(btn.dataset.showIndex)];
-        if (p) open(p);
+        const idx = items.findIndex((it) => it.id === btn.closest(".shows-card-item")?.id);
+        open(idx, btn);
       });
     });
     const hash = decodeURIComponent((location.hash || "").slice(1));
-    const fromHash = hash && programs.find((p) => (p.id || slugifyHeading(p.title || "program")) === hash);
-    if (fromHash) open(fromHash);
+    const fromHash = hash ? items.findIndex((it) => it.id === hash) : -1;
+    if (fromHash >= 0) open(fromHash, root.querySelector(`#${CSS.escape(hash)} [data-show-index]`));
   }
 
   /** Flier zoom, share/copy, and QR hotspot live in LSDS (`.ls-flier`). Call after rendering flier markup. */

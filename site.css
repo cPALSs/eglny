@@ -5050,7 +5050,7 @@ a.co-chair-name {
   width: 100%;
   height: 100%;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.25rem;
   text-align: left;
   font: inherit;
@@ -5071,17 +5071,11 @@ a.co-chair-name {
   .shows-card { flex-direction: column; align-items: stretch; }
   .shows-card-flier { flex-basis: auto; }
 }
-.shows-modal { --ls-dialog-width: 34rem; }
-.shows-modal-close {
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 1.75rem;
-  line-height: 1;
-  padding: 0.15rem 0.4rem;
-  cursor: pointer;
+.ls-lightbox-caption strong { font-size: 1.05em; }
+.ls-lightbox-action.shows-lightbox-cta {
+  background: var(--ls-primary);
+  color: var(--ls-primary-foreground, #fff);
+  border-color: var(--ls-primary);
+  font-weight: 600;
 }
-.shows-modal-flier { margin: 0 0 1rem; width: 100%; max-width: none; }
-.shows-modal-flier .ls-flier-img { width: 100%; height: auto; }
-.shows-modal-body p { margin: 0 0 0.85rem; }
-.shows-modal-actions { justify-content: flex-start; margin: 0.25rem 0 0; }
+.ls-lightbox-action.shows-lightbox-cta:hover { background: var(--ls-primary-hover, var(--ls-primary)); }
