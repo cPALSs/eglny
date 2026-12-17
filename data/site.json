@@ -21,7 +21,7 @@
       "sat": "",
       "sun": ""
     },
-    "weatherStatusHref": "/weather-watch/",
+    "weatherStatusHref": "/arrival-parking/#weather-watch",
     "venue": "Elk Grove Park, California",
     "venueShort": "Elk Grove Park",
     "address": "9950 Elk Grove Florin Rd, Elk Grove, CA",
@@ -169,7 +169,7 @@
           }
         ],
         "weatherNote": "Weather: shifts may be canceled for weather. If yours is, we'll email and text you.",
-        "weatherHref": "/weather-watch/",
+        "weatherHref": "/arrival-parking/#weather-watch",
         "weatherLinkLabel": "Festival weather status and policy",
         "ctaLabel": "Sign up for interest",
         "ctaHref": "https://app.buglevolunteers.com/registration?id=d0f3bb0b-d6b4-468c-809f-7011866f5222"
@@ -716,13 +716,8 @@
     "links": [
       {
         "title": "Arrival & parking",
-        "body": "Directions, $5 presale parking ($10 at the gate), free accessible parking, rideshare, and transit.",
+        "body": "Directions, festival weather watch, $5 presale parking ($10 at the gate), free accessible parking, rideshare, and transit.",
         "href": "/arrival-parking/"
-      },
-      {
-        "title": "Weather watch",
-        "body": "Saturday and Sunday festival status: planning, on, paused, or canceled. Check here before you head out.",
-        "href": "/weather-watch/"
       },
       {
         "title": "Festival map",
