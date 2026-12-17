@@ -165,7 +165,7 @@
 const COLORS={zone:'#29B6F6',flood:'#FFE600',gen:'#FF9800',cook:'#E65100',truck:'#BF360C',ambulance:'#E53935',tent:'#FFCC80',stage:'#FF6D00',beer:'#4FC3F7',beerline:'#FFA726',rideline:'#EA80FC',rideitem:'#E040FB',genpen:'#FFEB3B',cord:'#FFD600',
   park:'#1E88E5',ada:'#3D5AFE',wcbox:'#26A69A',dumpster:'#00897B',load:'#5C6BC0',ride:'#29B6F6',fire:'#FF1744',firelane:'#FF1744',barrier:'#FFD600',flag:'#FF5252',exitline:'#FF5252',train:'#D500F9',flagline:'#FFFFFF',queue:'#FFB300',outlane:'#B0BEC5',prep:'#FFB74D',table:'#FFFFFF'};
 const FILL={genpen:.2,cord:0,beerline:0,rideline:0,rideitem:.45,wcbox:.6,dumpster:.7,ada:.4,load:.4,zone:.3,flood:.35,gen:.8,cook:.8,truck:.8,ambulance:.85,tent:.25,stage:.55,beer:.33,park:.33,ride:.2,prep:0,table:.85,fire:0,firelane:.4,barrier:0,flag:0,exitline:0,train:0,flagline:0};
-const PINS={attendant:['<svg viewBox="0 0 24 24" width="66%" height="66%" fill="#FFB300"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5A4.5 4.5 0 0 1 10.5 11h3a4.5 4.5 0 0 1 4.5 4.5V21z"/></svg>','#212121','#FFB300'],speaker:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>','#212121','#FF9800'],dumpster:['<svg viewBox="0 0 24 24" width="66%" height="66%" fill="#FFFFFF"><path d="M2 7.5L4 4h16l2 3.5z"/><path d="M3.5 9h17l-1.3 9H4.8z"/><circle cx="7" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>','#455A64','#455A64'],aid:['<svg viewBox="0 0 24 24" width="62%" height="62%" fill="#FFFFFF"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>','#00843D','#00843D'],ext:['🧯','#FFFFFF','#C62828'],kext:['🧯','#FFF3E0','#E65100'],light:['💡','#212121','#FDD835'],exit:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M13 12h8M17 8l4 4-4 4"/></svg>','#0F9D58'],genset:['⚡','#212121','#FDD835'],
+const PINS={vehicle:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="#FFFFFF"><path d="M1.5 6h12v9h-12z"/><path d="M14.5 9h4.2l3.3 3.6V15h-7.5z"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>','#5D4037','#5D4037'],attendant:['<svg viewBox="0 0 24 24" width="66%" height="66%" fill="#FFB300"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5A4.5 4.5 0 0 1 10.5 11h3a4.5 4.5 0 0 1 4.5 4.5V21z"/></svg>','#212121','#FFB300'],speaker:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="#fff" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>','#212121','#FF9800'],dumpster:['<svg viewBox="0 0 24 24" width="66%" height="66%" fill="#FFFFFF"><path d="M2 7.5L4 4h16l2 3.5z"/><path d="M3.5 9h17l-1.3 9H4.8z"/><circle cx="7" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>','#455A64','#455A64'],aid:['<svg viewBox="0 0 24 24" width="62%" height="62%" fill="#FFFFFF"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>','#00843D','#00843D'],ext:['🧯','#FFFFFF','#C62828'],kext:['🧯','#FFF3E0','#E65100'],light:['💡','#212121','#FDD835'],exit:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M13 12h8M17 8l4 4-4 4"/></svg>','#0F9D58'],genset:['⚡','#212121','#FDD835'],
   info:['<b style="font:italic 700 1.05em Georgia,serif;line-height:1">i</b>','#FB8C00'],trash:['🗑️','#00897B'],wc:['<svg viewBox="0 0 24 24" width="70%" height="70%" fill="#FFFFFF"><circle cx="6.5" cy="4" r="2"/><path d="M4.5 7h4a1 1 0 0 1 1 1v6H8.2v7H4.8v-7H3.5V8a1 1 0 0 1 1-1z"/><rect x="11.4" y="3" width="1.2" height="18"/><circle cx="17.5" cy="4" r="2"/><path d="M15.6 7h3.8l2.3 8h-2.2v6h-3v-6h-2.2z"/></svg>','#00897B'],wash:['🚰','#26A69A'],gate:['◆','#1E88E5'],ops:['🚩','#1565C0'],star:['★','#F9A825'],tree:['🌳','#1B5E20','#66BB6A'],pin:['•','#444']};
 const FT=0.3048, K=Math.cos(38.39*Math.PI/180), MX=111320*K, MY=111320;
 const toM=(ll,o)=>[(ll[0]-o[0])*MX,(ll[1]-o[1])*MY];
@@ -218,7 +218,7 @@ function shortName(L){return L.split(' ').slice(1).join(' ');}
 // heights (ft) for the 3D view; everything else lies flat
 const HEIGHT={truck:11,wcbox:8.5,dumpster:6,table:2.5,stage:3};   // rides are 3D models
 const CANOPY={gen:[8,9],cook:[8,9],tent:[9,11]};        // pop-up tops: [eave ft, top ft]; legs below
-function canopyFt(f){ const c=CANOPY[f.style]; if(!c||/riser|stage|truck|trailer/i.test(f.name)) return null;
+function canopyFt(f){ const c=CANOPY[f.style]; if(!c||f.vehicle||/riser|stage|truck|trailer/i.test(f.name)) return null;   // a pad with a parked vehicle gets no canopy
   const big=Math.abs(polyAreaM(f.geom))>100; return big?[10,17,'gable']:c; }  // frame tent: 10 ft eave, ~17 ft ridge         // frame tents (main tent etc.)
 function polyAreaM(g){const o=g[0];let A=0;for(let i=0;i<g.length;i++){const a=toM(g[i],o),b=toM(g[(i+1)%g.length],o);A+=a[0]*b[1]-b[0]*a[1];}return A/2;}
 function heightFt(f){ if(/riser/i.test(f.name)) return 3; if(/changing|truck/i.test(f.name)) return 11; if(/seating/i.test(f.name)) return 1.5; return HEIGHT[f.style]||0; }
@@ -593,6 +593,28 @@ function buildModels(THREE,groups,o,k){
     g.position.set(ctr.x,ctr.y,0); g.rotation.z=Math.atan2(fwd.y,fwd.x);
     (groups[li]||(groups[li]=new THREE.Group())).add(g);
   }
+  //@VEHICLE-START@
+  // vehicle parked on a pad (f.vehicle = {type:'pickup', length_ft, width_ft}): tailgate at the pad's front edge, cab toward the back
+  // edge (p0-p1), running into the space behind the pad. The pad square stays drawn flat under it.
+  function buildPickup(f,li){
+    const ring=f.geom.slice(0,4).map(p=>{const m=maplibregl.MercatorCoordinate.fromLngLat(p,0);return new THREE.Vector2((m.x-o.x)/k,-(m.y-o.y)/k);});
+    const [p0,p1,p2,p3]=ring, back=p0.clone().add(p1).multiplyScalar(0.5), front=p2.clone().add(p3).multiplyScalar(0.5);
+    const fwd=back.clone().sub(front).normalize(), L=(f.vehicle.length_ft||20)*FT, W=(f.vehicle.width_ft||6.7)*FT;
+    const ctr=front.clone().add(fwd.clone().multiplyScalar(0.3+L/2));
+    const col=0x1565C0, g=new THREE.Group(), cabL=L*0.42, bedL=L*0.38, hoodL=L-cabL-bedL;
+    const bedFloor=box(bedL,W,0.12,0x37474F); bedFloor.position.set(-L/2+bedL/2,0,0.95); g.add(bedFloor);
+    for(const sy of [-1,1]){ const wall=box(bedL,0.08,0.55,col); wall.position.set(-L/2+bedL/2,sy*(W/2-0.04),1.27); g.add(wall); }
+    const gate=box(0.08,W,0.55,col); gate.position.set(-L/2+0.04,0,1.27); g.add(gate);
+    const lower=box(L,W,0.5,col); lower.position.set(0,0,0.65); g.add(lower);
+    const cab=box(cabL,W*0.96,1.05,col); cab.position.set(-L/2+bedL+cabL/2,0,1.42); g.add(cab);
+    for(const sy of [-1,1]){ const gl=box(cabL*0.8,0.04,0.5,0x263238); gl.position.set(-L/2+bedL+cabL/2,sy*(W*0.48+0.01),1.55); g.add(gl); }
+    const ws=box(0.06,W*0.85,0.5,0x263238); ws.position.set(-L/2+bedL+cabL+0.01,0,1.55); g.add(ws);
+    const hood=box(hoodL,W*0.96,0.25,col); hood.position.set(L/2-hoodL/2,0,1.02); g.add(hood);
+    for(const sy of [-1,1]) for(const x of [-L/2+bedL*0.55, L/2-hoodL*0.6]){ const wh=cyl(0.42,0.42,0.3,0x212121,14); wh.rotation.set(Math.PI/2,0,0); wh.position.set(x,sy*W/2,0.42); g.add(wh); }
+    g.position.set(ctr.x,ctr.y,0); g.rotation.z=Math.atan2(fwd.y,fwd.x);
+    (groups[li]||(groups[li]=new THREE.Group())).add(g);
+  }
+  //@VEHICLE-END@
   // towable light tower: trailer on two wheels, four outrigger jacks, small engine box, 9 m mast with a bar of 4 lamp heads
   function buildLightTower(f,li){
     const m=maplibregl.MercatorCoordinate.fromLngLat(f.geom,0), g=new THREE.Group(), Y=0xF9A825, MAST=9;
@@ -624,6 +646,7 @@ function buildModels(THREE,groups,o,k){
     (groups[li]||(groups[li]=new THREE.Group())).add(g);
   }
   LNAMES.forEach((Lname,li)=>{ for(const f of DATA[Lname]){
+    if(f.kind==='poly'&&f.vehicle&&f.vehicle.type==='pickup') buildPickup(f,li);   // pad stays drawn as usual //@VEHICLE-LINE@
     if(f.kind==='pt'&&f.style==='light'){ buildLightTower(f,li); continue; }
     if(f.kind==='line'&&f.style==='barrier'){ buildSoftBarrier(f,li); continue; }
     if(f.kind==='line'&&f.style==='train'){ // little electric train running the route
@@ -826,11 +849,16 @@ async function addRoofLayer(){
 
 // ---------- pins (stay upright, like Google's) ----------
 function pinEl(html,title){const el=document.createElement('div');el.className='pinwrap';if(title)el.dataset.name=title;el.innerHTML=html;return el;}   // name shows in the map popup, not a native title
+const isVehicle=f=>f.kind==='poly'&&(!!f.vehicle||f.style==='truck'||/sound truck|changing trailer/i.test(f.name));   // trucks, trailers, parked vehicles: vehicle pin (Bao 12/16)
 function addPins(){
   LNAMES.forEach((Lname,li)=>{ for(const f of DATA[Lname]){
     if(f.kind==='pt'){
       const [ch,bg,ring]=PINS[f.style]||PINS.pin, light=/^#(F|E)/i.test(bg);
       const m=new maplibregl.Marker({element:pinEl(`<div class="pin" style="background:${bg};color:${light?(ring||'#333'):'#fff'};${ring?'border-color:'+ring+';':''}">${ch}</div>`,f.name)}).setLngLat(f.geom).addTo(map);
+      m._L=li; m._K=subOf(f,Lname); pinMarkers.push(m);
+    } else if(isVehicle(f)){
+      const [ch,bg,ring]=PINS.vehicle;
+      const m=new maplibregl.Marker({element:pinEl(`<div class="pin" style="background:${bg};color:#fff;border-color:${ring}">${ch}</div>`,f.name)}).setLngLat(shapeFrame(f.geom).c).addTo(map);
       m._L=li; m._K=subOf(f,Lname); pinMarkers.push(m);
     } else if(f.kind==='poly'&&(f.style==='ambulance'||f.style==='dumpster')){   // modelled items still get their pin
       const [ch,bg,ring]=PINS[f.style==='ambulance'?'aid':'dumpster'];
@@ -898,9 +926,9 @@ function drawLabels(){
 // ---------- icon legend ----------
 const LEGEND=[['aid','First aid'],['ext','Fire extinguisher'],['kext','Kitchen extinguisher'],['exit','Emergency exit'],['info','Info booth'],
   ['wc','Restrooms'],['wash','Hand-wash'],['trash','Trash'],['gate','Gate'],['attendant','Parking attendant'],['speaker','PA speakers'],
-  ['genset','Generator'],['dumpster','Dumpster'],['light','Light tower'],['tree','Tree'],['ops','Ops'],['_barrier','Barricade'],['_flag','Flags']];
+  ['genset','Generator'],['vehicle','Vehicle'],['dumpster','Dumpster'],['light','Light tower'],['tree','Tree'],['ops','Ops'],['_barrier','Barricade'],['_flag','Flags']];
 function drawLegend(){
-  const used=new Set(); for(const a of Object.values(DATA)) for(const f of a){ if(f.kind==='pt') used.add(f.style); if(f.style==='dumpster') used.add('dumpster'); if(f.style==='ambulance') used.add('aid'); if(f.style==='barrier') used.add('_barrier'); if(f.style==='flagline') used.add('_flag'); }
+  const used=new Set(); for(const a of Object.values(DATA)) for(const f of a){ if(f.kind==='pt') used.add(f.style); if(f.style==='dumpster') used.add('dumpster'); if(f.style==='ambulance') used.add('aid'); if(isVehicle(f)) used.add('vehicle'); if(f.style==='barrier') used.add('_barrier'); if(f.style==='flagline') used.add('_flag'); }
   document.querySelector('#legend .lg').innerHTML=LEGEND.filter(([k])=>used.has(k)).map(([k,name])=>{
     let ic;
     if(k==='_barrier') ic='<div class="pin" style="background:#FFB300;color:#000">🚧</div>';
