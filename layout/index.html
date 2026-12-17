@@ -857,8 +857,11 @@ function addPins(){
       const m=new maplibregl.Marker({element:pinEl(`<div class="pin" style="background:${bg};color:${light?(ring||'#333'):'#fff'};${ring?'border-color:'+ring+';':''}">${ch}</div>`,f.name)}).setLngLat(f.geom).addTo(map);
       m._L=li; m._K=subOf(f,Lname); pinMarkers.push(m);
     } else if(isVehicle(f)){
-      const [ch,bg,ring]=PINS.vehicle;
-      const m=new maplibregl.Marker({element:pinEl(`<div class="pin" style="background:${bg};color:#fff;border-color:${ring}">${ch}</div>`,f.name)}).setLngLat(shapeFrame(f.geom).c).addTo(map);
+      const [ch,bg,ring]=PINS.vehicle, c=shapeFrame(f.geom).c;
+      // another pin (e.g. the K-class extinguisher) sits on the same spot: put the vehicle pin beside it, one pin-width over
+      const crowded=Object.values(DATA).some(a=>a.some(p=>p.kind==='pt'&&Math.hypot(...toM(p.geom,c))<2));
+      const side=crowded?'transform:translate(calc(-50% + var(--pin,26px)*1.15),-50%);':'';
+      const m=new maplibregl.Marker({element:pinEl(`<div class="pin" style="${side}background:${bg};color:#fff;border-color:${ring}">${ch}</div>`,f.name)}).setLngLat(c).addTo(map);
       m._L=li; m._K=subOf(f,Lname); pinMarkers.push(m);
     } else if(f.kind==='poly'&&(f.style==='ambulance'||f.style==='dumpster')){   // modelled items still get their pin
       const [ch,bg,ring]=PINS[f.style==='ambulance'?'aid':'dumpster'];
