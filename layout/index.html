@@ -981,29 +981,32 @@ function boundsOf(pred){const b=new maplibregl.LngLatBounds();
 document.getElementById('fit').onclick=()=>{const b=boundsOf((L,li)=>visible.has(li)); if(!b.isEmpty()) map.fitBounds(b,{padding:40,bearing:map.getBearing(),pitch:map.getPitch()});};
 
 
-// ---------- vendor share link: ?for=AFG highlights the booths tagged "(AFG)" ----------
-const VENDOR_NAMES={AFG:'America Furniture Gallery'};   // tag in booth names -> display name
-const HL_TAG=(new URLSearchParams(location.search).get('for')||'').replace(/[^\w-]/g,''), HL_RE=HL_TAG?new RegExp('\\('+HL_TAG+'\\)','i'):null;
-function isHL(f){ return !!HL_RE&&f.kind==='poly'&&/booth/i.test(f.name)&&((f.share||'').toUpperCase()===HL_TAG.toUpperCase()||HL_RE.test(f.name)); }   // f.share = vendor tag for share links (not shown)   // highlighted booths also turn cyan in 3D
+// ---------- vendor share link: ?booths=A-39,A-40&name=SMUD highlights those booth codes ----------
+// The link carries the booth codes; the page and its data hold no vendor-to-booth mapping, so guessing a code shows only a booth, never who has it.
+const QS=new URLSearchParams(location.search);
+const HL_CODES=[...new Set((QS.get('booths')||'').toUpperCase().split(/[\s,]+/).filter(c=>/^[A-Z]{1,2}-\d{1,3}$/.test(c)))].slice(0,8);
+const HL_NAME=(QS.get('name')||'').replace(/[<>]/g,'').trim().slice(0,60);
+const HL_TAG=HL_CODES.length?'1':'';
+function isHL(f){ return HL_CODES.length>0&&f.kind==='poly'&&HL_CODES.includes((f.id||'').toUpperCase()); }
 function highlightVendor(){
   const tag=HL_TAG; if(!tag) return;
   const feats=[], b=new maplibregl.LngLatBounds();
   for(const L of LNAMES) for(const f of DATA[L]) if(isHL(f)){
     feats.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[closeRing(f.geom)]}}); f.geom.forEach(p=>b.extend(p)); }
-  const note=document.getElementById('hlnote'), who=VENDOR_NAMES[tag.toUpperCase()]||tag;
-  if(!feats.length){ note.hidden=false; note.textContent=`No booths are marked for ${who} yet.`; return; }
+  const note=document.getElementById('hlnote'), who=HL_NAME||'you', codes=HL_CODES.join(', ');
+  if(!feats.length){ note.hidden=false; note.textContent=`No booth matches ${codes}. Check the link we sent.`; return; }
   map.addSource('hl',{type:'geojson',data:{type:'FeatureCollection',features:feats}});
   map.addLayer({id:'hl-fill',type:'fill',source:'hl',paint:{'fill-color':'#00E5FF','fill-opacity':.45}});
   map.addLayer({id:'hl-glow',type:'line',source:'hl',paint:{'line-color':'#00E5FF','line-width':14,'line-blur':6,'line-opacity':.9}});
   map.addLayer({id:'hl-line',type:'line',source:'hl',paint:{'line-color':'#fff','line-width':3}});
   let t=0; setInterval(()=>{ t+=.12; if(map.getLayer('hl-glow')) map.setPaintProperty('hl-glow','line-opacity',.45+.45*Math.abs(Math.sin(t))); },120);
-  const el=document.createElement('div'); el.className='hltag'; el.textContent=`${who} · ${feats.length} booth${feats.length>1?'s':''}`;
+  const el=document.createElement('div'); el.className='hltag'; el.textContent=HL_NAME?`${HL_NAME} · ${codes}`:codes;
   const tagM=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,-8]}).setLngLat(b.getCenter()).addTo(map);
   const placeTag=()=>{ let top=null; for(const ft of feats) for(const q of ft.geometry.coordinates[0]){ const pt=map.project(q); if(!top||pt.y<top.y) top=pt; }   // sit just above the highest corner on screen, never on the booths
     if(top) tagM.setLngLat(map.unproject([map.project(b.getCenter()).x,top.y])); };
   map.on('move',placeTag); placeTag();
   note.hidden=false;
-  note.innerHTML=`<b>Highlighted for ${esc(who)}:</b> your ${feats.length} booth${feats.length>1?'s':''}, outlined in cyan. Booth numbers aren't final yet; they come with your assignment.<br><button type="button" id="hlgo">Show my booths</button>`;
+  note.innerHTML=`<b>Highlighted for ${esc(who)}:</b> booth${feats.length>1?'s':''} ${esc(codes)}, outlined in cyan. These are proposed until your assignment is confirmed.<br><button type="button" id="hlgo">Show my booths</button>`;
   const go=()=>map.fitBounds(b,{padding:120,maxZoom:19.6,bearing:map.getBearing(),pitch:map.getPitch()});
   document.getElementById('hlgo').onclick=go; go();
 }
