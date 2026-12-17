@@ -198,6 +198,7 @@
         href: "/visit/",
         children: [
           { id: "getting-here", label: "Getting here & parking", navLabel: "Getting here & parking", href: "/getting-here/" },
+          { id: "map", label: "Festival map", navLabel: "Map", href: "/map/" },
           { id: "activities", label: "Shows & activities", navLabel: "Shows & activities", href: "/activities/" },
           { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
           { id: "food-menu", label: "Food menu", navLabel: "Food menu", href: "/food/" },

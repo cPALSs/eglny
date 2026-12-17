@@ -115,6 +115,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://eglny.com/map/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://eglny.com/custom-zones/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
