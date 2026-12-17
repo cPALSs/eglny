@@ -3392,10 +3392,20 @@ a.co-chair-name {
   color: var(--gold);
 }
 
-.booth-round-card p:last-child {
-  margin: 0;
+.booth-round-card p {
+  margin: 0 0 0.75rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.booth-round-card p:last-child {
+  margin-bottom: 0;
+}
+
+.booth-round-card p.booth-round-window {
+  margin: 0 0 0.55rem;
+  color: var(--gold);
+  font-size: 0.88rem;
 }
 
 .content-section h3.booth-path-heading {

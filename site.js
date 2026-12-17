@@ -3440,7 +3440,7 @@
       <article class="booth-round-card">
         <h3>${escapeHtml(round.label)}</h3>
         ${round.window ? `<p class="booth-round-window">${escapeHtml(round.window)}</p>` : ""}
-        ${round.note ? `<p>${formatBriefProse(round.note)}</p>` : ""}
+        ${round.note ? String(round.note).split(/\n\n+/).map((para) => `<p>${formatBriefProse(para)}</p>`).join("") : ""}
       </article>`,
       )
       .join("");
