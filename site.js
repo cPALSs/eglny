@@ -1399,7 +1399,7 @@
     const hasRealLogo = Boolean(logoSrc);
     const logo = hasRealLogo
       ? `<img class="vendor-directory-logo${
-          vendor.logoFit ? ` vendor-directory-logo--contain vendor-directory-logo--${vendor.logoFit}` : ""
+          vendor.logoFit === "contain" ? " vendor-directory-logo--contain" : ""
         }" src="${escapeHtml(logoSrc)}" alt="" width="56" height="56" loading="lazy" />`
       : `<span class="vendor-directory-logo vendor-directory-logo--placeholder" aria-hidden="true">${escapeHtml(
           vendorDirectoryInitials(vendor.name)

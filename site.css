@@ -2773,11 +2773,6 @@ a.co-chair-name {
   background: #fff;
 }
 
-/* Wide wordmarks: less padding so the type stays readable. */
-.vendor-directory-logo--wide {
-  padding: 3px;
-}
-
 .vendor-directory-logo--placeholder {
   display: inline-flex;
   align-items: center;
