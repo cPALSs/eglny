@@ -198,8 +198,8 @@
         href: "/visit/",
         children: [
           { id: "arrival-parking", label: "Arrival & parking", navLabel: "Arrival & parking", href: "/arrival-parking/" },
-          { id: "map", label: "Festival map", navLabel: "Festival map", href: "/map/" },
           { id: "weather-watch", label: "Weather watch", navLabel: "Weather watch", href: "/weather-watch/" },
+          { id: "map", label: "Festival map", navLabel: "Festival map", href: "/map/" },
           { id: "activities", label: "Shows & activities", navLabel: "Shows & activities", href: "/activities/" },
           { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
           { id: "food-menu", label: "Food menu", navLabel: "Food menu", href: "/food/" },
