@@ -2122,6 +2122,28 @@ a.co-chair-name {
   line-height: 1.5;
 }
 
+.host-closed-notice-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 0.9rem;
+}
+
+.host-closed-notice-section .vendors-official-notice {
+  margin: 0;
+}
+
+@media (min-width: 1100px) {
+  .page-wrap--host > .host-closed-notice-section {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+
+  .host-closed-notice-section > .vendors-official-notice {
+    grid-column: 2;
+  }
+}
+
 .vendors-waitlist-note {
   margin: 0 0 0.85rem;
   font-size: 0.95rem;

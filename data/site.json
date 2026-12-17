@@ -1085,7 +1085,8 @@
     },
     "hero": {
       "displayTitle": "Custom Zones",
-      "tagline": "Your name on the map. Your community in the crowd."
+      "tagline": "Your name on the map. Your community in the crowd.",
+      "notice": "We are no longer taking requests for Custom Zones."
     },
     "prompts": {
       "diy": {

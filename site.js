@@ -3325,6 +3325,8 @@
       ${heroTag}
     </section>
 
+    ${ha.hero?.notice ? `<section class="host-closed-notice-section"><aside class="vendors-official-notice" role="note"><p><strong>${escapeHtml(ha.hero.notice)}</strong></p></aside></section>` : ""}
+
     <section class="host-prompts-section">
       ${renderHostPrompts(ha.prompts ?? {})}
     </section>
