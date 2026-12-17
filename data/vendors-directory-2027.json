@@ -39,7 +39,7 @@
           "id": "bloomii",
           "name": "Bloomii",
           "description": "Handmade crochet.",
-          "logo": "/assets/vendors-directory/2027/bloomii.jpg",
+          "logo": "/assets/vendors-directory/2027/bloomii.jpg?v=2",
           "website": null,
           "instagram": null,
           "facebook": null
@@ -176,6 +176,7 @@
           "name": "Arabesque Conservatory of Music",
           "description": "Inclusive music and art education — interactive music and art items, flyers, and sign-ups.",
           "logo": "/assets/vendors-directory/2027/arabesque-conservatory-of-music.jpg",
+          "logoFit": "contain",
           "website": "https://www.arabesqueconservatory.com/",
           "instagram": "arabesqueconservatory",
           "facebook": "arabesqueconservatory"
@@ -202,7 +203,8 @@
           "id": "caltrans-stormwater",
           "name": "Caltrans Stormwater",
           "description": "Free info on preventing stormwater pollution and simple everyday ways families can keep trash out of our waterways, plus giveaways.",
-          "logo": "/assets/vendors-directory/2027/caltrans-stormwater.jpg",
+          "logo": "/assets/vendors-directory/2027/caltrans-stormwater.jpg?v=2",
+          "logoFit": "wide",
           "website": "https://dot.ca.gov/programs/stormwater/water",
           "instagram": null,
           "facebook": "CaltransHQ"

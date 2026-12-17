@@ -2744,6 +2744,18 @@ a.co-chair-name {
   box-sizing: border-box;
 }
 
+/* Square or wide marks: keep the whole logo inside the circle (Bao 2026-12-16). */
+.vendor-directory-logo--contain {
+  object-fit: contain;
+  padding: 7px;
+  background: #fff;
+}
+
+/* Wide wordmarks: less padding so the type stays readable. */
+.vendor-directory-logo--wide {
+  padding: 3px;
+}
+
 .vendor-directory-logo--placeholder {
   display: inline-flex;
   align-items: center;
