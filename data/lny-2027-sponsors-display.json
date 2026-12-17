@@ -22,6 +22,14 @@
       "logo": "2026/city-of-elk-grove.png"
     },
     {
+      "name": "Lucky Wav",
+      "tier": "Partners",
+      "url": null,
+      "logo": "2027/lucky-wav.jpg",
+      "cardBg": "#267DA2",
+      "cardFit": "cover"
+    },
+    {
       "name": "SMUD",
       "tier": "Silver Sponsors",
       "url": "https://www.smud.org/",
