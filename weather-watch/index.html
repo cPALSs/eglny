@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-ls-theme="vermillion" data-ls-scheme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html { background: #1a0806; color-scheme: dark; }
+    html[data-theme="light"] { background: #ffffff; color-scheme: light; }
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] { background: #ffffff; color-scheme: light; }
+    }
+    html.js:not(.is-hydrated) body { visibility: hidden; }
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Weather watch — Elk Grove Lunar New Year Tết</title>
+  <script src="../clean-urls.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = sessionStorage.getItem("eglny-theme");
+        if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.documentElement.setAttribute("data-ls-scheme", t); }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
+  <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../weather/live-forecast.css" />
+  <meta name="description" content="Festival-day weather status for Elk Grove Lunar New Year Tết, Saturday and Sunday, February 13–14, 2027. Check before you head out." />
+  <link rel="canonical" href="https://eglny.com/weather-watch/" />
+  <meta property="og:title" content="Weather watch — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Festival-day weather status for Elk Grove Lunar New Year Tết, Saturday and Sunday, February 13–14, 2027. Check before you head out." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eglny.com/weather-watch/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Weather watch — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Festival-day weather status for Elk Grove Lunar New Year Tết, Saturday and Sunday, February 13–14, 2027. Check before you head out." />
+  <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+  <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
+  <script src="../analytics.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="page-wrap" id="main">
+    <section class="hero">
+      <h1>Weather watch</h1>
+      <p class="ls-lead">Festival status for Saturday–Sunday, February 13–14, 2027 · 11 AM–7 PM · Elk Grove Regional Park. Check here before you head out.</p>
+    </section>
+      <section class="ls-section" id="status">
+        <div class="ls-prose">
+          <div class="weather-status-days">
+          <div class="weather-status" data-weather-widget data-day="sat" data-current="planning" role="group" aria-label="Saturday, Feb 13 weather status">
+            <p class="weather-status-day">Saturday, Feb 13</p>
+            <div class="ls-card weather-day-square" data-day-forecast="sat" data-day-countdown data-start="2027-02-06T00:00:00-08:00">
+              <p class="weather-day-square-label">First check in</p>
+              <p class="weather-day-square-big"><strong data-cd="d">–</strong><span>days</span></p>
+              <p class="weather-day-square-small"><span data-cd="h">–</span> hr <span data-cd="m">–</span> min</p>
+            </div>
+            <span class="ls-sr-only" data-weather-day-status="sat">Planning</span>
+            <p class="weather-status-note" data-weather-day-note="sat" hidden></p>
+            <ol class="weather-status-track">
+              <li class="weather-status-step" data-state="planning"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Planning</span></li>
+              <li class="weather-status-step" data-state="watch"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Watch</span></li>
+              <li class="weather-status-step" data-state="on"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">On</span></li>
+              <li class="weather-status-step" data-state="on-with-changes"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">On with changes</span></li>
+              <li class="weather-status-step" data-state="paused"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Paused</span></li>
+              <li class="weather-status-step" data-state="closed-early"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Closed early</span></li>
+              <li class="weather-status-step" data-state="day-canceled"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Day canceled</span></li>
+            </ol>
+          </div>
+          <div class="weather-status" data-weather-widget data-day="sun" data-current="planning" role="group" aria-label="Sunday, Feb 14 weather status">
+            <p class="weather-status-day">Sunday, Feb 14</p>
+            <div class="ls-card weather-day-square" data-day-forecast="sun" data-day-countdown data-start="2027-02-07T00:00:00-08:00">
+              <p class="weather-day-square-label">First check in</p>
+              <p class="weather-day-square-big"><strong data-cd="d">–</strong><span>days</span></p>
+              <p class="weather-day-square-small"><span data-cd="h">–</span> hr <span data-cd="m">–</span> min</p>
+            </div>
+            <span class="ls-sr-only" data-weather-day-status="sun">Planning</span>
+            <p class="weather-status-note" data-weather-day-note="sun" hidden></p>
+            <ol class="weather-status-track">
+              <li class="weather-status-step" data-state="planning"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Planning</span></li>
+              <li class="weather-status-step" data-state="watch"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Watch</span></li>
+              <li class="weather-status-step" data-state="on"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">On</span></li>
+              <li class="weather-status-step" data-state="on-with-changes"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">On with changes</span></li>
+              <li class="weather-status-step" data-state="paused"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Paused</span></li>
+              <li class="weather-status-step" data-state="closed-early"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Closed early</span></li>
+              <li class="weather-status-step" data-state="day-canceled"><span class="weather-status-dot" aria-hidden="true"></span><span class="weather-status-name">Day canceled</span></li>
+            </ol>
+          </div>
+          </div>
+          <ul class="weather-status-legend">
+            <li><strong>Planning:</strong> More than a week out. No weather call yet.</li>
+            <li><strong>Watch:</strong> The forecast is getting close to a threshold. Check back for the call.</li>
+            <li><strong>On:</strong> The day runs as planned.</li>
+            <li><strong>On with changes:</strong> The day runs, with some changes. For example, rides or inflatables may pause.</li>
+            <li><strong>Paused:</strong> The festival is open, but activities are on hold for safety (for example, lightning or strong wind). We’ll post when it resumes.</li>
+            <li><strong>Closed early:</strong> The day started but closed before 7 PM because of weather. We post the closing time here.</li>
+            <li><strong>Day canceled:</strong> That festival day is canceled.</li>
+          </ul>
+        </div>
+        <div id="live-forecast" data-live-forecast-section>
+          <div class="live-forecast" data-live-forecast></div>
+        </div>
+        <p class="weather-watch-policy"><a class="ls-link" href="/weather/">How does the festival decide when to cancel, and what happens when the day/event is canceled?</a></p>
+      </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/vendor/lsds/lsds.iife.js"></script>
+  <script src="../site.js"></script>
+  <script src="../weather/live-forecast.js" defer></script>
+  <script>
+    (function () {
+      const boxes = document.querySelectorAll("[data-day-countdown]");
+      // Hours and minutes only show from 10 days before the festival starts (Feb 13).
+      const DETAIL_FROM = new Date("2027-02-03T00:00:00-08:00").getTime();
+      function tick() {
+        boxes.forEach((box) => {
+          if (box.dataset.hasForecast) return; // the forecast took over this card
+          const ms = new Date(box.dataset.start).getTime() - Date.now();
+          if (ms <= 0) {
+            box.innerHTML = '<p class="weather-day-square-label">Forecast</p><p class="weather-day-square-small">Loading the forecast…</p>';
+            return;
+          }
+          const min = Math.floor(ms / 60000);
+          const small = box.querySelector(".weather-day-square-small");
+          if (small) small.hidden = Date.now() < DETAIL_FROM;
+          const set = (k, v) => { const el = box.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = v; };
+          set("d", Math.floor(min / 1440));
+          set("h", Math.floor((min % 1440) / 60));
+          set("m", min % 60);
+        });
+        setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+      }
+      tick();
+    })();
+  </script>
+  <script>
+    (async function () {
+      const { initPageShell, loadSiteData, mountFooter, revealPage } = window.EglnySite;
+      initPageShell("weather-watch");
+      try {
+        const site = await loadSiteData();
+        const ev = site.event ?? {};
+        const byDay = ev.weatherStatusByDay ?? {};
+        const slug = (v) => String(v).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+        document.querySelectorAll("[data-weather-widget]").forEach((el) => {
+          const status = byDay[el.dataset.day] ?? ev.weatherStatus;
+          if (!status) return;
+          el.dataset.current = slug(status);
+          const label = el.querySelector("[data-weather-day-status]");
+          if (label) label.textContent = status;
+          const note = el.querySelector("[data-weather-day-note]");
+          const noteText = (ev.weatherNoteByDay ?? {})[el.dataset.day];
+          if (note && noteText) {
+            note.textContent = noteText;
+            note.hidden = false;
+          }
+        });
+        mountFooter(site);
+      } catch (_) {}
+      if (typeof revealPage === "function") revealPage();
+    })();
+  </script>
+</body>
+</html>

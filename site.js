@@ -150,6 +150,7 @@
     build: "sponsorship",
     host: "booths",
     rfp: "team",
+    weather: "weather-watch",
   };
 
   function resolveNavActivePage(activePage) {
@@ -189,7 +190,6 @@
           { id: "booths", label: "Vendor booths", navLabel: "Vendor booths", href: "/vendor-booths/" },
           { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "providers", label: "Providers", navLabel: "Providers", href: "/providers/" },
-          { id: "weather", label: "Weather policy", navLabel: "Weather policy", href: "/weather/" },
         ],
       },
       {
@@ -197,8 +197,9 @@
         label: "Visit",
         href: "/visit/",
         children: [
-          { id: "getting-here", label: "Getting here & parking", navLabel: "Getting here & parking", href: "/getting-here/" },
-          { id: "map", label: "Festival map", navLabel: "Map", href: "/map/" },
+          { id: "arrival-parking", label: "Arrival & parking", navLabel: "Arrival & parking", href: "/arrival-parking/" },
+          { id: "map", label: "Festival map", navLabel: "Festival map", href: "/map/" },
+          { id: "weather-watch", label: "Weather watch", navLabel: "Weather watch", href: "/weather-watch/" },
           { id: "activities", label: "Shows & activities", navLabel: "Shows & activities", href: "/activities/" },
           { id: "kids-village", label: "Kids Village", navLabel: "Kids Village", href: "/kids-village/" },
           { id: "food-menu", label: "Food menu", navLabel: "Food menu", href: "/food/" },
@@ -703,7 +704,7 @@
     const sun = byDay.sun ?? event?.weatherStatus;
     if (!sat && !sun) return "";
     const text = sat === sun ? `Status: ${sat}` : `Sat: ${sat} · Sun: ${sun}`;
-    const href = event?.weatherStatusHref || "/weather/";
+    const href = event?.weatherStatusHref || "/weather-watch/";
     return `<p class="festival-meta-detail festival-meta-status"><a href="${escapeHtml(href)}" data-weather-status>${escapeHtml(text)}</a></p>`;
   }
 
