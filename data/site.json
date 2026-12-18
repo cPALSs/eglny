@@ -748,7 +748,7 @@
   },
   "resources": {
     "headline": "Community",
-    "lead": "Season calendar, Red Envelope for Charity, and local lion dance groups.",
+    "lead": "Season calendar, Red Envelopes for Charity, and local lion dance groups.",
     "links": [
       {
         "title": "Lunar New Year Season",
@@ -756,7 +756,7 @@
         "href": "/resources/season/"
       },
       {
-        "title": "Red Envelope for Charity",
+        "title": "Red Envelopes for Charity",
         "body": "New for 2027: festival raffle proceeds become a lì xì gift to local charities.",
         "href": "/charity/"
       },
