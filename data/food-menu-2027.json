@@ -1069,31 +1069,6 @@
       ]
     },
     {
-      "id": "annies-jammies",
-      "name": "Annie's Jammies",
-      "booth_label": null,
-      "booth_kind": "prepack",
-      "logo": "assets/food-menu/2027/annies-jammies/logo.jpg",
-      "instagram": "anniemoon143",
-      "facebook": null,
-      "dietary": [],
-      "items": [
-        {
-          "name": "Jam, fruit",
-          "note": null,
-          "options": "marionberry, blueberry balsamic, blackberry chipotle raspberry, serrano sweet heat",
-          "price": null,
-          "category": "sweets",
-          "cuisine": "american",
-          "allergens": [],
-          "dietary_tags": [
-            "vegetarian"
-          ],
-          "dietary_warnings": []
-        }
-      ]
-    },
-    {
       "id": "applesbyterri",
       "name": "applesbyterri",
       "booth_label": null,
