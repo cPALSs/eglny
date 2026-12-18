@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto" data-ls-theme="vermillion" data-ls-scheme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html { background: #1a0806; color-scheme: dark; }
+    html[data-theme="light"] { background: #ffffff; color-scheme: light; }
+    @media (prefers-color-scheme: light) {
+      html[data-theme="auto"] { background: #ffffff; color-scheme: light; }
+    }
+    html.js:not(.is-hydrated) body { visibility: hidden; }
+  </style>
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <title>Red Envelope for Charity — Elk Grove Lunar New Year Tết</title>
+  <script src="../clean-urls.js"></script>
+  <script>
+    (function () {
+      try {
+        var t = sessionStorage.getItem("eglny-theme");
+        if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); document.documentElement.setAttribute("data-ls-scheme", t); }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
+  <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
+  <link rel="stylesheet" href="../site.css" />
+  <meta name="description" content="Red Envelope for Charity is new at Elk Grove Lunar New Year Tết 2027: festival raffle proceeds become a lì xì gift to local charities. Organizations can ask to be considered." />
+  <link rel="canonical" href="https://eglny.com/charity/" />
+  <meta property="og:title" content="Red Envelope for Charity — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Red Envelope for Charity is new at Elk Grove Lunar New Year Tết 2027: festival raffle proceeds become a lì xì gift to local charities. Organizations can ask to be considered." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://eglny.com/charity/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Red Envelope for Charity — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Red Envelope for Charity is new at Elk Grove Lunar New Year Tết 2027: festival raffle proceeds become a lì xì gift to local charities. Organizations can ask to be considered." />
+  <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+  <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
+  <script src="../analytics.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="page-wrap page-wrap--doc" id="main">
+    <section class="hero">
+      <h1>Red Envelope for Charity</h1>
+      <p class="ls-lead">New for 2027: at Elk Grove Lunar New Year Tết, Saturday and Sunday, February 13–14, at Elk Grove Regional Park, our festival raffle becomes a red envelope gift to local charities.</p>
+    </section>
+    <div class="ls-doc-layout" data-ls-toc-drawer>
+      <nav class="ls-doc-toc" data-ls-toc aria-label="On this page">
+        <p class="ls-doc-toc-label">On this page</p>
+        <a class="ls-doc-toc-link" href="#what-it-is" data-toc-target="what-it-is">What it is</a>
+        <a class="ls-doc-toc-link" href="#how-its-funded" data-toc-target="how-its-funded">How it's funded</a>
+        <a class="ls-doc-toc-link" href="#organizations" data-toc-target="organizations">For organizations</a>
+      </nav>
+      <div class="ls-doc-main">
+        <section class="ls-doc-section" id="what-it-is" data-doc-section>
+          <h2 class="ls-section-heading">What it is</h2>
+          <div class="ls-prose">
+            <p>At Tết, elders give lì xì, red envelopes with a gift inside, to wish good fortune for the new year. Red Envelope for Charity brings that tradition to the whole festival: together, our community gives a red envelope to local charities.</p>
+            <p>This is our first year doing it. We'll feature the charities we're supporting at the festival, so you'll know who your support is going to.</p>
+          </div>
+        </section>
+        <section class="ls-doc-section" id="how-its-funded" data-doc-section>
+          <h2 class="ls-section-heading">How it's funded</h2>
+          <div class="ls-prose">
+            <p>Proceeds from the festival raffle fill the red envelope. Raffle tickets are sold in person at the festival, and winners are drawn on stage during the festival weekend.</p>
+            <p>Local businesses can help by <a class="ls-link" href="/sponsorship/raffle-prizes/">donating a raffle prize</a>.</p>
+          </div>
+        </section>
+        <section class="ls-doc-section" id="organizations" data-doc-section>
+          <h2 class="ls-section-heading">For organizations</h2>
+          <div class="ls-prose">
+            <p>If you're an organization and would like to be considered as a recipient, email <a class="ls-link" href="mailto:charity@eglny.com">charity@eglny.com</a>.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/vendor/lsds/lsds.iife.js"></script>
+  <script src="../doc-scroll.js"></script>
+  <script src="../site.js"></script>
+  <script>
+    (async function () {
+      const { initPageShell, loadSiteData, mountFooter, revealPage, initDocToc } = window.EglnySite;
+      initPageShell("charity");
+      initDocToc();
+      try {
+        const site = await loadSiteData();
+        mountFooter(site);
+      } catch (_) {}
+      if (typeof revealPage === "function") revealPage();
+    })();
+  </script>
+</body>
+</html>

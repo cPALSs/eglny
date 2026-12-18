@@ -216,6 +216,7 @@
         href: "/resources/",
         children: [
           { id: "season", label: "Lunar New Year Season", href: "/resources/season/" },
+          { id: "charity", label: "Red Envelope for Charity", href: "/charity/" },
           { id: "lion-dance", label: "Lion dance groups", navLabel: "Lion dance groups", href: "https://littlesaigonsac.town/lists/lion-dance/", external: true },
         ],
       },
