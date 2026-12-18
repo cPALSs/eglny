@@ -296,8 +296,8 @@ body.ls-nav-open {
     margin-left: 0;
   }
 
-  /* Mobile visual: About | Visit / Production | Resources while keeping desktop DOM order. */
-  .ls-nav-group[data-nav-section="about"] {
+  /* Mobile drawer: Production | Visit / About | Community while keeping desktop DOM order (Bao 2026-12-18). */
+  .ls-nav-group[data-nav-section="production"] {
     order: 1;
   }
 
@@ -305,7 +305,7 @@ body.ls-nav-open {
     order: 2;
   }
 
-  .ls-nav-group[data-nav-section="production"] {
+  .ls-nav-group[data-nav-section="about"] {
     order: 3;
   }
 
