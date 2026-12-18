@@ -212,12 +212,11 @@
       },
       {
         id: "resources",
-        label: "Resources",
+        label: "Community",
         href: "/resources/",
         children: [
           { id: "season", label: "Lunar New Year Season", href: "/resources/season/" },
           { id: "lion-dance", label: "Lion dance groups", navLabel: "Lion dance groups", href: "https://littlesaigonsac.town/lists/lion-dance/", external: true },
-          { id: "archive2026", label: "2026 archive", navLabel: "2026 archive", href: "https://sites.google.com/elkgrovelunarnewyear.com/www/home", external: true },
         ],
       },
     ];
@@ -1499,7 +1498,7 @@
 
     return `
       <section class="hero">
-        <h1>${escapeHtml(resources?.headline ?? "Resources")}</h1>
+        <h1>${escapeHtml(resources?.headline ?? "Community")}</h1>
         ${resources?.lead ? `<p class="hero-lead">${escapeHtml(resources.lead)}</p>` : ""}
       </section>
       <div class="resource-card-grid">${cards}</div>`;
@@ -3993,7 +3992,10 @@
     const kicker = block.kicker ? `<p class="history-kicker">${escapeHtml(block.kicker)}</p>` : "";
     const heading = block.title ? `<h3 class="history-block-title">${escapeHtml(block.title)}</h3>` : "";
     const paras = (block.paragraphs ?? []).map((p) => `<p>${formatHistoryText(p)}</p>`).join("");
-    const copy = `<div class="history-year-copy">${kicker}${heading}${paras}</div>`;
+    const btn = block.button?.href
+      ? `<p class="history-block-cta"><a class="ls-btn ls-btn--secondary btn" href="${escapeHtml(block.button.href)}"${block.button.external ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(block.button.label ?? "Visit site")}</a></p>`
+      : "";
+    const copy = `<div class="history-year-copy">${kicker}${heading}${paras}${btn}</div>`;
     const poster = renderHistoryPoster(block.poster);
     const units = historyVideoUnits(block.videos);
     const igCards = units.filter((u) => u.isIg).map(renderHistoryVideoUnit).filter(Boolean);
@@ -4120,9 +4122,27 @@
     return `
       <section class="hero">
         <h1>${escapeHtml(history.headline ?? "History")}</h1>
-        ${history.lead ? `<p class="hero-lead">${escapeHtml(history.lead)}</p>` : ""}
+        ${history.lead ? `<p class="hero-lead">${escapeHtml(history.lead)}${history.leadLink?.href ? ` <a href="${escapeHtml(history.leadLink.href)}">${escapeHtml(history.leadLink.label)}</a>` : ""}</p>` : ""}
       </section>
       ${wrapDocLayout(toc, `<div class="history-page" id="history-page">${mainHtml}</div>`)}`;
+  }
+
+  /** Lead "See last festival." link: embeds above lazy-load and shift layout, so re-align after the jump. */
+  function initHistoryLeadLink(root = document) {
+    root.querySelectorAll('.hero-lead a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.getElementById(link.getAttribute("href").slice(1));
+        if (!target) return;
+        event.preventDefault();
+        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        [700, 1500].forEach((ms) =>
+          setTimeout(() => {
+            if (Math.abs(target.getBoundingClientRect().top) > 120) target.scrollIntoView({ block: "start" });
+          }, ms),
+        );
+      });
+    });
   }
 
   function initHistoryFilter(root = document) {
@@ -4181,6 +4201,7 @@
     renderMediaPage,
     renderHistoryPage,
     initHistoryFilter,
+    initHistoryLeadLink,
     initHistoryCarousels,
     renderResourcesPage,
     renderLionDanceGroupsPage,

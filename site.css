@@ -337,6 +337,12 @@ body.ls-nav-open {
   .ls-nav-group:hover .ls-nav-parent {
     color: var(--ls-nav-link-active);
   }
+
+  /* Dropdowns fit their links; short menus (About) stay compact. */
+  .ls-nav-submenu {
+    min-width: 8.5rem;
+    width: max-content;
+  }
 }
 
 .page-wrap {
@@ -5140,3 +5146,12 @@ button.shows-card-flier { padding: 0; border: 0; background: none; cursor: zoom-
 button.shows-card-more { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--ls-primary); cursor: pointer; }
 button.shows-card-more:hover { text-decoration: underline; }
 .content-section h2.shows-card-title { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+
+/* History: per-year anchors (e.g. #lny-2026) clear the sticky nav; year-site button. */
+.history-block[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.history-block-cta {
+  margin: 1rem 0 0;
+}

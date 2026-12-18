@@ -747,8 +747,8 @@
     ]
   },
   "resources": {
-    "headline": "Resources",
-    "lead": "Season calendar, local lion dance groups, and prior-year festival archive.",
+    "headline": "Community",
+    "lead": "Season calendar and local lion dance groups.",
     "links": [
       {
         "title": "Lunar New Year Season",
@@ -759,12 +759,6 @@
         "title": "Lion dance groups",
         "body": "Greater Sacramento and Stockton civic, temple, college, high school, and middle school lion dance troupes — Instagram links for families and bookers. Hosted on Little Saigon Sactown.",
         "href": "https://littlesaigonsac.town/lists/lion-dance/",
-        "external": true
-      },
-      {
-        "title": "2026 archive",
-        "body": "Prior-year Elk Grove Lunar New Year site — photos, recap, and archive pages.",
-        "href": "https://sites.google.com/elkgrovelunarnewyear.com/www/home",
         "external": true
       }
     ]

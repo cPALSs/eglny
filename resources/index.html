@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <title>Resources — Elk Grove Lunar New Year Tết</title>
+  <title>Community — Elk Grove Lunar New Year Tết</title>
   <script src="../clean-urls.js"></script>
   <script>
     (function () {
@@ -31,15 +31,15 @@
 <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
   <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
   <link rel="stylesheet" href="../site.css" />
-  <meta name="description" content="Elk Grove Lunar New Year Tết resources — season calendar, lion dance groups, and prior-year archive." />
+  <meta name="description" content="Elk Grove Lunar New Year Tết community — season calendar and lion dance groups." />
   <link rel="canonical" href="https://eglny.com/resources/" />
-  <meta property="og:title" content="Resources — Elk Grove Lunar New Year Tết" />
-  <meta property="og:description" content="Elk Grove Lunar New Year Tết resources — season calendar, lion dance groups, and prior-year archive." />
+  <meta property="og:title" content="Community — Elk Grove Lunar New Year Tết" />
+  <meta property="og:description" content="Elk Grove Lunar New Year Tết community — season calendar and lion dance groups." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eglny.com/resources/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Resources — Elk Grove Lunar New Year Tết" />
-  <meta name="twitter:description" content="Elk Grove Lunar New Year Tết resources — season calendar, lion dance groups, and prior-year archive." />
+  <meta name="twitter:title" content="Community — Elk Grove Lunar New Year Tết" />
+  <meta name="twitter:description" content="Elk Grove Lunar New Year Tết community — season calendar and lion dance groups." />
   <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
   <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
 
@@ -52,15 +52,14 @@
   <main class="page-wrap page-wrap--doc" id="main">
     <div id="seo-prerender" class="seo-prerender">
       <section class="hero">
-        <h1>Resources</h1>
-        <p>Season calendar, local lion dance groups, and prior-year festival archive.</p>
+        <h1>Community</h1>
+        <p>Season calendar and local lion dance groups.</p>
       </section>
       <section>
-        <h2>Resource pages</h2>
+        <h2>Community pages</h2>
         <ul>
           <li><a href="/resources/season/">Lunar New Year Season</a> — Celebrate Lunar New Year Season across Greater Sacramento — late January through early March.</li>
           <li><a href="https://littlesaigonsac.town/lists/lion-dance/">Lion dance groups</a> — Greater Sacramento and Stockton civic, temple, college, high school, and middle school lion dance troupes — Instagram links for families and bookers. Hosted on Little Saigon Sactown.</li>
-          <li><a href="https://sites.google.com/elkgrovelunarnewyear.com/www/home">2026 archive</a> — Prior-year Elk Grove Lunar New Year site — photos, recap, and archive pages.</li>
         </ul>
       </section>
     </div>
@@ -76,7 +75,7 @@
       initPageShell("resources");
       try {
         const site = await loadSiteData();
-        setPageTitle(site, "Resources");
+        setPageTitle(site, "Community");
         document.getElementById("main").innerHTML = renderResourcesPage(site.resources);
         mountFooter(site);
         if (typeof revealPage === "function") revealPage();

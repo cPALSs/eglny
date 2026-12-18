@@ -1,5 +1,9 @@
 {
   "headline": "History",
+  "leadLink": {
+    "label": "See last festival.",
+    "href": "#lny-2026"
+  },
   "lead": "Greater Sacramento has hosted civic Tết (Lunar New Year) and Tết Trung Thu (Mid-Autumn Festival): a civic Hội Chợ Tết that later moved to Elk Grove Park, a civic moon and family fair, and separate calendars at Kim Quang Buddhist Temple and Vietnamese Martyrs Parish.",
   "hideMafLabel": "Hide Tết Trung Thu",
   "hideMafHelp": "Hides Civic Tết Trung Thu, parish-hall Mid-Autumn, and Kim Quang lantern walks — so the page is Tết only.",
@@ -749,8 +753,14 @@
           }
         },
         {
+          "id": "lny-2026",
           "kicker": "Saturday–Sunday, February 14–15, 2026",
           "title": "Tết at Elk Grove Park",
+          "button": {
+            "label": "Visit 2026 site",
+            "href": "https://sites.google.com/elkgrovelunarnewyear.com/www/home",
+            "external": true
+          },
           "paragraphs": [
             "Lunar New Year was Tuesday, February 17. Vietnamese Martyrs Parish Văn Nghệ Xuân Saturday evening. Kim Quang GĐPT văn nghệ around Tết billed Sunday, February 15."
           ],
