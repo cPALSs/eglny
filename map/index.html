@@ -53,7 +53,6 @@
   .sublayers{margin:0 0 2px 22px}
   .sublayers.off{opacity:.45;pointer-events:none}
   .layer.sub{padding-top:4px;padding-bottom:4px}
-  .layer.lbls{margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--ls-border);border-radius:var(--ls-radius-sm) var(--ls-radius-sm) 0 0}
   .sw.aa{border:0;background:none;color:var(--ls-muted-foreground);font:700 10px/12px var(--ls-font-body);text-align:center}
   .sw{width:12px;height:12px;border-radius:3px;border:1px solid var(--ls-border);flex:none}
   #side button{font:600 12.5px var(--ls-font-body);padding:6px 14px;border-radius:var(--ls-radius-pill);border:1px solid var(--ls-primary);background:transparent;color:var(--ls-primary);cursor:pointer}
@@ -272,50 +271,20 @@ async function initGoogle2D(){
   }catch(e){ console.warn('Google 2D tiles unavailable, staying on Bing/OSM',e); G2D=null; }
 }
 const G3D_GROUND=+(new URLSearchParams(location.search).get("g3dground")??-20.5);   // metres: ellipsoid height of the park ground (puts it at our z=0)   // metres: lowers the mesh so the park's ground sits at our z=0 (ellipsoid height of the ground here)
-let g3dOn=false, G3D=null, G3D_LIGHT=null;   // G3D: {tiles, lodCam} once the three.js layer has loaded the Google tileset
-function meshSunOn(){ return !!(typeof sunOn==='function' && sunOn() && g3dOn && G3D && BASE==='sat' && map.getPitch()>5); }
-function prepMeshShadows(THREE, root){
-  if(!root) return;
-  root.traverse(obj=>{
-    if(!obj.isMesh||obj.userData.sunPrep) return;
-    obj.userData.sunPrep=true; obj.userData.multi=Array.isArray(obj.material); obj.castShadow=true; obj.receiveShadow=true;
-    const src=Array.isArray(obj.material)?obj.material:[obj.material];
-    obj.userData.unlit=src;
-    obj.userData.lit=src.map(m=>{
-      if(!m) return m;
-      const lit=new THREE.MeshLambertMaterial({map:m.map||null, color:m.map?0xffffff:(m.color?m.color.getHex():0xffffff), side:THREE.DoubleSide});
-      return lit;
-    });
-    if(obj.geometry&&!obj.geometry.attributes.normal) obj.geometry.computeVertexNormals();
-    const on=meshSunOn();
-    obj.material=obj.userData.multi?(on?obj.userData.lit:obj.userData.unlit):(on?obj.userData.lit[0]:obj.userData.unlit[0]);
-    obj.castShadow=on; obj.receiveShadow=on;
+let g3dOn=false, G3D=null;   // G3D: {tiles, lodCam} once the three.js layer has loaded the Google tileset
+let BASE=localStorage.getItem('eglnyBase')||'sat';
+const LAYOUT_SETTINGS='eglnyLayoutSettings';
+function readLayoutSettings(){ try{ return JSON.parse(localStorage.getItem(LAYOUT_SETTINGS)||'{}')||{}; }catch(e){ return {}; } }
+function writeLayoutSettings(patch){ try{ localStorage.setItem(LAYOUT_SETTINGS, JSON.stringify({...readLayoutSettings(), ...patch})); }catch(e){} }
+function saveLayoutView(){ const c=map.getCenter(); writeLayoutSettings({lng:+c.lng.toFixed(7), lat:+c.lat.toFixed(7), zoom:+map.getZoom().toFixed(3), bearing:+map.getBearing().toFixed(2), pitch:+map.getPitch().toFixed(2)}); }
+function saveLayoutUi(){
+  const labels=document.getElementById('labels');
+  writeLayoutSettings({
+    labels: labels?labels.checked:true,
+    hiddenLayers: LNAMES.filter((_,i)=>!visible.has(i)).map(shortName),
+    hiddenSubs: [...HIDESUB],
   });
 }
-let meshLit=null;
-function applyMeshSun(){
-  if(!G3D_LIGHT||!G3D) return;
-  const on=meshSunOn();
-  if(meshLit!==on){
-    G3D.tiles.group.traverse(obj=>{
-      if(!obj.isMesh||!obj.userData.sunPrep) return;
-      const next=on?obj.userData.lit:obj.userData.unlit;
-      if(!next) return;
-      obj.material=obj.userData.multi?next:next[0];
-      obj.castShadow=on; obj.receiveShadow=on;
-    });
-    meshLit=on;
-  }
-  if(!on){ G3D_LIGHT.amb.intensity=3; G3D_LIGHT.sun.intensity=0; G3D_LIGHT.sun.castShadow=false; return; }
-  const pos=EglnySun.position(sunDay, sunMinutes());
-  G3D_LIGHT.sun.castShadow=!!pos.up;
-  if(!pos.up){ G3D_LIGHT.amb.intensity=1.1; G3D_LIGHT.sun.intensity=0; return; }
-  const v=EglnySun.sunVector3(pos);
-  G3D_LIGHT.sun.position.set(v.x*320, v.y*320, Math.max(18, v.z*320));
-  G3D_LIGHT.sun.intensity=1.15+0.7*Math.max(0,v.z);
-  G3D_LIGHT.amb.intensity=1.35+0.45*Math.max(0,v.z);
-}
-let BASE=localStorage.getItem('eglnyBase')||'sat';
 function applyReal3D(){ const mesh=g3dOn&&G3D&&BASE==='sat'; STANDINS.forEach(g=>g.visible=!mesh); if(G3D){ G3D.tiles.group.visible=mesh; mesh?G3D.snapSoon():G3D.unsnap(); }
   const vis=(id,on)=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); };
   vis('bing',BASE==='sat'&&!mesh&&!G2D); vis('gsat',BASE==='sat'&&!mesh&&!!G2D);
@@ -333,7 +302,7 @@ function setFlat(){ const f=map.getPitch()<=5; if(f===flat||!map.getLayer('poly-
   STYLE_LAYERS['poly-fill']=f?['all',['==',['get','leg'],0]]:['all',['==',['get','ext'],0]];
   map.setPaintProperty('poly-fill','fill-opacity',f?['get','op']:['get','op3']);   // 3D: pop-up floors go see-through like the ops tents
   map.setLayoutProperty('poly-ext','visibility',f?'none':'visible'); map.setLayoutProperty('trees','visibility',f?'none':'visible'); applyTrees(); if(map.getLayer('roofs')) map.setLayoutProperty('roofs','visibility',f?'none':'visible'); map.setFilter('poly-fill',[...STYLE_LAYERS['poly-fill'],visF()]); }
-map.on('rotate',syncCtrls); map.on('pitch',()=>{syncCtrls();setFlat(); if(sunOn()) setSunVisible(true);}); map.on('pitchend',()=>{ setReal3D(map.getPitch()>5); if(sunOn()) refreshSun(); });
+map.on('rotate',syncCtrls); map.on('pitch',()=>{syncCtrls();setFlat();}); map.on('pitchend',()=>{ setReal3D(map.getPitch()>5); });
 document.getElementById('zin').onclick=()=>map.zoomIn();
 document.getElementById('zout').onclick=()=>map.zoomOut();
 tilt.onclick=()=>map.easeTo({pitch:map.getPitch()>5?0:60,duration:700});
@@ -352,8 +321,9 @@ tilt.onclick=()=>map.easeTo({pitch:map.getPitch()>5?0:60,duration:700});
 })();
 (function(){const app=document.getElementById('app'),b=document.getElementById('sidetoggle');
   const set=hide=>{app.classList.toggle('noside',hide);const t=hide?'Show layers':'Hide layers';b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>map.resize(),50);};
-  b.onclick=()=>set(!app.classList.contains('noside'));
-  if(matchMedia('(max-width:700px)').matches) set(true);
+  b.onclick=()=>{ const hide=!app.classList.contains('noside'); set(hide); writeLayoutSettings({sideHidden:hide}); };
+  const saved=readLayoutSettings();
+  if(saved.sideHidden===true || (saved.sideHidden!==false && matchMedia('(max-width:700px)').matches)) set(true);
   new ResizeObserver(()=>map.resize()).observe(document.getElementById('map'));})();
 
 // ---------- data -> GeoJSON ----------
@@ -773,14 +743,10 @@ async function loadGoogle3D(THREE,o,k){
     const T=new THREE.Matrix4().makeTranslation(-X0,-Y0,-Z0);
     tiles.group.matrixAutoUpdate=false; tiles.group.matrix.copy(R.multiply(T)); tiles.group.updateMatrixWorld(true);
     const lodCam=new THREE.PerspectiveCamera(36.87,1,1,20000); tiles.setCamera(lodCam);
-    tiles.addEventListener('load-model',e=>{ prepMeshShadows(THREE, e.scene||e.tile||e); map.triggerRepaint(); });
-    tiles.addEventListener('tiles-load-end',()=>prepMeshShadows(THREE, tiles.group));
-    tiles.addEventListener('tiles-load-end',()=>{ const el=document.getElementById('g3dtext'); try{ const cr=tiles.getAttributions?.().map(x=>x.value).join('; '); if(el&&cr) el.textContent=cr; }catch(e){} map.triggerRepaint(); });
-    const scene=new THREE.Scene(); const amb=new THREE.AmbientLight(0xffffff,3); scene.add(amb); scene.add(tiles.group);
-    const sun=new THREE.DirectionalLight(0xffffff,0); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
-    sun.shadow.camera.near=1; sun.shadow.camera.far=900; sun.shadow.camera.left=-420; sun.shadow.camera.right=420; sun.shadow.camera.top=420; sun.shadow.camera.bottom=-420;
-    sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.6; sun.target.position.set(0,0,0); scene.add(sun); scene.add(sun.target);
-    G3D_LIGHT={scene,amb,sun};
+    tiles.addEventListener('load-model',()=>map.triggerRepaint());
+        tiles.addEventListener('tiles-load-end',()=>{ const el=document.getElementById('g3dtext'); try{ const cr=tiles.getAttributions?.().map(x=>x.value).join('; '); if(el&&cr) el.textContent=cr; }catch(e){} map.triggerRepaint(); });
+    const scene=new THREE.Scene(); scene.add(tiles.group);
+            scene.add(new THREE.AmbientLight(0xffffff,3));
     // ---- sit our models on Google's terrain: ray down from above, take the lowest hit (ground, under any tree canopy) ----
     const ray=new THREE.Raycaster(), DOWN=new THREE.Vector3(0,0,-1), box3=new THREE.Box3(), v=new THREE.Vector3(), m4=new THREE.Matrix4(), q=new THREE.Quaternion(), sc=new THREE.Vector3();
     const hitAt=(x,y)=>{ ray.set(new THREE.Vector3(x,y,300),DOWN); ray.far=700; const h=ray.intersectObject(tiles.group,true); if(!h.length) return null; const z=h[h.length-1].point.z; return Math.abs(z)<25?z:null; };
@@ -805,10 +771,9 @@ async function loadGoogle3D(THREE,o,k){
     tiles.addEventListener('tiles-load-end',snapSoon);
     G3D={tiles,lodCam,snapSoon,unsnap};
     map.addLayer({id:'g3d',type:'custom',renderingMode:'3d',
-      onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false; this.renderer.shadowMap.enabled=true; this.renderer.shadowMap.type=THREE.PCFSoftShadowMap; },
+      onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;  },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat') return;
-        applyMeshSun();
-        if(G3D&&g3dOn){ const tr=map.transform, ctr=map.getCenter(), c=maplibregl.MercatorCoordinate.fromLngLat(ctr,0), lc=G3D.lodCam;
+                if(G3D&&g3dOn){ const tr=map.transform, ctr=map.getCenter(), c=maplibregl.MercatorCoordinate.fromLngLat(ctr,0), lc=G3D.lodCam;
         const ppm=tr.worldSize/(40075016.686*Math.cos(ctr.lat*Math.PI/180)), d=tr.cameraToCenterDistance/ppm, pr=map.getPitch()*Math.PI/180, br=map.getBearing()*Math.PI/180;
         const cx=(c.x-o.x)/k, cy=-(c.y-o.y)/k; lc.position.set(cx-Math.sin(br)*d*Math.sin(pr), cy-Math.cos(br)*d*Math.sin(pr), d*Math.cos(pr)); lc.up.set(0,0,1); lc.lookAt(cx,cy,0);
         const cv=map.getCanvas(); lc.fov=map.transform.fov||36.87; lc.aspect=cv.width/cv.height; lc.near=1; lc.far=20000; lc.updateProjectionMatrix(); lc.updateMatrixWorld();
@@ -820,8 +785,7 @@ async function loadGoogle3D(THREE,o,k){
     // zone/booth fills, under the outlines and labels
     map.addLayer({id:'g3dtop',type:'custom',renderingMode:'3d',
       onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;
-        this.renderer.shadowMap.enabled=true; this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-        this.renderer.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,0,1),-2.5)]; },
+                this.renderer.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,0,1),-2.5)]; },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat'||!tiles.group.visible||!calibrated) return;
         const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
         this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(l);
@@ -969,19 +933,20 @@ function drawLegend(){
 function drawLayerList(){
   const el=document.getElementById('layers'); el.innerHTML='';
   const row=document.createElement('div'); row.className='lblrow';
-  const lb=document.createElement('label'); lb.className='layer lbls';
-  lb.innerHTML='<input type="checkbox" id="labels" checked><span class="sw aa">Aa</span><span class="n">Labels</span>';
-  row.appendChild(lb); lb.querySelector('input').onchange=drawLabels;
+  const lb=document.createElement('label'); lb.className='layer';
+  const labelsOn=readLayoutSettings().labels!==false;
+  lb.innerHTML=`<input type="checkbox" id="labels"${labelsOn?' checked':''}><span class="sw aa">Aa</span><span class="n">Labels</span>`;
+  row.appendChild(lb); lb.querySelector('input').onchange=()=>{ drawLabels(); saveLayoutUi(); };
   el.appendChild(row);   // trees stay off (no checkbox)
   LNAMES.forEach((Lname,li)=>{
     const f0=DATA[Lname].find(f=>f.kind!=='pt')||DATA[Lname][0]||{};
     const col=f0.kind==='pt'?(PINS[f0.style]||PINS.pin)[1]:(COLORS[f0.style]||'#ccc');
     const d=document.createElement('label'); d.className='layer';
-    d.innerHTML=`<input type="checkbox" checked><span class="sw" style="background:${col}"></span><span class="n">${esc(shortName(Lname))}</span>`;
+    d.innerHTML=`<input type="checkbox"${visible.has(li)?' checked':''}><span class="sw" style="background:${col}"></span><span class="n">${esc(shortName(Lname))}</span>`;
     const pcb=d.querySelector('input');
     pcb.onchange=e=>{ const on=e.target.checked; on?visible.add(li):visible.delete(li);
       if(sub){ for(const [k,cb] of kidBoxes){ cb.checked=on; on?HIDESUB.delete(li+':'+k):HIDESUB.add(li+':'+k); } syncParent(); }   // dash or empty -> all on; checked -> all off
-      applyVisibility(); };
+      applyVisibility(); saveLayoutUi(); };
     const kidBoxes=[];
     // tri-state parent (LSDS ls-check-tree): checked = all sublayers on, dash = some, empty = none
     const syncParent=()=>{ const n=kidBoxes.filter(([,cb])=>cb.checked).length; pcb.checked=n===kidBoxes.length; pcb.indeterminate=n>0&&n<kidBoxes.length;
@@ -993,12 +958,12 @@ function drawLayerList(){
       d.appendChild(btn);
       sub=document.createElement('div'); sub.className='sublayers'; sub.hidden=true;
       for(const sl of subs){ const s2=document.createElement('label'); s2.className='layer sub';
-        s2.innerHTML=`<input type="checkbox" checked><span class="sw" style="background:${sl.color}"></span><span class="n">${esc(sl.label)}</span>`;
+        s2.innerHTML=`<input type="checkbox"${HIDESUB.has(li+':'+sl.key)?'':' checked'}><span class="sw" style="background:${sl.color}"></span><span class="n">${esc(sl.label)}</span>`;
         const cb=s2.querySelector('input'); kidBoxes.push([sl.key,cb]);
-        cb.onchange=e=>{ const id=li+':'+sl.key; e.target.checked?HIDESUB.delete(id):HIDESUB.add(id); syncParent(); applyVisibility(); };
+        cb.onchange=e=>{ const id=li+':'+sl.key; e.target.checked?HIDESUB.delete(id):HIDESUB.add(id); syncParent(); applyVisibility(); saveLayoutUi(); };
         sub.appendChild(s2); }
       btn.onclick=e=>{ e.preventDefault(); e.stopPropagation(); const open=sub.hidden; sub.hidden=!open; btn.setAttribute('aria-expanded',open); btn.title=open?'Hide sublayers':'Show sublayers'; };
-      el.appendChild(sub); }
+      el.appendChild(sub); syncParent(); }
   });
 }
 function boundsOf(pred){const b=new maplibregl.LngLatBounds();
@@ -1036,7 +1001,6 @@ function highlightVendor(){
   document.getElementById('hlgo').onclick=go; go();
 }
 
-function sunShadeLine(){ return ''; }
 
 
 // ---------- hover / tap info ----------
@@ -1057,9 +1021,17 @@ map.on('mousemove',showInfo); map.on('click',showInfo); map.getCanvas().addEvent
 map.on('load',async()=>{
   DATA=await (await fetch('layout.json?'+Date.now())).json();
   LNAMES=Object.keys(DATA); visible=new Set(LNAMES.map((_,i)=>i));
+  const saved=readLayoutSettings();
+  if(Array.isArray(saved.hiddenLayers)) LNAMES.forEach((n,i)=>{ if(saved.hiddenLayers.includes(shortName(n))) visible.delete(i); });
+  if(Array.isArray(saved.hiddenSubs)) saved.hiddenSubs.forEach(k=>HIDESUB.add(k));
   try{ TREES=(await (await fetch('trees.json?'+Date.now())).json()).trees||[]; }catch(e){ TREES=[]; }
   addStyleLayers(buildSources()); addPins(); drawLayerList(); drawLegend(); applyVisibility(); applyTrees();
-  const b=boundsOf(L=>L.startsWith('2 ')); map.fitBounds(b,{padding:40,duration:0});
+  if(!HL_CODES.length && saved.lng!=null && saved.lat!=null){
+    map.jumpTo({center:[saved.lng,saved.lat], zoom:saved.zoom??17, bearing:saved.bearing||0, pitch:saved.pitch||0});
+    if((saved.pitch||0)>5) setReal3D(true);
+  } else { const b=boundsOf(L=>L.startsWith('2 ')); map.fitBounds(b,{padding:40,duration:0}); }
+ 
+  map.on('moveend', saveLayoutView);
   if(!map.getSource('arclbl')){ map.addSource('arclbl',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     map.addLayer({id:'arclbl',type:'symbol',source:'arclbl',layout:{'symbol-placement':'line-center','text-field':['get','t'],'text-font':['Open Sans Bold'],
       'text-size':['get','size'],'text-letter-spacing':0.3,'text-pitch-alignment':'map','text-rotation-alignment':'map','text-keep-upright':true,'text-allow-overlap':true,'text-ignore-placement':true,'text-max-angle':60},
