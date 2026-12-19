@@ -86,7 +86,9 @@
     "foodLabel": "Food menu",
     "foodHref": "/food/",
     "vendorsLabel": "Vendors",
-    "vendorsHref": "/vendors/"
+    "vendorsHref": "/vendors/",
+    "parkingLabel": "Buy parking passes",
+    "parkingHref": "/arrival-parking/#parking"
   },
   "apply": {
     "email": "contact@eglny.com",
