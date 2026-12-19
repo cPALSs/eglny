@@ -255,7 +255,8 @@
           "Cancel by **Fri, Jan 15, 2027** (Round 2 application close) → we refund booth fees you’ve paid **in full**. Cancel after that date through **Fri, Jan 29, 2027** → we refund booth fees you’ve paid, minus a **cancel fee of 25% of the booth fee (minimum $50)**. After Jan 29, **no booth-fee refund** — the festival is already planned around your booth.",
           "Elk Grove Park is our planned venue; permits are still in progress. If the festival can’t happen there, we refund deposits and booth fees in full (no cancel fee).",
           "Weather: for each festival day that gets canceled, you get a **2028 credit** for half the booth fee — not cash. Only a venue cancellation is refunded in cash."
-        ]
+        ],
+        "button": { "label": "See weather policy", "href": "/weather/" }
       },
       {
         "title": "Food permits",

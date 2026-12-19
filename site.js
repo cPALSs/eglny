@@ -3608,7 +3608,8 @@
         <h3 class="booth-path-heading"${anchor}>${escapeHtml(section.title)}</h3>
         ${bodies}
         ${section.bullets?.length ? renderBriefBullets(section.bullets) : ""}
-        ${after}`;
+        ${after}
+        ${section.button?.href ? `<p class="cta-row"><a class="ls-btn ls-btn--secondary btn btn-secondary" href="${escapeHtml(section.button.href)}">${escapeHtml(section.button.label ?? "Learn more")}</a></p>` : ""}`;
       })
       .join("");
 
