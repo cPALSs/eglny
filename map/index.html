@@ -246,7 +246,7 @@ function syncCtrls(){ needle.style.transform=`rotate(${-map.getBearing()}deg)`;
 let flat=null;
 // ---------- Google Photorealistic 3D Tiles (3D view only; the 2D view stays on the flat Bing photo) ----------
 // Key: injected at build time (a browser key locked to eglny.com), or for local testing localStorage 'g3dKey'.
-const G3D_KEY=(window.EGLNY_G3D_KEY||localStorage.getItem('g3dKey')||'').trim();
+const G3D_KEY=(((location.hostname==='localhost'||location.hostname==='127.0.0.1')&&localStorage.getItem('g3dKey'))||window.EGLNY_G3D_KEY||localStorage.getItem('g3dKey')||'').trim();
 // ---------- Google 2D tiles (Map Tiles API, same key). Without a key the page keeps Bing aerial + OpenStreetMap ----------
 let G2D=null;
 async function initGoogle2D(){
@@ -272,7 +272,49 @@ async function initGoogle2D(){
   }catch(e){ console.warn('Google 2D tiles unavailable, staying on Bing/OSM',e); G2D=null; }
 }
 const G3D_GROUND=+(new URLSearchParams(location.search).get("g3dground")??-20.5);   // metres: ellipsoid height of the park ground (puts it at our z=0)   // metres: lowers the mesh so the park's ground sits at our z=0 (ellipsoid height of the ground here)
-let g3dOn=false, G3D=null;   // G3D: {tiles, lodCam} once the three.js layer has loaded the Google tileset
+let g3dOn=false, G3D=null, G3D_LIGHT=null;   // G3D: {tiles, lodCam} once the three.js layer has loaded the Google tileset
+function meshSunOn(){ return !!(typeof sunOn==='function' && sunOn() && g3dOn && G3D && BASE==='sat' && map.getPitch()>5); }
+function prepMeshShadows(THREE, root){
+  if(!root) return;
+  root.traverse(obj=>{
+    if(!obj.isMesh||obj.userData.sunPrep) return;
+    obj.userData.sunPrep=true; obj.userData.multi=Array.isArray(obj.material); obj.castShadow=true; obj.receiveShadow=true;
+    const src=Array.isArray(obj.material)?obj.material:[obj.material];
+    obj.userData.unlit=src;
+    obj.userData.lit=src.map(m=>{
+      if(!m) return m;
+      const lit=new THREE.MeshLambertMaterial({map:m.map||null, color:m.map?0xffffff:(m.color?m.color.getHex():0xffffff), side:THREE.DoubleSide});
+      return lit;
+    });
+    if(obj.geometry&&!obj.geometry.attributes.normal) obj.geometry.computeVertexNormals();
+    const on=meshSunOn();
+    obj.material=obj.userData.multi?(on?obj.userData.lit:obj.userData.unlit):(on?obj.userData.lit[0]:obj.userData.unlit[0]);
+    obj.castShadow=on; obj.receiveShadow=on;
+  });
+}
+let meshLit=null;
+function applyMeshSun(){
+  if(!G3D_LIGHT||!G3D) return;
+  const on=meshSunOn();
+  if(meshLit!==on){
+    G3D.tiles.group.traverse(obj=>{
+      if(!obj.isMesh||!obj.userData.sunPrep) return;
+      const next=on?obj.userData.lit:obj.userData.unlit;
+      if(!next) return;
+      obj.material=obj.userData.multi?next:next[0];
+      obj.castShadow=on; obj.receiveShadow=on;
+    });
+    meshLit=on;
+  }
+  if(!on){ G3D_LIGHT.amb.intensity=3; G3D_LIGHT.sun.intensity=0; G3D_LIGHT.sun.castShadow=false; return; }
+  const pos=EglnySun.position(sunDay, sunMinutes());
+  G3D_LIGHT.sun.castShadow=!!pos.up;
+  if(!pos.up){ G3D_LIGHT.amb.intensity=1.1; G3D_LIGHT.sun.intensity=0; return; }
+  const v=EglnySun.sunVector3(pos);
+  G3D_LIGHT.sun.position.set(v.x*320, v.y*320, Math.max(18, v.z*320));
+  G3D_LIGHT.sun.intensity=1.15+0.7*Math.max(0,v.z);
+  G3D_LIGHT.amb.intensity=1.35+0.45*Math.max(0,v.z);
+}
 let BASE=localStorage.getItem('eglnyBase')||'sat';
 function applyReal3D(){ const mesh=g3dOn&&G3D&&BASE==='sat'; STANDINS.forEach(g=>g.visible=!mesh); if(G3D){ G3D.tiles.group.visible=mesh; mesh?G3D.snapSoon():G3D.unsnap(); }
   const vis=(id,on)=>{ if(map.getLayer(id)) map.setLayoutProperty(id,'visibility',on?'visible':'none'); };
@@ -291,7 +333,7 @@ function setFlat(){ const f=map.getPitch()<=5; if(f===flat||!map.getLayer('poly-
   STYLE_LAYERS['poly-fill']=f?['all',['==',['get','leg'],0]]:['all',['==',['get','ext'],0]];
   map.setPaintProperty('poly-fill','fill-opacity',f?['get','op']:['get','op3']);   // 3D: pop-up floors go see-through like the ops tents
   map.setLayoutProperty('poly-ext','visibility',f?'none':'visible'); map.setLayoutProperty('trees','visibility',f?'none':'visible'); applyTrees(); if(map.getLayer('roofs')) map.setLayoutProperty('roofs','visibility',f?'none':'visible'); map.setFilter('poly-fill',[...STYLE_LAYERS['poly-fill'],visF()]); }
-map.on('rotate',syncCtrls); map.on('pitch',()=>{syncCtrls();setFlat();}); map.on('pitchend',()=>setReal3D(map.getPitch()>5));
+map.on('rotate',syncCtrls); map.on('pitch',()=>{syncCtrls();setFlat(); if(sunOn()) setSunVisible(true);}); map.on('pitchend',()=>{ setReal3D(map.getPitch()>5); if(sunOn()) refreshSun(); });
 document.getElementById('zin').onclick=()=>map.zoomIn();
 document.getElementById('zout').onclick=()=>map.zoomOut();
 tilt.onclick=()=>map.easeTo({pitch:map.getPitch()>5?0:60,duration:700});
@@ -731,9 +773,14 @@ async function loadGoogle3D(THREE,o,k){
     const T=new THREE.Matrix4().makeTranslation(-X0,-Y0,-Z0);
     tiles.group.matrixAutoUpdate=false; tiles.group.matrix.copy(R.multiply(T)); tiles.group.updateMatrixWorld(true);
     const lodCam=new THREE.PerspectiveCamera(36.87,1,1,20000); tiles.setCamera(lodCam);
-    tiles.addEventListener('load-model',()=>map.triggerRepaint());
+    tiles.addEventListener('load-model',e=>{ prepMeshShadows(THREE, e.scene||e.tile||e); map.triggerRepaint(); });
+    tiles.addEventListener('tiles-load-end',()=>prepMeshShadows(THREE, tiles.group));
     tiles.addEventListener('tiles-load-end',()=>{ const el=document.getElementById('g3dtext'); try{ const cr=tiles.getAttributions?.().map(x=>x.value).join('; '); if(el&&cr) el.textContent=cr; }catch(e){} map.triggerRepaint(); });
-    const scene=new THREE.Scene(); scene.add(new THREE.AmbientLight(0xffffff,3)); scene.add(tiles.group);
+    const scene=new THREE.Scene(); const amb=new THREE.AmbientLight(0xffffff,3); scene.add(amb); scene.add(tiles.group);
+    const sun=new THREE.DirectionalLight(0xffffff,0); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+    sun.shadow.camera.near=1; sun.shadow.camera.far=900; sun.shadow.camera.left=-420; sun.shadow.camera.right=420; sun.shadow.camera.top=420; sun.shadow.camera.bottom=-420;
+    sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.6; sun.target.position.set(0,0,0); scene.add(sun); scene.add(sun.target);
+    G3D_LIGHT={scene,amb,sun};
     // ---- sit our models on Google's terrain: ray down from above, take the lowest hit (ground, under any tree canopy) ----
     const ray=new THREE.Raycaster(), DOWN=new THREE.Vector3(0,0,-1), box3=new THREE.Box3(), v=new THREE.Vector3(), m4=new THREE.Matrix4(), q=new THREE.Quaternion(), sc=new THREE.Vector3();
     const hitAt=(x,y)=>{ ray.set(new THREE.Vector3(x,y,300),DOWN); ray.far=700; const h=ray.intersectObject(tiles.group,true); if(!h.length) return null; const z=h[h.length-1].point.z; return Math.abs(z)<25?z:null; };
@@ -758,8 +805,9 @@ async function loadGoogle3D(THREE,o,k){
     tiles.addEventListener('tiles-load-end',snapSoon);
     G3D={tiles,lodCam,snapSoon,unsnap};
     map.addLayer({id:'g3d',type:'custom',renderingMode:'3d',
-      onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false; },
+      onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false; this.renderer.shadowMap.enabled=true; this.renderer.shadowMap.type=THREE.PCFSoftShadowMap; },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat') return;
+        applyMeshSun();
         if(G3D&&g3dOn){ const tr=map.transform, ctr=map.getCenter(), c=maplibregl.MercatorCoordinate.fromLngLat(ctr,0), lc=G3D.lodCam;
         const ppm=tr.worldSize/(40075016.686*Math.cos(ctr.lat*Math.PI/180)), d=tr.cameraToCenterDistance/ppm, pr=map.getPitch()*Math.PI/180, br=map.getBearing()*Math.PI/180;
         const cx=(c.x-o.x)/k, cy=-(c.y-o.y)/k; lc.position.set(cx-Math.sin(br)*d*Math.sin(pr), cy-Math.cos(br)*d*Math.sin(pr), d*Math.cos(pr)); lc.up.set(0,0,1); lc.lookAt(cx,cy,0);
@@ -772,6 +820,7 @@ async function loadGoogle3D(THREE,o,k){
     // zone/booth fills, under the outlines and labels
     map.addLayer({id:'g3dtop',type:'custom',renderingMode:'3d',
       onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;
+        this.renderer.shadowMap.enabled=true; this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
         this.renderer.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,0,1),-2.5)]; },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat'||!tiles.group.visible||!calibrated) return;
         const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
@@ -788,7 +837,7 @@ async function addRoofLayer(){
     onAdd(map,gl){
       this.camera=new THREE.Camera(); this.scene=new THREE.Scene();
       this.scene.add(new THREE.AmbientLight(0xffffff,1.6));
-      const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-0.4,0.6,1).normalize(); this.scene.add(sun);
+      const sun=new THREE.DirectionalLight(0xffffff,1.6); sun.position.set(-0.4,0.6,1).normalize(); this.scene.add(sun); 
       for(const rf of roofs){
         const pos=[]; for(const t of rf.tris) for(const p of t){const m=maplibregl.MercatorCoordinate.fromLngLat([p[0],p[1]],0); pos.push((m.x-o.x)/k,-(m.y-o.y)/k,p[2]);}
         const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
@@ -986,6 +1035,9 @@ function highlightVendor(){
   const go=()=>map.fitBounds(b,{padding:120,maxZoom:19.6,bearing:map.getBearing(),pitch:map.getPitch()});
   document.getElementById('hlgo').onclick=go; go();
 }
+
+function sunShadeLine(){ return ''; }
+
 
 // ---------- hover / tap info ----------
 const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
