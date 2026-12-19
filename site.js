@@ -2846,7 +2846,11 @@
     if (!bullets?.length) return "";
     const spaced = bullets.length > 3 ? " brief-bullets--spaced" : "";
     return `<ul class="brief-bullets${spaced}">${bullets
-      .map((b) => `<li>${formatBriefProse(typeof b === "string" ? b : b.text ?? "")}</li>`)
+      .map((b) => {
+        const text = formatBriefProse(typeof b === "string" ? b : b.text ?? "");
+        const kids = typeof b === "object" && b?.items?.length ? `<ul>${b.items.map((k) => `<li>${formatBriefProse(k)}</li>`).join("")}</ul>` : "";
+        return `<li>${text}${kids}</li>`;
+      })
       .join("")}</ul>`;
   }
 
