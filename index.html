@@ -221,10 +221,10 @@
             <h2>${escapeHtml(sneak.headline ?? "Sneak preview")}</h2>
             <p>${escapeHtml(sneak.lead ?? "See what’s in store for the Year of the Goat!")}</p>
             <div class="cta-row">
+              <a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(sneak.parkingHref ?? "/arrival-parking/#parking")}">${escapeHtml(sneak.parkingLabel ?? "Buy parking passes")}</a>
               <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.activitiesHref ?? "/activities/")}">${escapeHtml(sneak.activitiesLabel ?? "Activities")}</a>
               <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.foodHref ?? "/food/")}">${escapeHtml(sneak.foodLabel ?? "Food menu")}</a>
               <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.vendorsHref ?? "/vendors/")}">${escapeHtml(sneak.vendorsLabel ?? "Vendors")}</a>
-              <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.parkingHref ?? "/arrival-parking/#parking")}">${escapeHtml(sneak.parkingLabel ?? "Buy parking passes")}</a>
             </div>
           </section>
           ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data)}
