@@ -773,10 +773,12 @@ async function loadGoogle3D(THREE,o,k){
     map.addLayer({id:'g3d',type:'custom',renderingMode:'3d',
       onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;  },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat') return;
+        const cv=map.getCanvas(), sz=this._sz||(this._sz=new THREE.Vector2()); this.renderer.getSize(sz);
+        if(sz.x!==cv.width||sz.y!==cv.height) this.renderer.setSize(cv.width,cv.height,false);   // MapLibre owns the canvas; keep Three's viewport in step after a window resize
                 if(G3D&&g3dOn){ const tr=map.transform, ctr=map.getCenter(), c=maplibregl.MercatorCoordinate.fromLngLat(ctr,0), lc=G3D.lodCam;
         const ppm=tr.worldSize/(40075016.686*Math.cos(ctr.lat*Math.PI/180)), d=tr.cameraToCenterDistance/ppm, pr=map.getPitch()*Math.PI/180, br=map.getBearing()*Math.PI/180;
         const cx=(c.x-o.x)/k, cy=-(c.y-o.y)/k; lc.position.set(cx-Math.sin(br)*d*Math.sin(pr), cy-Math.cos(br)*d*Math.sin(pr), d*Math.cos(pr)); lc.up.set(0,0,1); lc.lookAt(cx,cy,0);
-        const cv=map.getCanvas(); lc.fov=map.transform.fov||36.87; lc.aspect=cv.width/cv.height; lc.near=1; lc.far=20000; lc.updateProjectionMatrix(); lc.updateMatrixWorld();
+        lc.fov=map.transform.fov||36.87; lc.aspect=cv.width/cv.height; lc.near=1; lc.far=20000; lc.updateProjectionMatrix(); lc.updateMatrixWorld();
         G3D.tiles.setResolution(lc,cv.width,cv.height); G3D.tiles.update(); }
         const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
         this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(l);
@@ -787,6 +789,8 @@ async function loadGoogle3D(THREE,o,k){
       onAdd(m,gl){ this.camera=new THREE.Camera(); this.renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true}); this.renderer.autoClear=false;
                 this.renderer.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,0,1),-2.5)]; },
       render(gl,matrix){ if(!g3dOn||BASE!=='sat'||!tiles.group.visible||!calibrated) return;
+        const cv=map.getCanvas(), sz=this._sz||(this._sz=new THREE.Vector2()); this.renderer.getSize(sz);
+        if(sz.x!==cv.width||sz.y!==cv.height) this.renderer.setSize(cv.width,cv.height,false);
         const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
         this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(l);
         this.renderer.resetState(); this.renderer.render(scene,this.camera); }}, 'poly-line');
@@ -823,6 +827,8 @@ async function addRoofLayer(){
       for(const [L,gp] of Object.entries(groups)){ gp.visible=+L<0||visible.has(+L); for(const c of gp.children) if(c.userData.sub) c.visible=!subHidden(+L,c.userData.sub); }
       const l=new THREE.Matrix4().makeTranslation(o.x,o.y,0).scale(new THREE.Vector3(k,-k,k));
       this.camera.projectionMatrix=new THREE.Matrix4().fromArray(matrix).multiply(l);
+      const cv=map.getCanvas(), sz=this._sz||(this._sz=new THREE.Vector2()); this.renderer.getSize(sz);
+      if(sz.x!==cv.width||sz.y!==cv.height) this.renderer.setSize(cv.width,cv.height,false);
       this.renderer.resetState();
       if(G3D&&G3D.tiles.group.visible){ // over the Google mesh: first a see-through ghost of anything its trees/buildings hide, then the real models
         const pt=this.parkTrees, tv=pt&&pt.visible; if(pt) pt.visible=false;
