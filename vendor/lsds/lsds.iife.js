@@ -1355,10 +1355,9 @@ var LSDS = (() => {
     const height = stage.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
     return { width: Math.max(1, width), height: Math.max(1, height) };
   }
-  function fitLightboxSize(nw, nh, box, allowUpscale) {
+  function fitLightboxSize(nw, nh, box) {
     if (!nw || !nh) return null;
-    let scale = Math.min(box.width / nw, box.height / nh);
-    if (!allowUpscale) scale = Math.min(1, scale);
+    const scale = Math.min(box.width / nw, box.height / nh);
     return { width: nw * scale, height: nh * scale };
   }
   function clearLightboxPreviewSize(parts) {
@@ -1367,7 +1366,7 @@ var LSDS = (() => {
   }
   function sizeLightboxPreview(parts) {
     const img = parts.img;
-    if (!img || img.hidden || !img.classList.contains("ls-is-preview")) {
+    if (!img || img.hidden) {
       if (img) clearLightboxPreviewSize(parts);
       return;
     }
@@ -1377,7 +1376,7 @@ var LSDS = (() => {
     if (!target) return;
     const box = lightboxStageBox(parts.stage);
     if (box.width < 32 || box.height < 32) return;
-    const fitted = fitLightboxSize(target.width, target.height, box, !parts.viewSize);
+    const fitted = fitLightboxSize(target.width, target.height, box);
     if (!fitted) return;
     img.style.width = `${fitted.width}px`;
     img.style.height = `${fitted.height}px`;
@@ -1404,7 +1403,7 @@ var LSDS = (() => {
     if (parts.img.naturalWidth && parts.img.naturalHeight) {
       parts.viewSize = { width: parts.img.naturalWidth, height: parts.img.naturalHeight };
     }
-    clearLightboxPreviewSize(parts);
+    sizeLightboxPreview(parts);
     setLightboxLoading(parts, false);
   }
   function upgradeLightboxImage(parts, nextSrc) {
