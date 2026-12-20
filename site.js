@@ -1978,7 +1978,12 @@
     return items;
   }
 
-  function expandHomeTrainItems(items, minCount = 12) {
+  function homeTrainMinCount() {
+    const width = window.innerWidth || 1200;
+    return Math.max(36, Math.ceil(width / 88) * 3);
+  }
+
+  function expandHomeTrainItems(items, minCount = homeTrainMinCount()) {
     if (!items.length) return [];
     const sequence = [];
     while (sequence.length < Math.max(items.length, minCount)) sequence.push(...items);
@@ -2017,14 +2022,13 @@
   function renderHomePreviewTrain({ id, label, items, group, scrollDir = 1 }) {
     if (!items.length) return "";
     const sequence = expandHomeTrainItems(items);
-    const cards = sequence.map((item) => renderHomePreviewTrainItem(item, group)).join("");
-    const clones = sequence
-      .map((item) => renderHomePreviewTrainItem(item, group, { clone: true }))
+    const cards = sequence
+      .map((item, index) => renderHomePreviewTrainItem(item, group, { clone: index >= items.length }))
       .join("");
     return `
           <div class="home-preview-train" data-home-preview-train data-scroll-dir="${scrollDir < 0 ? "-1" : "1"}">
             <ul class="home-preview-train-track" tabindex="0" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}">
-              ${cards}${clones}
+              ${cards}
             </ul>
           </div>`;
   }
@@ -2063,29 +2067,60 @@
       let startScroll = 0;
       let dragged = false;
       let paused = false;
-      let wrapping = false;
+      let recycling = false;
+      let programmedScroll = null;
       let raf = 0;
       let lastTs = 0;
+      let wheelTimer = 0;
       let offset = track.scrollLeft;
 
-      const loopWidth = () => track.scrollWidth / 2;
-
-      const applyOffset = () => {
-        wrapping = true;
-        track.scrollLeft = offset;
-        lastScroll = track.scrollLeft;
-        window.requestAnimationFrame(() => {
-          wrapping = false;
-        });
+      const itemSpan = (item) => {
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+        return item.getBoundingClientRect().width + gap;
       };
 
-      const wrapScroll = (direction = 0) => {
-        const half = loopWidth();
-        if (half > track.clientWidth) {
-          if (direction >= 0 && offset >= half) offset -= half;
-          else if (direction < 0 && offset <= 0) offset += half;
+      const setTrackScroll = (value) => {
+        track.scrollLeft = value;
+        programmedScroll = track.scrollLeft;
+      };
+
+      const recycleTrainItems = () => {
+        if (recycling || !track.firstElementChild) return;
+        if (track.scrollWidth <= track.clientWidth + 1) return;
+        recycling = true;
+        const trackRect = track.getBoundingClientRect();
+        const buffer = itemSpan(track.firstElementChild) * 2;
+        let guard = 0;
+        while (track.firstElementChild && guard < 80) {
+          guard += 1;
+          const first = track.firstElementChild;
+          if (first.getBoundingClientRect().right > trackRect.left + 1) break;
+          const span = itemSpan(first);
+          if (span <= 0) break;
+          track.appendChild(first);
+          setTrackScroll(track.scrollLeft - span);
+          offset -= span;
         }
-        applyOffset();
+        guard = 0;
+        while (track.lastElementChild && track.firstElementChild && guard < 80) {
+          guard += 1;
+          const first = track.firstElementChild;
+          if (first.getBoundingClientRect().left <= trackRect.left - buffer) break;
+          const last = track.lastElementChild;
+          const span = itemSpan(last);
+          if (span <= 0) break;
+          track.insertBefore(last, first);
+          setTrackScroll(track.scrollLeft + span);
+          offset += span;
+        }
+        recycling = false;
+      };
+
+      const startInMiddle = () => {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        setTrackScroll(maxScroll / 2);
+        recycleTrainItems();
+        offset = track.scrollLeft;
       };
 
       const tick = (ts) => {
@@ -2094,19 +2129,22 @@
         lastTs = ts;
         if (!paused && !dragged && !reduceMotion && document.visibilityState === "visible") {
           offset += scrollDir * dt * 0.028;
-          wrapScroll(scrollDir);
+          setTrackScroll(offset);
+          recycleTrainItems();
+        } else {
+          offset = track.scrollLeft;
         }
         raf = window.requestAnimationFrame(tick);
       };
 
-      let lastScroll = track.scrollLeft;
       track.addEventListener("scroll", () => {
-        if (wrapping) return;
-        const direction = track.scrollLeft - lastScroll;
-        lastScroll = track.scrollLeft;
-        offset = track.scrollLeft;
-        wrapScroll(direction);
-        lastScroll = track.scrollLeft;
+        if (recycling) return;
+        if (programmedScroll !== null && Math.abs(track.scrollLeft - programmedScroll) < 1.5) {
+          programmedScroll = null;
+          return;
+        }
+        programmedScroll = null;
+        recycleTrainItems();
         offset = track.scrollLeft;
       });
 
@@ -2125,10 +2163,10 @@
         if (!dragged && Math.abs(dx) < 6) return;
         dragged = true;
         track.classList.add("is-dragging");
-        track.scrollLeft = startScroll - dx;
-        offset = track.scrollLeft;
-        wrapScroll(-dx);
+        setTrackScroll(startScroll - dx);
+        recycleTrainItems();
         startScroll = track.scrollLeft + dx;
+        offset = track.scrollLeft;
       });
 
       const endDrag = (event) => {
@@ -2146,6 +2184,17 @@
       track.addEventListener("pointerleave", () => {
         if (!pointerId) paused = track.contains(document.activeElement);
       });
+      track.addEventListener(
+        "wheel",
+        () => {
+          paused = true;
+          window.clearTimeout(wheelTimer);
+          wheelTimer = window.setTimeout(() => {
+            paused = track.matches(":hover") || track.contains(document.activeElement);
+          }, 700);
+        },
+        { passive: true },
+      );
       track.addEventListener("focusin", () => {
         paused = true;
       });
@@ -2155,12 +2204,14 @@
       track.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
-          offset = track.scrollLeft + 160;
-          wrapScroll(1);
+          setTrackScroll(track.scrollLeft + 160);
+          recycleTrainItems();
+          offset = track.scrollLeft;
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
-          offset = track.scrollLeft - 160;
-          wrapScroll(-1);
+          setTrackScroll(track.scrollLeft - 160);
+          recycleTrainItems();
+          offset = track.scrollLeft;
         }
       });
       track.addEventListener(
@@ -2185,14 +2236,13 @@
         true,
       );
 
-      if (scrollDir < 0) {
-        const half = loopWidth();
-        if (half > track.clientWidth) {
-          offset = half;
-          applyOffset();
-          lastScroll = track.scrollLeft;
-        }
-      }
+      startInMiddle();
+      window.addEventListener("resize", () => {
+        recycleTrainItems();
+        offset = track.scrollLeft;
+      });
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
       if (!reduceMotion) raf = window.requestAnimationFrame(tick);
       track.dataset.rafBound = String(raf);
     });

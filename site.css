@@ -973,12 +973,7 @@ body.ls-nav-open {
   max-width: none;
   min-width: 0;
   margin: 0;
-  padding: 0.2rem
-    max(
-      var(--home-gutter, 1.25rem),
-      calc((100vw - var(--home-below-max, 1180px)) / 2 + var(--home-gutter, 1.25rem))
-    )
-    0.55rem;
+  padding: 0.2rem 0.75rem 0.55rem;
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
