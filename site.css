@@ -2144,6 +2144,12 @@ a.co-chair-name {
 .ls-footer-credits {
   margin: 0.4rem 0 0;
 }
+.ls-footer-hosts a,
+.ls-footer-credits a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
 .social-icon {
   width: 1.1rem;
   height: 1.1rem;
