@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T20:04:29.253Z",
+  "generatedAt": "2026-12-20T01:27:26.447Z",
   "source": "community-graph",
   "seasonKind": "lny",
   "seasonYear": "2027",
@@ -73,7 +73,12 @@
       "host": "Chinese New Year Culture Association (CNYCA)",
       "location": "Luther Burbank High School — 3500 Florin Rd, Sacramento",
       "href": "http://www.cnyca.net/php/",
-      "certainty": "confirmed"
+      "certainty": "confirmed",
+      "flier": {
+        "src": "/assets/season/scncca-lny-2027.jpg",
+        "thumb": "/assets/season/scncca-lny-2027-thumb.jpg",
+        "alt": "Chinese New Year Culture Association (CNYCA) Chinese New Year Gala & Carnival 2027 flier: Saturday, February 20, 2027, 10 AM–4:30 PM, Luther Burbank High School, 3500 Florin Road, Sacramento"
+      }
     },
     {
       "eventId": "cache-creek-tet-concert",
@@ -165,7 +170,12 @@
           "host": "Chinese New Year Culture Association (CNYCA)",
           "location": "Luther Burbank High School — 3500 Florin Rd, Sacramento",
           "href": "http://www.cnyca.net/php/",
-          "certainty": "confirmed"
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/scncca-lny-2027.jpg",
+            "thumb": "/assets/season/scncca-lny-2027-thumb.jpg",
+            "alt": "Chinese New Year Culture Association (CNYCA) Chinese New Year Gala & Carnival 2027 flier: Saturday, February 20, 2027, 10 AM–4:30 PM, Luther Burbank High School, 3500 Florin Road, Sacramento"
+          }
         },
         {
           "eventId": "cache-creek-tet-concert",
