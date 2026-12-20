@@ -5,6 +5,10 @@ Page views load *-thumb.webp or *-display.webp. Large page images can also
 srcset to *-view.webp. The lightbox opens the thumb, upgrades to *-view.webp
 at 100%, and loads the original only when the user zooms.
 
+Incremental: a derivative is rebuilt only when it is missing or older than
+its source. Pass --force to rebuild everything (e.g. after changing the size
+or quality rules below).
+
 Requires ImageMagick (`magick`).
 """
 
@@ -113,6 +117,24 @@ def image_width(path: Path) -> int:
     return int(out.split()[0])
 
 
+def read_meta() -> dict[str, dict[str, int]]:
+    text = IMG_JS.read_text()
+    start = text.find(META_START)
+    end = text.find(META_END)
+    if start == -1 or end == -1 or end < start:
+        return {}
+    block = text[start + len(META_START) : end].strip()
+    block = block.removeprefix("const IMG_META = ").rstrip().removesuffix(";")
+    try:
+        return json.loads(block)
+    except json.JSONDecodeError:
+        return {}
+
+
+def is_fresh(src: Path, dest: Path) -> bool:
+    return dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime
+
+
 def write_meta(meta: dict[str, dict[str, int]]) -> None:
     text = IMG_JS.read_text()
     start = text.find(META_START)
@@ -125,10 +147,13 @@ def write_meta(meta: dict[str, dict[str, int]]) -> None:
 
 
 def main() -> int:
+    force = "--force" in sys.argv[1:]
     built = 0
+    fresh = 0
     skipped = 0
     bytes_in = 0
     bytes_out = 0
+    old_meta = {} if force else read_meta()
     meta: dict[str, dict[str, int]] = {}
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or any(part in SKIP_DIRS for part in path.parts):
@@ -141,29 +166,30 @@ def main() -> int:
             skipped += 1
             continue
         entry: dict[str, int] = {}
+        prev = old_meta.get(rel(path), {})
+        jobs = []
         if thumb:
-            kind, max_side = thumb
+            jobs.append((thumb[0], thumb[1], 74))
+        if view_cap is not None:
+            jobs.append(("view", view_cap, 80))
+        for kind, max_side, quality in jobs:
             dest = out_path(path, kind)
-            build_one(path, dest, max_side, 74)
+            if not force and is_fresh(path, dest) and kind in prev:
+                entry[kind] = prev[kind]
+                fresh += 1
+                continue
+            build_one(path, dest, max_side, quality)
             built += 1
             bytes_in += path.stat().st_size
             bytes_out += dest.stat().st_size
             entry[kind] = image_width(dest)
             print(f"{rel(path)} -> {rel(dest)} ({dest.stat().st_size // 1024} KB)")
-        if view_cap is not None:
-            dest = out_path(path, "view")
-            build_one(path, dest, view_cap, 80)
-            built += 1
-            bytes_in += path.stat().st_size
-            bytes_out += dest.stat().st_size
-            entry["view"] = image_width(dest)
-            print(f"{rel(path)} -> {rel(dest)} ({dest.stat().st_size // 1024} KB)")
         if entry:
             meta[rel(path)] = entry
     write_meta(meta)
     print(
-        f"\nBuilt {built} derivatives, skipped {skipped} other images. "
-        f"{bytes_in / 1024:.0f} KB source -> {bytes_out / 1024:.0f} KB derivatives."
+        f"\nBuilt {built} derivatives, {fresh} up to date, skipped {skipped} other images. "
+        f"{bytes_in / 1024:.0f} KB source -> {bytes_out / 1024:.0f} KB built."
     )
     return 0
 
