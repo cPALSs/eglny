@@ -1089,5 +1089,5 @@
     true,
   );
 
-  window.EglnyImg = { thumbSrc, displaySrc, viewSrc, srcset };
+  window.EglnyImg = { thumbSrc, displaySrc, viewSrc, srcset, metaFor };
 })();

@@ -5206,6 +5206,33 @@ button.shows-card-more:hover { text-decoration: underline; }
   from { filter: saturate(1.02); }
   to { filter: none; }
 }
+.ls-lightbox-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.ls-lightbox-loading[hidden] {
+  display: none !important;
+}
+.ls-lightbox-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid color-mix(in srgb, var(--ls-lightbox-fg, #fff) 28%, transparent);
+  border-top-color: var(--ls-lightbox-fg, #fff);
+  border-radius: 50%;
+  animation: eglny-lightbox-spin 0.7s linear infinite;
+}
+@keyframes eglny-lightbox-spin {
+  to { transform: rotate(360deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ls-lightbox-img.ls-is-full { animation: none; }
+  .ls-lightbox-spinner {
+    animation: none;
+    border-top-color: color-mix(in srgb, var(--ls-lightbox-fg, #fff) 28%, transparent);
+    opacity: 0.85;
+  }
 }

@@ -782,6 +782,10 @@ var LSDS = (() => {
     dialog.innerHTML = `
     <div class="ls-lightbox-stage">
       <img class="ls-lightbox-img" alt="" hidden />
+      <div class="ls-lightbox-loading" hidden>
+        <span class="ls-lightbox-spinner" aria-hidden="true"></span>
+        <span class="ls-sr-only">Loading image</span>
+      </div>
       <video class="ls-lightbox-video" controls playsinline preload="metadata" hidden></video>
       <iframe class="ls-lightbox-youtube" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
       <button type="button" class="ls-lightbox-nav ls-lightbox-prev" hidden>${ICON_PREV}</button>
@@ -809,6 +813,7 @@ var LSDS = (() => {
       dialog,
       stage: q(".ls-lightbox-stage"),
       img: q(".ls-lightbox-img"),
+      loading: q(".ls-lightbox-loading"),
       video: q(".ls-lightbox-video"),
       youtube: q(".ls-lightbox-youtube"),
       prev: q(".ls-lightbox-prev"),
@@ -822,8 +827,13 @@ var LSDS = (() => {
       zoomIn: q(".ls-lightbox-zoom-in"),
       close: q(".ls-lightbox-close"),
       zoom: { scale: 1, tx: 0, ty: 0 },
-      session: null
+      session: null,
+      viewSize: null,
+      loadingTimer: 0
     };
+    window.addEventListener("resize", () => {
+      if (parts.dialog.open) sizeLightboxPreview(parts);
+    });
     parts.close.addEventListener("click", () => requestClose(parts));
     parts.prev.addEventListener("click", () => step(parts, -1));
     parts.next.addEventListener("click", () => step(parts, 1));
@@ -1019,19 +1029,38 @@ var LSDS = (() => {
       const fullSrc = item.src || "";
       const viewSrc = viewSrcFor(fullSrc);
       const previewSrc = previewSrcFor(item, parts.session.trigger, fullSrc, viewSrc);
+      const upgrading = Boolean(previewSrc && viewSrc && previewSrc !== viewSrc);
       parts.fullSrc = fullSrc;
       parts.viewSrc = viewSrc;
+      parts.viewSize = cachedNaturalSize(viewSrc) || viewSizeFromMeta(fullSrc, previewAspect(item, parts.session.trigger, fullSrc));
       parts.img.classList.remove("ls-is-full");
-      parts.img.classList.toggle("ls-is-preview", Boolean(previewSrc && previewSrc !== viewSrc));
+      parts.img.classList.toggle("ls-is-preview", upgrading);
+      clearLightboxPreviewSize(parts);
       parts.img.src = previewSrc || viewSrc || fullSrc;
       parts.img.alt = item.alt || "";
-      if (previewSrc && viewSrc && previewSrc !== viewSrc) upgradeLightboxImage(parts, viewSrc);
-      else parts.img.classList.add("ls-is-full");
+      sizeLightboxPreview(parts);
+      const onPreviewLoad = () => {
+        if (parts.fullSrc !== fullSrc) return;
+        if (!parts.viewSize) parts.viewSize = viewSizeFromMeta(fullSrc, { width: parts.img.naturalWidth, height: parts.img.naturalHeight });
+        sizeLightboxPreview(parts);
+      };
+      if (parts.img.complete) onPreviewLoad();
+      else parts.img.addEventListener("load", onPreviewLoad, { once: true });
+      if (upgrading) {
+        setLightboxLoading(parts, true);
+        upgradeLightboxImage(parts, viewSrc);
+      } else {
+        parts.img.classList.add("ls-is-full");
+        setLightboxLoading(parts, false);
+      }
     } else {
       parts.fullSrc = "";
       parts.viewSrc = "";
+      parts.viewSize = null;
       parts.img.classList.remove("ls-is-preview", "ls-is-full");
       parts.img.removeAttribute("src");
+      clearLightboxPreviewSize(parts);
+      setLightboxLoading(parts, false);
     }
     parts.video.hidden = !isVideo;
     if (isVideo) {
@@ -1070,6 +1099,9 @@ var LSDS = (() => {
     parts.closing = false;
     stopMedia(parts);
     resetZoom(parts);
+    setLightboxLoading(parts, false);
+    clearLightboxPreviewSize(parts);
+    parts.viewSize = null;
     document.documentElement.classList.remove("ls-lightbox-open");
     const session = parts.session;
     parts.session = null;
@@ -1213,6 +1245,7 @@ var LSDS = (() => {
     parts.anims = fadeChrome(parts, 0, 1, ZOOM_MS);
     const loaded = await whenLoaded(parts.img, LOAD_WAIT_MS);
     if (parts.session !== session) return;
+    sizeLightboxPreview(parts);
     parts.img.style.visibility = "";
     const frames = loaded ? flipKeyframes(parts, thumb) : null;
     if (!frames) {
@@ -1281,31 +1314,115 @@ var LSDS = (() => {
     img.decoding = "async";
     img.src = viewSrc;
   }
+  function triggerMatchesItem(trigger, fullSrc) {
+    const triggerSrc = trigger?.dataset?.lsLightboxSrc || "";
+    return !triggerSrc || !fullSrc || triggerSrc === fullSrc;
+  }
   function previewSrcFor(item, trigger, fullSrc, viewSrc) {
+    if (item?.thumb && item.thumb !== fullSrc && item.thumb !== viewSrc) return item.thumb;
+    if (!triggerMatchesItem(trigger, fullSrc)) return "";
     const img = trigger?.querySelector?.("img");
     const shown = img?.currentSrc || img?.getAttribute("src") || "";
     if (shown && shown !== fullSrc && shown !== viewSrc) return shown;
-    if (item?.thumb && item.thumb !== fullSrc && item.thumb !== viewSrc) return item.thumb;
     if (shown && shown !== fullSrc) return shown;
     return "";
+  }
+  function previewAspect(item, trigger, fullSrc) {
+    if (triggerMatchesItem(trigger, fullSrc)) {
+      const img = trigger?.querySelector?.("img");
+      if (img?.naturalWidth && img?.naturalHeight) return { width: img.naturalWidth, height: img.naturalHeight };
+    }
+    return null;
+  }
+  function cachedNaturalSize(src) {
+    if (!src) return null;
+    const probe = new Image();
+    probe.src = src;
+    if (probe.complete && probe.naturalWidth && probe.naturalHeight) {
+      return { width: probe.naturalWidth, height: probe.naturalHeight };
+    }
+    return null;
+  }
+  function viewSizeFromMeta(fullSrc, aspect) {
+    const viewW = window.EglnyImg?.metaFor?.(fullSrc)?.view;
+    if (!viewW || !aspect?.width || !aspect?.height) return null;
+    return { width: viewW, height: viewW * aspect.height / aspect.width };
+  }
+  function lightboxStageBox(stage) {
+    const cs = getComputedStyle(stage);
+    const width = stage.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const height = stage.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    return { width: Math.max(1, width), height: Math.max(1, height) };
+  }
+  function fitLightboxSize(nw, nh, box, allowUpscale) {
+    if (!nw || !nh) return null;
+    let scale = Math.min(box.width / nw, box.height / nh);
+    if (!allowUpscale) scale = Math.min(1, scale);
+    return { width: nw * scale, height: nh * scale };
+  }
+  function clearLightboxPreviewSize(parts) {
+    parts.img.style.width = "";
+    parts.img.style.height = "";
+  }
+  function sizeLightboxPreview(parts) {
+    const img = parts.img;
+    if (!img || img.hidden || !img.classList.contains("ls-is-preview")) {
+      if (img) clearLightboxPreviewSize(parts);
+      return;
+    }
+    const previewW = img.naturalWidth;
+    const previewH = img.naturalHeight;
+    const target = parts.viewSize || (previewW && previewH ? { width: previewW, height: previewH } : null);
+    if (!target) return;
+    const box = lightboxStageBox(parts.stage);
+    const fitted = fitLightboxSize(target.width, target.height, box, !parts.viewSize);
+    if (!fitted) return;
+    img.style.width = `${fitted.width}px`;
+    img.style.height = `${fitted.height}px`;
+  }
+  function setLightboxLoading(parts, loading) {
+    if (!parts.loading) return;
+    clearTimeout(parts.loadingTimer);
+    parts.loadingTimer = 0;
+    if (!loading) {
+      parts.loading.hidden = true;
+      parts.dialog.removeAttribute("aria-busy");
+      parts.stage.classList.remove("ls-is-loading");
+      return;
+    }
+    parts.dialog.setAttribute("aria-busy", "true");
+    parts.stage.classList.add("ls-is-loading");
+    parts.loadingTimer = setTimeout(() => {
+      if (parts.dialog.getAttribute("aria-busy") === "true") parts.loading.hidden = false;
+    }, 160);
+  }
+  function finishLightboxUpgrade(parts) {
+    parts.img.classList.remove("ls-is-preview");
+    parts.img.classList.add("ls-is-full");
+    if (parts.img.naturalWidth && parts.img.naturalHeight) {
+      parts.viewSize = { width: parts.img.naturalWidth, height: parts.img.naturalHeight };
+    }
+    clearLightboxPreviewSize(parts);
+    setLightboxLoading(parts, false);
   }
   function upgradeLightboxImage(parts, nextSrc) {
     const session = parts.session;
     const token = parts.fullSrc;
     if (!nextSrc) return;
+    setLightboxLoading(parts, true);
     const loader = new Image();
     loader.decoding = "async";
     const apply = () => {
       if (parts.session !== session || parts.fullSrc !== token) return;
+      if (loader.naturalWidth && loader.naturalHeight) {
+        parts.viewSize = { width: loader.naturalWidth, height: loader.naturalHeight };
+        sizeLightboxPreview(parts);
+      }
       if (parts.img.getAttribute("src") === nextSrc) {
-        parts.img.classList.remove("ls-is-preview");
-        parts.img.classList.add("ls-is-full");
+        finishLightboxUpgrade(parts);
         return;
       }
-      const onReady = () => {
-        parts.img.classList.remove("ls-is-preview");
-        parts.img.classList.add("ls-is-full");
-      };
+      const onReady = () => finishLightboxUpgrade(parts);
       parts.img.addEventListener("load", onReady, { once: true });
       parts.img.src = nextSrc;
     };
@@ -1316,6 +1433,11 @@ var LSDS = (() => {
     loader.addEventListener("error", () => {
       if (parts.session !== session || parts.fullSrc !== token) return;
       if (nextSrc !== parts.fullSrc) upgradeLightboxImage(parts, parts.fullSrc);
+      else {
+        parts.img.classList.remove("ls-is-preview");
+        parts.img.classList.add("ls-is-full");
+        setLightboxLoading(parts, false);
+      }
     }, { once: true });
     loader.src = nextSrc;
   }
