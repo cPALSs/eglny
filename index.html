@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-01.jpg" imagesrcset="/assets/hero/golden-goat-01.jpg 1280w, /assets/hero/golden-goat-01-2x.jpg 1920w" imagesizes="100vw" fetchpriority="high" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <style>
@@ -96,7 +99,7 @@
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
-  <script src="analytics.js"></script>
+  <script src="analytics.js" defer></script>
   <title>Elk Grove Lunar New Year Tết Festival — Elk Grove Park</title>
   <script src="clean-urls.js"></script>
 </head>
@@ -114,6 +117,7 @@
           width="1280"
           height="670"
           decoding="async"
+          fetchpriority="high"
         />
         <div class="festival-hero-inner">
           <h1 class="festival-hero-title">Elk Grove Lunar New Year Tết</h1>
@@ -146,15 +150,15 @@
             <p class="festival-hosts-label">Hosted by</p>
             <div class="festival-hosts-row">
               <a class="festival-host" href="https://www.cpalss.com/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/cpalss.png" alt="Community Partners Advocate of Little Saigon Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
+                <span class="festival-host-mark"><img src="/assets/hosts/cpalss-display.webp" data-full-src="/assets/hosts/cpalss.png" alt="Community Partners Advocate of Little Saigon Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
                 <span class="festival-host-label">cPALSs</span>
               </a>
               <a class="festival-host" href="https://vacos.org/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/vacos.png" alt="Vietnamese American Community of Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
+                <span class="festival-host-mark"><img src="/assets/hosts/vacos-display.webp" data-full-src="/assets/hosts/vacos.png" alt="Vietnamese American Community of Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
                 <span class="festival-host-label">VACOS</span>
               </a>
               <a class="festival-host" href="https://www.facebook.com/norcalvietnamesechamber/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/nvcc.png" alt="NorCal Vietnamese Chamber of Commerce" width="120" height="120" loading="lazy" decoding="async" /></span>
+                <span class="festival-host-mark"><img src="/assets/hosts/nvcc-display.webp" data-full-src="/assets/hosts/nvcc.png" alt="NorCal Vietnamese Chamber of Commerce" width="120" height="120" loading="lazy" decoding="async" /></span>
                 <span class="festival-host-label">NVCC</span>
               </a>
             </div>
@@ -180,6 +184,7 @@
   <div id="site-footer"></div>
   <script src="/vendor/lsds/lsds.iife.js"></script>
   <script src="doc-scroll.js"></script>
+  <script src="/assets/img.js"></script>
   <script src="site.js"></script>
   <script type="module">
     const {

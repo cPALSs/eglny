@@ -14,6 +14,20 @@
       .replace(/"/g, "&quot;");
   }
 
+  function thumbSrc(src) {
+    return window.EglnyImg?.thumbSrc ? window.EglnyImg.thumbSrc(src) : src;
+  }
+
+  function displaySrc(src) {
+    return window.EglnyImg?.displaySrc ? window.EglnyImg.displaySrc(src) : src;
+  }
+
+  function responsiveImgAttrs(src, sizes) {
+    const srcset = window.EglnyImg?.srcset ? window.EglnyImg.srcset(src) : "";
+    if (!srcset || !sizes) return "";
+    return ` srcset="${escapeHtml(srcset)}" sizes="${escapeHtml(sizes)}"`;
+  }
+
   /** First “Fund The Festival” in already-escaped HTML → link to the registry. */
   function linkFirstFundTheFestival(html) {
     return String(html).replace(
@@ -418,7 +432,7 @@
     if (!siteDataPromise) {
       siteDataPromise = (async () => {
         const prefix = navPrefix();
-        const res = await fetch(`${prefix}${SITE_DATA_URL}`, { cache: "no-store" });
+        const res = await fetch(`${prefix}${SITE_DATA_URL}`);
         if (!res.ok) throw new Error(`Could not load site data (${res.status})`);
         siteDataCache = await res.json();
         return siteDataCache;
@@ -744,7 +758,7 @@
         const logo = host.logo || "";
         return `<a class="festival-host" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
           <span class="festival-host-mark">
-            <img src="${escapeHtml(logo)}" alt="${escapeHtml(name)}" width="120" height="120" loading="lazy" decoding="async" />
+            <img src="${escapeHtml(displaySrc(logo))}" data-full-src="${escapeHtml(logo)}" alt="${escapeHtml(name)}" width="120" height="120" loading="lazy" decoding="async" />
           </span>
           <span class="festival-host-label">${escapeHtml(label)}</span>
         </a>`;
@@ -786,6 +800,7 @@
           width="1280"
           height="670"
           decoding="async"
+          fetchpriority="high"
         />
         <div class="festival-hero-inner">
           <h1 class="festival-hero-title">${escapeHtml(keepElkGrove(title))}</h1>
@@ -954,9 +969,10 @@
       .map((poster) => {
         const alt = `Lunar New Year ${poster.year} festival poster — ${poster.venue}`;
         const src = poster.image ? `${prefix}${poster.image}` : "";
+        const thumb = src ? thumbSrc(src) : "";
         const image = src
-          ? `<button type="button" class="history-poster-open" style="background-image: url('${escapeHtml(src)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(src)}" data-ls-lightbox-alt="${escapeHtml(alt)}" data-ls-lightbox-group="posters" aria-label="View ${escapeHtml(alt)}">
-          <img class="poster-image" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" />
+          ? `<button type="button" class="history-poster-open" style="background-image: url('${escapeHtml(thumb)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(src)}" data-ls-lightbox-alt="${escapeHtml(alt)}" data-ls-lightbox-group="posters" aria-label="View ${escapeHtml(alt)}">
+          <img class="poster-image" src="${escapeHtml(thumb)}"${responsiveImgAttrs(src, "(max-width: 639px) 46vw, 200px")} data-full-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
         </button>`
           : "";
         return `
@@ -1023,7 +1039,7 @@
 
   async function loadSeasonEvents() {
     const prefix = navPrefix();
-    const res = await fetch(`${prefix}data/season-events.json`, { cache: "no-store" });
+    const res = await fetch(`${prefix}data/season-events.json`);
     if (!res.ok) throw new Error(`Could not load season events (${res.status})`);
     return res.json();
   }
@@ -1132,7 +1148,7 @@
     const flier = event.flier && event.flier.src ? event.flier : null;
     const flierClass = flier ? " season-event-item--flier" : "";
     const flierHtml = flier
-      ? `<button type="button" class="season-event-flier" style="--flier-bg: url('${escapeHtml(flier.thumb || flier.src)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(flier.src)}" data-ls-lightbox-alt="${escapeHtml(flier.alt || event.name)}" aria-label="View flier: ${escapeHtml(event.name)}"><img src="${escapeHtml(flier.thumb || flier.src)}" alt="" loading="lazy" decoding="async"></button>`
+      ? `<button type="button" class="season-event-flier" style="--flier-bg: url('${escapeHtml(flier.thumb || thumbSrc(flier.src))}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(flier.src)}" data-ls-lightbox-alt="${escapeHtml(flier.alt || event.name)}" aria-label="View flier: ${escapeHtml(event.name)}"><img src="${escapeHtml(flier.thumb || thumbSrc(flier.src))}" data-full-src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async"></button>`
       : "";
     return `<li class="season-event-item${capstoneClass}${softClass}${certaintyClass}${flierClass}" data-certainty="${certainty}">
       <div class="season-event-body">
@@ -1253,8 +1269,8 @@
       : "";
     const avatar = troupe.avatar
       ? troupe.instagram
-        ? `<a class="lion-group-avatar-link" href="${escapeHtml(troupe.instagram)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lion-group-avatar" src="${escapeHtml(troupe.avatar)}" alt="" width="44" height="44" loading="lazy" /></a>`
-        : `<img class="lion-group-avatar" src="${escapeHtml(troupe.avatar)}" alt="" width="44" height="44" loading="lazy" />`
+        ? `<a class="lion-group-avatar-link" href="${escapeHtml(troupe.instagram)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lion-group-avatar" src="${escapeHtml(thumbSrc(troupe.avatar))}" data-full-src="${escapeHtml(troupe.avatar)}" alt="" width="44" height="44" loading="lazy" decoding="async" /></a>`
+        : `<img class="lion-group-avatar" src="${escapeHtml(thumbSrc(troupe.avatar))}" data-full-src="${escapeHtml(troupe.avatar)}" alt="" width="44" height="44" loading="lazy" decoding="async" />`
       : "";
     return `<li class="lion-group-item">
       ${avatar}
@@ -1401,7 +1417,7 @@
     const logo = hasRealLogo
       ? `<img class="vendor-directory-logo${
           vendor.logoFit === "contain" ? " vendor-directory-logo--contain" : ""
-        }" src="${escapeHtml(logoSrc)}" alt="" width="56" height="56" loading="lazy" />`
+        }" src="${escapeHtml(thumbSrc(logoSrc))}" data-full-src="${escapeHtml(logoSrc)}" alt="" width="56" height="56" loading="lazy" decoding="async" />`
       : `<span class="vendor-directory-logo vendor-directory-logo--placeholder" aria-hidden="true">${escapeHtml(
           vendorDirectoryInitials(vendor.name)
         )}</span>`;
@@ -1550,7 +1566,7 @@
           ? `
         <figure class="ls-flier programming-flier" data-ls-flier-title="${escapeHtml(shareTitle)}">
           <a class="ls-flier-open" href="${escapeHtml(flier.src)}" data-ls-flier-src="${escapeHtml(flier.src)}" data-ls-flier-alt="${escapeHtml(flierAlt)}" data-ls-flier-caption="${escapeHtml(shareTitle)}">
-            <img class="ls-flier-img" src="${escapeHtml(flier.src)}" alt="${escapeHtml(flierAlt)}" loading="lazy" width="1080" height="1334" />
+            <img class="ls-flier-img" src="${escapeHtml(thumbSrc(flier.src))}"${responsiveImgAttrs(flier.src, "(max-width: 768px) 1080px, 28rem")} data-full-src="${escapeHtml(flier.src)}" alt="${escapeHtml(flierAlt)}" loading="lazy" decoding="async" width="1080" height="1334" />
           </a>${qrLinkHtml}
         </figure>`
           : "";
@@ -1635,7 +1651,7 @@
         const id = p.id || slugifyHeading(p.title || "program");
         const flier = p.flier;
         const thumb = flier?.src
-          ? `<button type="button" class="shows-card-flier" data-show-index="${i}" aria-haspopup="dialog" aria-label="View flier: ${escapeHtml(p.title || "Program")}"><img src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async" width="1080" height="1334" /></button>`
+          ? `<button type="button" class="shows-card-flier" data-show-index="${i}" aria-haspopup="dialog" aria-label="View flier: ${escapeHtml(p.title || "Program")}"><img src="${escapeHtml(thumbSrc(flier.src))}"${responsiveImgAttrs(flier.src, "(max-width: 560px) 1080px, 8rem")} data-full-src="${escapeHtml(flier.src)}" alt="" loading="lazy" decoding="async" width="1080" height="1334" /></button>`
           : "";
         return `
         <li class="shows-card-item" id="${escapeHtml(id)}">
@@ -1660,11 +1676,13 @@
       </section>`;
   }
 
-  /** Card tap opens the LSDS lightbox: flier + caption (title, details) + register action. Arrows step through all shows. */
+  /** Desktop flier tap opens the LSDS lightbox. On a phone the flier is already full width, so pinch-zoom stays on the page; Details still opens the caption and register action. */
   function initShowsActivities(page, root = document) {
+    const mobileFlier = window.matchMedia("(max-width: 560px)");
     const programs = (page?.programs ?? []).filter((p) => p.flier?.src);
     const items = programs.map((p) => ({
       src: p.flier.src,
+      thumb: thumbSrc(p.flier.src),
       alt: p.flier.alt || p.title || "Program flier",
       captionHtml: `<strong>${escapeHtml(p.title || "Program")}</strong>${p.host ? `<span class="shows-caption-host"><span class="shows-caption-sep"> · </span>${escapeHtml(p.host)}</span>` : ""}${p.body ? `<span class="shows-caption-body">${escapeHtml(p.body)}</span>` : ""}`,
       cta: p.ctaHref && p.ctaLabel ? { href: p.ctaHref, label: p.ctaLabel } : null,
@@ -1684,8 +1702,23 @@
       if (!window.LSDS?.openLightbox || !items[index]) return;
       window.LSDS.openLightbox(items, index, { renderChrome, trigger });
     };
+    const syncFlierButtons = () => {
+      root.querySelectorAll(".shows-card-flier").forEach((btn) => {
+        const title = btn.closest(".shows-card-item")?.querySelector(".shows-card-title")?.textContent || "Program";
+        if (mobileFlier.matches) {
+          btn.removeAttribute("aria-haspopup");
+          btn.setAttribute("aria-label", `Flier: ${title}`);
+        } else {
+          btn.setAttribute("aria-haspopup", "dialog");
+          btn.setAttribute("aria-label", `View flier: ${title}`);
+        }
+      });
+    };
+    syncFlierButtons();
+    mobileFlier.addEventListener("change", syncFlierButtons);
     root.querySelectorAll("[data-show-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.classList.contains("shows-card-flier") && mobileFlier.matches) return;
         const card = btn.closest(".shows-card-item");
         const idx = items.findIndex((it) => it.id === card?.id);
         open(idx, card?.querySelector(".shows-card-flier") || btn);
@@ -1776,7 +1809,7 @@
                 ? ' style="height:100%;width:auto"'
                 : "";
             const inner = s.logo
-              ? `<img src="${escapeHtml(logoPrefix)}${escapeHtml(s.logo)}" alt="${escapeHtml(s.name)}"${imgStyle} />`
+              ? `<img src="${escapeHtml(displaySrc(`${logoPrefix}${s.logo}`))}" data-full-src="${escapeHtml(logoPrefix)}${escapeHtml(s.logo)}" alt="${escapeHtml(s.name)}" loading="lazy" decoding="async"${imgStyle} />`
               : s.caption
                 ? `<span class="ls-sponsor-label" style="display:flex;flex-direction:column;align-items:center;line-height:1.2;text-align:center"><span class="ls-sponsor-name">${escapeHtml(s.name)}</span><span class="ls-sponsor-caption" style="font-size:0.8em;opacity:0.8">${escapeHtml(s.caption)}</span></span>`
                 : escapeHtml(s.name);
@@ -2250,7 +2283,7 @@
     const roleOpen = Boolean(m.roleOpen || m.open);
     const photo = m.photo;
     const img = photo
-      ? `<img class="roster-photo" src="${escapeHtml(photo)}" alt="" width="88" height="88" loading="lazy" />`
+      ? `<img class="roster-photo" src="${escapeHtml(thumbSrc(photo))}" data-full-src="${escapeHtml(photo)}" alt="" width="88" height="88" loading="lazy" decoding="async" />`
       : `<span class="roster-photo roster-photo--placeholder${
           roleOpen ? " roster-photo--open" : ""
         }" aria-hidden="true">${escapeHtml(rosterInitials(m.name))}</span>`;
@@ -2884,7 +2917,7 @@
 
   async function loadSkuCatalog() {
     const prefix = navPrefix();
-    const res = await fetch(`${prefix}${SKU_CATALOG_URL}`, { cache: "no-store" });
+    const res = await fetch(`${prefix}${SKU_CATALOG_URL}`);
     if (!res.ok) throw new Error(`Could not load SKU catalog (${res.status})`);
     return res.json();
   }
@@ -3755,7 +3788,7 @@
   }
 
   async function loadJsonData(relativePath) {
-    const res = await fetch(`${navPrefix()}${relativePath}`, { cache: "no-store" });
+    const res = await fetch(`${navPrefix()}${relativePath}`);
     if (!res.ok) throw new Error(`Failed to load ${relativePath} (${res.status})`);
     return res.json();
   }
@@ -3776,11 +3809,12 @@
     if (!poster?.src) return "";
     const prefix = navPrefix();
     const src = /^https?:\/\//i.test(poster.src) ? poster.src : `${prefix}${poster.src}`;
+    const thumb = /^https?:\/\//i.test(src) ? src : thumbSrc(src);
     const alt = poster.alt ?? "Festival poster";
     return `
       <figure class="history-poster poster-card">
-        <button type="button" class="history-poster-open" style="background-image: url('${escapeHtml(src)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(src)}" data-ls-lightbox-alt="${escapeHtml(alt)}" data-ls-lightbox-group="history-posters" aria-label="View ${escapeHtml(alt)}">
-          <img class="poster-image" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" />
+        <button type="button" class="history-poster-open" style="background-image: url('${escapeHtml(thumb)}')" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(src)}" data-ls-lightbox-alt="${escapeHtml(alt)}" data-ls-lightbox-group="history-posters" aria-label="View ${escapeHtml(alt)}">
+          <img class="poster-image" src="${escapeHtml(thumb)}"${/^https?:\/\//i.test(src) ? "" : responsiveImgAttrs(src, "(max-width: 767px) 92vw, 40vw")} data-full-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />
         </button>
       </figure>`;
   }
@@ -3793,8 +3827,9 @@
       const title = video.title ?? "Festival video";
       const poster = String(video.poster ?? "").trim();
       const posterSrc = poster && !/^https?:\/\//i.test(poster) ? `${navPrefix()}${poster}` : poster;
+      const posterThumb = posterSrc && !/^https?:\/\//i.test(posterSrc) ? thumbSrc(posterSrc) : posterSrc;
       const fallbackInner = posterSrc
-        ? `<img class="video-poster" src="${escapeHtml(posterSrc)}" alt="" width="326" height="580" loading="lazy" />
+        ? `<img class="video-poster" src="${escapeHtml(posterThumb)}" data-full-src="${escapeHtml(posterSrc)}" alt="" width="326" height="580" loading="lazy" decoding="async" />
            <span class="video-play-icon" aria-hidden="true"></span>
            <span class="video-play-badge video-play-badge--instagram">Instagram</span>
            <span class="video-fallback-link">Watch recap on Instagram</span>`

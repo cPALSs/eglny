@@ -168,6 +168,12 @@ function resolveImageSrc(src) {
   return `/${raw.replace(/^\.\//, "")}`;
 }
 
+function thumbImageSrc(src) {
+  const full = resolveImageSrc(src);
+  if (!full) return "";
+  return window.EglnyImg?.thumbSrc ? window.EglnyImg.thumbSrc(full) : full;
+}
+
 function renderItemThumb(item, vendorContext = null) {
   const src = resolveImageSrc(item?.image);
   const title = String(item?.name || "Dish");
@@ -177,8 +183,9 @@ function renderItemThumb(item, vendorContext = null) {
   const variant = placeholderVariant(item, vendorContext);
 
   if (src) {
-    return `<button type="button" class="item-thumb has-photo" data-dish-src="${escapeHtml(src)}" data-dish-alt="${escapeHtml(alt)}" data-dish-title="${escapeHtml(title)}" data-dish-vendor="${escapeHtml(vendor)}" data-dish-credit="${escapeHtml(credit)}" aria-label="${escapeHtml(`View photo of ${title}`)}">
-      <span class="item-thumb-frame" aria-hidden="true"><img class="item-thumb-img" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" /></span>
+    const thumb = thumbImageSrc(src);
+    return `<button type="button" class="item-thumb has-photo" data-dish-src="${escapeHtml(src)}" data-dish-thumb="${escapeHtml(thumb)}" data-dish-alt="${escapeHtml(alt)}" data-dish-title="${escapeHtml(title)}" data-dish-vendor="${escapeHtml(vendor)}" data-dish-credit="${escapeHtml(credit)}" aria-label="${escapeHtml(`View photo of ${title}`)}">
+      <span class="item-thumb-frame" aria-hidden="true"><img class="item-thumb-img" src="${escapeHtml(thumb)}" data-full-src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" width="46" height="46" /></span>
     </button>`;
   }
 
@@ -328,7 +335,8 @@ function renderVendorLogo(vendor) {
   const src = resolveImageSrc(vendor?.logo);
   if (src) {
     const alt = `${vendor.name || "Vendor"} logo`;
-    return `<img class="vendor-logo" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />`;
+    const thumb = thumbImageSrc(src);
+    return `<img class="vendor-logo" src="${escapeHtml(thumb)}" data-full-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" width="48" height="48" />`;
   }
   const initials = vendorInitials(vendor?.name);
   return `<span class="vendor-logo vendor-logo--initials" aria-hidden="true">${escapeHtml(initials)}</span>`;
@@ -689,15 +697,15 @@ function renderDietView(vendors, facets) {
   );
 }
 
-const MENU_VIEWS = ["theme", "type", "cuisine", "vendor", "diet"];
-const DEFAULT_VIEW = "theme";
+const MENU_VIEWS = ["type", "theme", "cuisine", "vendor", "diet"];
+const DEFAULT_VIEW = "type";
 
 function menuHasThemes(m) {
   return Number(m?.year) >= 2027;
 }
 
-function defaultViewForMenu(m) {
-  return menuHasThemes(m) ? "theme" : "type";
+function defaultViewForMenu() {
+  return DEFAULT_VIEW;
 }
 
 function viewFromUrl() {
@@ -756,7 +764,7 @@ function syncViewTabs(container, nextView) {
 /**
  * Mount interactive public menu UI into container.
  * Returns { setMenu(menu) } to refresh when roster changes.
- * Deep link: `?view=type|cuisine|vendor|diet` (default type omits the param).
+ * Deep link: `?view=theme|cuisine|vendor|diet` (default type omits the param).
  */
 export function mountMenuViewer(container, menu) {
   let activeFilters = new Set();
@@ -810,8 +818,8 @@ export function mountMenuViewer(container, menu) {
         <div class="menu-main-sticky">
           <div class="menu-tabs-row">
             <nav class="menu-view-tabs" role="tablist" aria-label="Menu view">
-              <button type="button" class="view-btn" data-view="theme" role="tab" aria-selected="false">Theme</button>
               <button type="button" class="view-btn active" data-view="type" role="tab" aria-selected="true">Type</button>
+              <button type="button" class="view-btn" data-view="theme" role="tab" aria-selected="false">Theme</button>
               <button type="button" class="view-btn" data-view="cuisine" role="tab" aria-selected="false">Cuisine</button>
               <button type="button" class="view-btn" data-view="vendor" role="tab" aria-selected="false">Vendor</button>
               <button type="button" class="view-btn" data-view="diet" role="tab" aria-selected="false">Diet</button>
@@ -1260,6 +1268,7 @@ export function mountMenuViewer(container, menu) {
 function buildDishLightboxItem(btn) {
   const src = btn.getAttribute("data-dish-src") || "";
   if (!src) return null;
+  const thumb = btn.getAttribute("data-dish-thumb") || thumbImageSrc(src);
   const title = btn.getAttribute("data-dish-title") || "Dish";
   const vendor = btn.getAttribute("data-dish-vendor") || "";
   const credit = btn.getAttribute("data-dish-credit") || "";
@@ -1271,7 +1280,7 @@ function buildDishLightboxItem(btn) {
   const lines = [`<strong>${escapeHtml(title)}</strong>`];
   if (vendor) lines.push(escapeHtml(vendor));
   if (credit && !creditIsDuplicate) lines.push(escapeHtml(credit));
-  return { src, alt, captionHtml: lines.join("<br />") };
+  return { src, thumb, alt, captionHtml: lines.join("<br />") };
 }
 
 function setupDishLightbox(root) {

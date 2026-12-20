@@ -15,7 +15,9 @@
     setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <title>Arrival &amp; parking — Elk Grove Lunar New Year Tết</title>
@@ -45,7 +47,7 @@
   <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1793670221" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
-  <script src="../analytics.js"></script>
+  <script src="../analytics.js" defer></script>
 </head>
 <body>
   <div id="site-nav"></div>
@@ -200,6 +202,7 @@
   <div id="site-footer"></div>
   <script src="/vendor/lsds/lsds.iife.js"></script>
   <script src="../doc-scroll.js"></script>
+  <script src="/assets/img.js"></script>
   <script src="../site.js"></script>
   <script src="../weather/live-forecast.js" defer></script>
   <script>

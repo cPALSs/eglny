@@ -38,6 +38,24 @@ Cached Instagram profile pictures (legacy EGLNY copies). Canonical roster + avat
 
 Crane Child site exports retired — masters in Marketing Assets `Deprecated/`.
 
+## Display derivatives
+
+Page views load WebP derivatives. The lightbox uses a view-size file at 100% and keeps the original for zoom and share.
+
+| Suffix | Use |
+|---|---|
+| `*-thumb.webp` | Small page images (food photos/logos, vendor marks, roster, posters, fliers) |
+| `*-display.webp` | Sponsor and host logos sized for cards |
+| `*-view.webp` | Lightbox at 100%, longest side 1600px. Also a `srcset` candidate for large page images |
+
+Rebuild after adding or replacing a source image:
+
+```bash
+python3 scripts/build-image-derivatives.py
+```
+
+`assets/img.js` maps `photo.jpg` → `photo-thumb.webp` / `photo-view.webp` (or `-display.webp`) and falls back to the original if a derivative is missing. The builder also writes pixel widths into `assets/img.js` for `srcset`.
+
 ## Menu viewer (`menu-viewer/`)
 
 Guest food-menu UI copied from Festival Network food-curation-engine:
@@ -46,4 +64,4 @@ Guest food-menu UI copied from Festival Network food-curation-engine:
 
 Used by `/food/` (legacy `/food-menu/` redirects). Re-copy when the engine viewer changes. Data: `../data/food-menu.json` (publish from `lny-2026-applicants.json` via `publish_public_menu(..., items_source="capability")`).
 
-Browse tabs: **Type** · **Cuisine** (snacks double-list under cuisine + Snacks; Drinks last) · **Vendor** · **Diet**. Optional item `note` renders as a muted second line.
+Browse tabs: **Type** · **Theme** · **Cuisine** (snacks double-list under cuisine + Snacks; Drinks last) · **Vendor** · **Diet**. Optional item `note` renders as a muted second line.

@@ -980,6 +980,7 @@ var LSDS = (() => {
     parts.zoomOut.disabled = scale <= 1;
     parts.zoomReset.disabled = !zoomed;
     parts.zoomIn.disabled = scale >= 4;
+    if (zoomed) loadLightboxFull(parts);
   }
   function setZoom(parts, nextScale) {
     const clamped = Math.min(4, Math.max(1, Math.round(nextScale * 4) / 4));
@@ -1015,9 +1016,21 @@ var LSDS = (() => {
     parts.zoomGroup.hidden = !isImage;
     resetZoom(parts);
     if (isImage) {
-      parts.img.src = item.src || "";
+      const fullSrc = item.src || "";
+      const viewSrc = viewSrcFor(fullSrc);
+      const previewSrc = previewSrcFor(item, parts.session.trigger, fullSrc, viewSrc);
+      parts.fullSrc = fullSrc;
+      parts.viewSrc = viewSrc;
+      parts.img.classList.remove("ls-is-full");
+      parts.img.classList.toggle("ls-is-preview", Boolean(previewSrc && previewSrc !== viewSrc));
+      parts.img.src = previewSrc || viewSrc || fullSrc;
       parts.img.alt = item.alt || "";
+      if (previewSrc && viewSrc && previewSrc !== viewSrc) upgradeLightboxImage(parts, viewSrc);
+      else parts.img.classList.add("ls-is-full");
     } else {
+      parts.fullSrc = "";
+      parts.viewSrc = "";
+      parts.img.classList.remove("ls-is-preview", "ls-is-full");
       parts.img.removeAttribute("src");
     }
     parts.video.hidden = !isVideo;
@@ -1251,15 +1264,67 @@ var LSDS = (() => {
     });
   }
   var prefetched = /* @__PURE__ */ new Set();
+  function viewSrcFor(fullSrc) {
+    if (!fullSrc) return "";
+    if (window.EglnyImg?.viewSrc) return window.EglnyImg.viewSrc(fullSrc) || fullSrc;
+    return fullSrc;
+  }
   function prefetch(event, root) {
     const trigger = event.target.closest?.("[data-ls-lightbox]");
     if (!trigger || !root.contains(trigger)) return;
     const item = itemFromTrigger(trigger);
-    if (!item?.src || item.video || item.youtube || prefetched.has(item.src)) return;
-    prefetched.add(item.src);
+    if (!item?.src || item.video || item.youtube) return;
+    const viewSrc = viewSrcFor(item.src);
+    if (!viewSrc || prefetched.has(viewSrc)) return;
+    prefetched.add(viewSrc);
     const img = new Image();
     img.decoding = "async";
-    img.src = item.src;
+    img.src = viewSrc;
+  }
+  function previewSrcFor(item, trigger, fullSrc, viewSrc) {
+    const img = trigger?.querySelector?.("img");
+    const shown = img?.currentSrc || img?.getAttribute("src") || "";
+    if (shown && shown !== fullSrc && shown !== viewSrc) return shown;
+    if (item?.thumb && item.thumb !== fullSrc && item.thumb !== viewSrc) return item.thumb;
+    if (shown && shown !== fullSrc) return shown;
+    return "";
+  }
+  function upgradeLightboxImage(parts, nextSrc) {
+    const session = parts.session;
+    const token = parts.fullSrc;
+    if (!nextSrc) return;
+    const loader = new Image();
+    loader.decoding = "async";
+    const apply = () => {
+      if (parts.session !== session || parts.fullSrc !== token) return;
+      if (parts.img.getAttribute("src") === nextSrc) {
+        parts.img.classList.remove("ls-is-preview");
+        parts.img.classList.add("ls-is-full");
+        return;
+      }
+      const onReady = () => {
+        parts.img.classList.remove("ls-is-preview");
+        parts.img.classList.add("ls-is-full");
+      };
+      parts.img.addEventListener("load", onReady, { once: true });
+      parts.img.src = nextSrc;
+    };
+    loader.addEventListener("load", () => {
+      if (typeof loader.decode === "function") loader.decode().then(apply).catch(apply);
+      else apply();
+    }, { once: true });
+    loader.addEventListener("error", () => {
+      if (parts.session !== session || parts.fullSrc !== token) return;
+      if (nextSrc !== parts.fullSrc) upgradeLightboxImage(parts, parts.fullSrc);
+    }, { once: true });
+    loader.src = nextSrc;
+  }
+  function loadLightboxFull(parts) {
+    const fullSrc = parts.fullSrc;
+    if (!fullSrc) return;
+    const current = parts.img.getAttribute("src") || "";
+    if (current === fullSrc) return;
+    upgradeLightboxImage(parts, fullSrc);
   }
   function itemFromTrigger(trigger) {
     const ds = trigger.dataset;
@@ -1269,8 +1334,10 @@ var LSDS = (() => {
     const video = ds.lsLightboxVideo || "";
     const youtube = ds.lsLightboxYoutube || "";
     if (!src && !video && !youtube) return null;
+    const shown = img?.currentSrc || img?.getAttribute("src") || "";
     return {
       src,
+      thumb: shown && shown !== src ? shown : "",
       video,
       youtube,
       poster: ds.lsLightboxPoster || "",
@@ -1305,7 +1372,7 @@ var LSDS = (() => {
     if (bound.has(root)) return;
     bound.add(root);
     root.addEventListener("click", (event) => onTriggerClick(event, root));
-    for (const type of ["pointerover", "focusin", "touchstart"]) {
+    for (const type of ["pointerdown", "touchstart"]) {
       root.addEventListener(type, (event) => prefetch(event, root), { passive: true });
     }
   }

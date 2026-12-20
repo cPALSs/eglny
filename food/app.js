@@ -38,7 +38,7 @@ function setYearInUrl(year) {
 async function loadMenu(year) {
   const url = MENU_FILES[year];
   if (!url) throw new Error(`No food menu for ${year}`);
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not load ${year} food menu (${res.status})`);
   return res.json();
 }
@@ -114,6 +114,7 @@ async function init() {
       main.innerHTML = `
         <section class="hero">
           <h1>Food menu</h1>
+          <p class="hero-lead"><a href="/vendor-booths/">Register as a vendor</a>. Menu subject to change. Filters reflect vendor self-report — not medical advice.</p>
         </section>
         <div id="menu-root" class="food-menu-viewer" aria-live="polite"></div>
       `;

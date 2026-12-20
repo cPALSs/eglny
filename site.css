@@ -3517,12 +3517,16 @@ a.co-chair-name {
 
 .page-wrap--food-menu > .hero {
   margin-bottom: 0;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0;
 }
 
 .page-wrap--food-menu > .hero .hero-lead {
-  margin-bottom: 0;
-  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
+}
+
+.page-wrap--food-menu .food-menu-viewer > header {
+  display: none;
 }
 
 .food-menu-viewer {
@@ -3540,13 +3544,6 @@ a.co-chair-name {
 .food-menu-viewer .menu-title {
   /* Page H1 lives in .hero — avoid duplicate festival title */
   display: none;
-}
-
-.food-menu-viewer .menu-meta {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--muted);
 }
 
 .food-menu-viewer .menu-layout {
@@ -5115,6 +5112,7 @@ a.co-chair-name {
 @media (max-width: 560px) {
   .shows-card { flex-direction: column; align-items: stretch; }
   .shows-card-flier { flex-basis: auto; }
+  button.shows-card-flier { cursor: default; }
 }
 .ls-lightbox-caption strong { font-size: 1.05em; }
 .shows-caption-body { display: block; }
@@ -5154,4 +5152,19 @@ button.shows-card-more:hover { text-decoration: underline; }
 
 .history-block-cta {
   margin: 1rem 0 0;
+}
+
+/* Lightbox opens on the already-loaded thumb, then swaps to the view-size image. */
+.ls-lightbox-img.ls-is-preview {
+  filter: saturate(1.02);
+}
+.ls-lightbox-img.ls-is-full {
+  animation: eglny-lightbox-sharpen 180ms ease-out;
+}
+@keyframes eglny-lightbox-sharpen {
+  from { filter: saturate(1.02); }
+  to { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-lightbox-img.ls-is-full { animation: none; }
 }

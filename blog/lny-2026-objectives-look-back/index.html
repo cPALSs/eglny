@@ -15,7 +15,9 @@
     setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <script>
@@ -31,7 +33,7 @@
   <link rel="stylesheet" href="../../site.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
-  <script src="../../analytics.js"></script>
+  <script src="../../analytics.js" defer></script>
   <meta name="description" content="An honest look back at Elk Grove Lunar New Year Tết 2026 against the festival's six strategic objectives: what worked and where we fell short." />
   <link rel="canonical" href="https://eglny.com/blog/lny-2026-objectives-look-back/" />
   <meta property="og:title" content="How Lunar New Year 2026 Met the Festival's Objectives — Elk Grove Lunar New Year Tết" />
@@ -149,6 +151,7 @@
   <div id="site-footer"></div>
   <script src="/vendor/lsds/lsds.iife.js"></script>
   <script src="../../doc-scroll.js"></script>
+  <script src="/assets/img.js"></script>
   <script src="../../site.js"></script>
   <script>
     (async function () {
