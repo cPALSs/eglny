@@ -38,6 +38,10 @@
     "thumb": 192,
     "view": 512
   },
+  "assets/food-menu/2027/boba-meet-up/strawberry-delight.jpg": {
+    "thumb": 173,
+    "view": 1080
+  },
   "assets/food-menu/2027/bobette-tea/fruit-green-tea.jpg": {
     "thumb": 144,
     "view": 810
@@ -102,6 +106,10 @@
     "thumb": 192,
     "view": 600
   },
+  "assets/food-menu/2027/fairy-bites-delicacies/churros.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
   "assets/food-menu/2027/fairy-bites-delicacies/logo.jpg": {
     "thumb": 192,
     "view": 512
@@ -162,6 +170,10 @@
     "thumb": 192,
     "view": 400
   },
+  "assets/food-menu/2027/heavenly-butterfly-bakery/rice-krispie-treats.jpg": {
+    "thumb": 192,
+    "view": 225
+  },
   "assets/food-menu/2027/hey-mango/logo.jpg": {
     "thumb": 192,
     "view": 1200
@@ -189,6 +201,10 @@
   "assets/food-menu/2027/jar-bakery/olive-oil.jpg": {
     "thumb": 102,
     "view": 447
+  },
+  "assets/food-menu/2027/jar-bakery/seasoning-rubs.jpg": {
+    "thumb": 192,
+    "view": 720
   },
   "assets/food-menu/2027/jar-bakery/soup-mix.jpg": {
     "thumb": 108,

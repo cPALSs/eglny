@@ -1,6 +1,6 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027 — Food vendors",
-  "published_at": "2026-12-20T03:12:07Z",
+  "published_at": "2026-12-20T03:55:08Z",
   "year": 2027,
   "disclaimer": "Menu subject to change. Filters reflect vendor self-report — not medical advice.",
   "booth_kind_note": "booth_kind is a menu display archetype (canopy vs truck vs prepack). On-site cooking uses one festival inventory pool of 15 — trucks and trailers are on-site cooking, not a separate cap from canopy open cook.",
@@ -282,7 +282,10 @@
           "category": "drinks",
           "subcategory": "tea",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/boba-meet-up/strawberry-delight.jpg",
+          "image_alt": "Strawberry delight boba tea with fresh strawberry garnish from Boba Meet Up",
+          "image_credit": "Boba Meet Up"
         },
         {
           "name": "Mango milk tea",
@@ -395,7 +398,10 @@
           "dietary_warnings": [
             "contains_gluten"
           ],
-          "cuisine": "mexican_latin"
+          "cuisine": "mexican_latin",
+          "image": "assets/food-menu/2027/fairy-bites-delicacies/churros.jpg",
+          "image_alt": "Churros with chocolate, caramel and ube dipping sauces from Fairy Bites & Delicacies",
+          "image_credit": "Fairy Bites & Delicacies"
         }
       ]
     },
@@ -1609,16 +1615,10 @@
           "price": null,
           "category": "snacks",
           "allergens": [],
-          "dietary_tags": []
-        },
-        {
-          "name": "Gift boxes",
-          "note": null,
-          "options": null,
-          "price": null,
-          "category": "snacks",
-          "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/jar-bakery/seasoning-rubs.jpg",
+          "image_alt": "Sweet & Sassy dip or rub mix jars from Jar Bakery",
+          "image_credit": "Jar Bakery"
         }
       ]
     },
@@ -1657,7 +1657,10 @@
           "cuisine": "american",
           "allergens": [],
           "dietary_tags": [],
-          "dietary_warnings": []
+          "dietary_warnings": [],
+          "image": "assets/food-menu/2027/heavenly-butterfly-bakery/rice-krispie-treats.jpg",
+          "image_alt": "Giant toasted rice krispie treat with chocolate layer from Heavenly Butterfly Bakery",
+          "image_credit": "Heavenly Butterfly Bakery"
         },
         {
           "name": "Cookie fries with dipping sauces",
