@@ -786,7 +786,7 @@ var LSDS = (() => {
         <span class="ls-lightbox-spinner" aria-hidden="true"></span>
         <span class="ls-sr-only">Loading image</span>
       </div>
-      <video class="ls-lightbox-video" controls playsinline preload="metadata" hidden></video>
+      <video class="ls-lightbox-video" controls playsinline muted autoplay preload="auto" hidden></video>
       <iframe class="ls-lightbox-youtube" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
       <button type="button" class="ls-lightbox-nav ls-lightbox-prev" hidden>${ICON_PREV}</button>
       <button type="button" class="ls-lightbox-nav ls-lightbox-next" hidden>${ICON_NEXT}</button>
@@ -1064,8 +1064,14 @@ var LSDS = (() => {
     }
     parts.video.hidden = !isVideo;
     if (isVideo) {
+      parts.video.muted = true;
+      parts.video.defaultMuted = true;
+      parts.video.autoplay = true;
+      parts.video.playsInline = true;
       parts.video.src = item.video;
       if (item.poster) parts.video.poster = item.poster;
+      const play = parts.video.play();
+      if (play && typeof play.catch === "function") play.catch(() => {});
     }
     parts.youtube.hidden = !isYoutube;
     if (isYoutube) {

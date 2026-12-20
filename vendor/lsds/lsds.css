@@ -2729,6 +2729,8 @@
     transition: none;
   }
   .ls-lightbox-video {
+    width: 100%;
+    height: 100%;
     background: var(--ls-media-video-bg);
   }
   .ls-lightbox-youtube {

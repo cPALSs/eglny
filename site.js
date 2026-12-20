@@ -414,6 +414,7 @@
       ${social}
       <p class="ls-footer-meta"><a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a> &bull; <a href="${escapeHtml(privacyHref)}">Privacy</a></p>
       ${coalition ? `<p class="ls-footer-meta ls-footer-hosts">Hosted by ${coalition}</p>` : ""}
+      <p class="ls-footer-meta ls-footer-credits">Background art by Amber Lua. Web design by Bao Thien Ngo. <a href="https://kenney.nl/assets/cube-pets" target="_blank" rel="noopener">Cube Pets</a> by Kenney (CC0).</p>
     </footer>
   `;
   }

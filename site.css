@@ -944,8 +944,26 @@ body.ls-nav-open {
 
 /* Homepage section rules: twice as much air above the line as below it. */
 .home-below > .content-section {
+  position: relative;
   padding-top: 1.75rem;
   padding-bottom: 3.5rem;
+}
+
+.home-rule-pets {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.35rem;
+  transform: translateY(-100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.home-rule-pets canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Visual gaps, not just padding: buttons sit on the padding edge, preview
@@ -959,7 +977,12 @@ body.ls-nav-open {
 }
 
 .home-below > .content-section:last-child {
-  padding-bottom: 2.5rem;
+  padding-bottom: 3.5rem;
+}
+
+#main:has(.home-below) + #site-footer .ls-footer {
+  position: relative;
+  margin-top: 0;
 }
 
 .home-build-cta > .cta-row:last-child {
@@ -1200,7 +1223,11 @@ body.ls-nav-open {
   text-wrap: balance;
 }
 
-/* Home build CTAs: stacked ≤479px, equal 2×2 mid, intrinsic flex ≥720px */
+/* Home build CTAs: stacked ≤479px, equal 2×2 mid, intrinsic flex ≥720px.
+   Desktop wraps stay line-balanced: five across when they fit, otherwise 3 + 2. */
+.home-build-cta:not(.home-sneak-preview) {
+  container-type: inline-size;
+}
 .home-build-cta .cta-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1259,6 +1286,14 @@ body.ls-nav-open {
   .home-build-cta .cta-row .btn {
     width: auto;
     padding-inline: 1.55rem;
+  }
+
+  /* Five help-build buttons need ~892px. Below that, cap the row so the
+     wrap is 3 + 2 instead of 4 + 1. Root type is 18px, so 49.6rem ≈ 893px. */
+  @container (max-width: 49.6rem) {
+    .home-build-cta:not(.home-sneak-preview) .cta-row {
+      max-width: 34rem;
+    }
   }
 }
 
@@ -2106,6 +2141,9 @@ a.co-chair-name {
 }
 
 /* Site footer (.ls-footer*) lives in /vendor/lsds/lsds.css. */
+.ls-footer-credits {
+  margin: 0.4rem 0 0;
+}
 .social-icon {
   width: 1.1rem;
   height: 1.1rem;
@@ -3600,7 +3638,7 @@ a.co-chair-name {
   --home-gutter: 1.25rem;
   max-width: var(--home-below-max);
   margin: 0 auto;
-  padding: 0 var(--home-gutter) 3rem;
+  padding: 0 var(--home-gutter) 0;
 }
 
 @media (min-width: 900px) {
