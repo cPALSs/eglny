@@ -550,6 +550,146 @@
   "assets/vendors-directory/2027/patelco.jpg": {
     "thumb": 160
   },
+  "assets/vendors-directory/2027/photos/100-seconds-tower/1.jpg": {
+    "thumb": 192,
+    "view": 1600
+  },
+  "assets/vendors-directory/2027/photos/anngoo-nails/1.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/anngoo-nails/2.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/att/1.jpeg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/att/2.jpeg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/att/3.jpeg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/bloomii/1.jpg": {
+    "thumb": 88,
+    "view": 552
+  },
+  "assets/vendors-directory/2027/photos/bloomii/2.jpg": {
+    "thumb": 88,
+    "view": 552
+  },
+  "assets/vendors-directory/2027/photos/erulite/1.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/1.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/2.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/3.jpg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/4.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/5.jpg": {
+    "thumb": 108,
+    "view": 675
+  },
+  "assets/vendors-directory/2027/photos/fidgetme/6.jpg": {
+    "thumb": 108,
+    "view": 675
+  },
+  "assets/vendors-directory/2027/photos/jcmstore/1.jpg": {
+    "thumb": 139,
+    "view": 786
+  },
+  "assets/vendors-directory/2027/photos/jcmstore/2.jpg": {
+    "thumb": 108,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/jcmstore/3.jpg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/leaffilter/1.jpg": {
+    "thumb": 192,
+    "view": 1029
+  },
+  "assets/vendors-directory/2027/photos/leaffilter/2.jpg": {
+    "thumb": 192,
+    "view": 632
+  },
+  "assets/vendors-directory/2027/photos/patelco/1.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/patelco/2.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/patelco/3.jpg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/pop-berry-mer/1.jpg": {
+    "thumb": 144,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/pop-berry-mer/2.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/pop-berry-mer/3.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/pop-berry-mer/4.jpeg": {
+    "thumb": 192,
+    "view": 832
+  },
+  "assets/vendors-directory/2027/photos/pop-berry-mer/5.jpg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/tengy-stuff/1.jpg": {
+    "thumb": 184,
+    "view": 918
+  },
+  "assets/vendors-directory/2027/photos/tengy-stuff/2.jpg": {
+    "thumb": 151,
+    "view": 1138
+  },
+  "assets/vendors-directory/2027/photos/tengy-stuff/3.jpg": {
+    "thumb": 192,
+    "view": 1600
+  },
+  "assets/vendors-directory/2027/photos/the-velvet-cart/1.jpeg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/xuan-lee/1.jpeg": {
+    "thumb": 192,
+    "view": 800
+  },
+  "assets/vendors-directory/2027/photos/xuan-lee/2.jpeg": {
+    "thumb": 192,
+    "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/xuan-lee/3.jpeg": {
+    "thumb": 101,
+    "view": 632
+  },
   "assets/vendors-directory/2027/tengy-stuff.jpg": {
     "thumb": 160
   },

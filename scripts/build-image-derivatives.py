@@ -31,6 +31,7 @@ SKIP_DIRS = {".git", "vendor", "node_modules"}
 # matches the full image; CSS object-fit crops them on the page.
 THUMB_RULES = (
     ("assets/food-menu/", 192),
+    ("assets/vendors-directory/2027/photos/", 192),
     ("assets/vendors-directory/", 160),
     ("assets/roster/", 192),
     ("assets/lion-dance/", 96),
@@ -47,6 +48,7 @@ DISPLAY_RULES = (
 # Lightbox 100% view. Originals stay on disk for zoom and share.
 VIEW_RULES = (
     ("assets/food-menu/", 1600),
+    ("assets/vendors-directory/2027/photos/", 1600),
     ("assets/programming/", 1600),
     ("assets/season/", 1600),
     ("posters/", 1600),

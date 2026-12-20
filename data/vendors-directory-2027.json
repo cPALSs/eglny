@@ -1,7 +1,7 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027",
   "season": 2027,
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "source": "Eventeny approvals (merchants app 54806; partner / booth-swap app 58271; nonprofit info app 57657), including Round 2 early selects with booth fee due Jan 29. Kids activity tables (57739) listed on Kids Village, not this directory.",
   "headline": "Vendors",
   "lead": "Craft merchants and nonprofit community tables at the festival. Children’s activity tables will be listed on [Kids Village](/kids-village/). Meals, drinks, and snacks are on the [Food menu](/food/). [Register as a vendor](/vendor-booths/).",
@@ -16,7 +16,13 @@
           "description": "Staffed hang-challenge endurance activity — guests pay to hang from a bar.",
           "logo": "/assets/vendors-directory/2027/100-seconds-tower.jpg",
           "website": "https://100secondstower.com/",
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/100-seconds-tower/1.jpg",
+              "alt": "100 Seconds Tower hang-challenge booth with timer, signs, and pull-up bar"
+            }
+          ]
         },
         {
           "id": "anngoo-nails",
@@ -24,7 +30,17 @@
           "description": "Handmade reusable press-on nails — custom designs and Lunar New Year–inspired sets.",
           "logo": "/assets/vendors-directory/2027/anngoo-nails.jpg",
           "website": "https://www.instagram.com/anngoonails/",
-          "instagram": "anngoonails"
+          "instagram": "anngoonails",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/anngoo-nails/1.jpg",
+              "alt": "AnnGoo Nails press-on sets with floral and fruit designs"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/anngoo-nails/2.jpg",
+              "alt": "AnnGoo Nails press-on sets with koi, lotus, and ocean designs"
+            }
+          ]
         },
         {
           "id": "att",
@@ -33,7 +49,21 @@
           "logo": "/assets/vendors-directory/2027/att.jpg",
           "website": "https://www.att.com/fiber",
           "instagram": "att",
-          "facebook": "ATT"
+          "facebook": "ATT",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/att/1.jpeg",
+              "alt": "AT&T outdoor booth with prize wheel at night"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/att/2.jpeg",
+              "alt": "AT&T indoor booth with prize wheel and promotional signs"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/att/3.jpeg",
+              "alt": "AT&T promotional booth at a convention center"
+            }
+          ]
         },
         {
           "id": "bloomii",
@@ -42,7 +72,17 @@
           "logo": "/assets/vendors-directory/2027/bloomii.jpg?v=2",
           "website": null,
           "instagram": null,
-          "facebook": null
+          "facebook": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/bloomii/1.jpg",
+              "alt": "Bloomii crochet dolls and plush toys packed in small cases"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/bloomii/2.jpg",
+              "alt": "Bloomii Instagram profile with crochet flower arrangements"
+            }
+          ]
         },
         {
           "id": "em-be-books",
@@ -58,7 +98,13 @@
           "description": "Math tutoring with a festival red-envelope challenge and session vouchers.",
           "logo": "/assets/vendors-directory/2027/erulite.jpg",
           "website": "https://erulite.com/",
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/erulite/1.jpg",
+              "alt": "Erulite Tutoring team portrait"
+            }
+          ]
         },
         {
           "id": "fidgetme",
@@ -66,7 +112,33 @@
           "description": "Handmade wearable 3D-printed fidget crafts.",
           "logo": "/assets/vendors-directory/2027/fidgetme.jpg",
           "website": "https://fidgetme.co/",
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/1.jpg",
+              "alt": "FidgetMe pastel 3D-printed dragon fidget toy"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/2.jpg",
+              "alt": "FidgetMe market booth with handmade crafts and fidget toys"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/3.jpg",
+              "alt": "FidgetMe tiger-shaped earring"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/4.jpg",
+              "alt": "FidgetMe wood sprite figures"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/5.jpg",
+              "alt": "FidgetMe floral and butterfly hair clips"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/fidgetme/6.jpg",
+              "alt": "FidgetMe Halloween-themed bracelet"
+            }
+          ]
         },
         {
           "id": "jcmstore",
@@ -74,7 +146,21 @@
           "description": "Lanterns, red envelopes, toys, balloons, and 3D-printed dragons.",
           "logo": null,
           "website": null,
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/jcmstore/1.jpg",
+              "alt": "Jcmstore crochet rose bouquet on a market stand"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/jcmstore/2.jpg",
+              "alt": "Jcmstore table of 3D-printed dragons, butterflies, and toys"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/jcmstore/3.jpg",
+              "alt": "Jcmstore balloon sculpture at an outdoor market"
+            }
+          ]
         },
         {
           "id": "kc-trendy",
@@ -91,7 +177,17 @@
           "logo": "/assets/vendors-directory/2027/leaffilter.jpg",
           "website": "https://www.leaffilter.com/",
           "instagram": "leaffilter",
-          "facebook": "LeafFilter"
+          "facebook": "LeafFilter",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/leaffilter/1.jpg",
+              "alt": "LeafFilter Gutter Protection logo"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/leaffilter/2.jpg",
+              "alt": "LeafFilter booth with staff handing out flyers"
+            }
+          ]
         },
         {
           "id": "luxury-boutique-0724",
@@ -139,7 +235,29 @@
           "description": "Handmade crochet flowers and keychains.",
           "logo": "/assets/vendors-directory/2027/tiny-cute-studio.jpg",
           "website": "https://www.etsy.com/shop/TinyCuteStudio",
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/pop-berry-mer/1.jpg",
+              "alt": "Tiny Cute Studio crochet sunflower bouquet"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/pop-berry-mer/2.jpg",
+              "alt": "Tiny Cute Studio crochet amigurumi dolls"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/pop-berry-mer/3.jpg",
+              "alt": "Tiny Cute Studio bouquet of red crochet roses"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/pop-berry-mer/4.jpeg",
+              "alt": "Tiny Cute Studio crochet sunflower bouquet with yellow flowers"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/pop-berry-mer/5.jpg",
+              "alt": "Tiny Cute Studio crochet flowers in a white vase"
+            }
+          ]
         },
         {
           "id": "tengy-stuff",
@@ -147,7 +265,21 @@
           "description": "Handmade keychains, jewelry, squishies, and plushies.",
           "logo": "/assets/vendors-directory/2027/tengy-stuff.jpg",
           "website": null,
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/tengy-stuff/1.jpg",
+              "alt": "Tengy Stuff pile of handmade beaded bracelets"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/tengy-stuff/2.jpg",
+              "alt": "Tengy Stuff display of character keychains"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/tengy-stuff/3.jpg",
+              "alt": "Tengy Stuff outdoor booth with handmade crafts"
+            }
+          ]
         },
         {
           "id": "the-creative-space",
@@ -163,7 +295,13 @@
           "description": "Squishy toys and plush collectibles.",
           "logo": "/assets/vendors-directory/2027/the-velvet-cart.jpg",
           "website": null,
-          "instagram": "the_velvet.cart"
+          "instagram": "the_velvet.cart",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/the-velvet-cart/1.jpeg",
+              "alt": "The Velvet Cart outdoor booth with squishy toys and collectibles"
+            }
+          ]
         },
         {
           "id": "xuan-lee",
@@ -171,7 +309,21 @@
           "description": "Chinese traditional handicrafts and cultural items.",
           "logo": null,
           "website": null,
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/xuan-lee/1.jpeg",
+              "alt": "Xuan Lee framed sand-art mountain scene"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/xuan-lee/2.jpeg",
+              "alt": "Xuan Lee red tote bag with gold dragon motif"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/xuan-lee/3.jpeg",
+              "alt": "Xuan Lee embroidered vest and pleated skirt"
+            }
+          ]
         }
       ]
     },
@@ -232,7 +384,21 @@
           "logo": "/assets/vendors-directory/2027/patelco.jpg",
           "website": "https://www.patelco.org",
           "instagram": "patelcocu",
-          "facebook": "patelco"
+          "facebook": "patelco",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/patelco/1.jpg",
+              "alt": "Patelco Credit Union outdoor booth at a community event"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/patelco/2.jpg",
+              "alt": "Families visiting a Patelco Credit Union tent"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/patelco/3.jpg",
+              "alt": "Kids at a Patelco Credit Union activity table"
+            }
+          ]
         }
       ]
     }

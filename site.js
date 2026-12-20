@@ -1411,6 +1411,45 @@
     });
   }
 
+  function vendorDirectoryPhotos(vendor) {
+    const photos = Array.isArray(vendor?.photos) ? vendor.photos : [];
+    return photos
+      .map((photo) => {
+        const raw = typeof photo === "string" ? photo : photo?.src;
+        const src = vendorLogoSrc(raw);
+        if (!src) return null;
+        const alt =
+          (typeof photo === "object" && photo?.alt) ||
+          `${vendor?.name ?? "Vendor"} photo`;
+        return { src, alt };
+      })
+      .filter(Boolean);
+  }
+
+  function renderVendorDirectoryPhotos(vendor) {
+    const photos = vendorDirectoryPhotos(vendor);
+    if (!photos.length) return "";
+    const group = `vendor-photos-${vendor.id || vendor.name || "vendor"}`;
+    const thumbs = photos
+      .map((photo, index) => {
+        const label =
+          photos.length > 1
+            ? `View photo ${index + 1} of ${photos.length}: ${photo.alt}`
+            : `View photo: ${photo.alt}`;
+        return `<button type="button" class="vendor-directory-photo" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
+          photo.src
+        )}" data-ls-lightbox-alt="${escapeHtml(photo.alt)}" data-ls-lightbox-caption="${escapeHtml(
+          vendor.name ?? ""
+        )}" data-ls-lightbox-group="${escapeHtml(group)}" aria-label="${escapeHtml(label)}">
+          <img src="${escapeHtml(thumbSrc(photo.src))}" data-full-src="${escapeHtml(
+            photo.src
+          )}" alt="" width="64" height="64" loading="lazy" decoding="async" />
+        </button>`;
+      })
+      .join("");
+    return `<div class="vendor-directory-photos">${thumbs}</div>`;
+  }
+
   function renderVendorsDirectoryItem(vendor) {
     const logoSrc = vendorLogoSrc(vendor.logo ?? vendor.avatar ?? vendor.image);
     const hasRealLogo = Boolean(logoSrc);
@@ -1460,6 +1499,7 @@
       ${logo}
       <div class="vendor-directory-body">
         <h3 class="vendor-directory-name">${escapeHtml(vendor.name)}${iconRow}</h3>
+        ${renderVendorDirectoryPhotos(vendor)}
         ${vendor.description ? `<p class="vendor-directory-desc">${formatBriefProse(vendor.description)}</p>` : ""}
       </div>
     </li>`;

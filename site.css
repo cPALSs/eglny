@@ -2809,6 +2809,39 @@ a.co-chair-name {
   line-height: 1.35;
 }
 
+.vendor-directory-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.vendor-directory-photo {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background: var(--surface-raised, rgba(255, 255, 255, 0.04));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vendor-directory-photo:focus-visible {
+  outline: 2px solid var(--gold, var(--accent, #b91c1c));
+  outline-offset: 2px;
+}
+
+.vendor-directory-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .vendor-directory-desc {
   margin: 0 0 0.35rem;
   font-size: 0.95rem;
