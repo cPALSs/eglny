@@ -786,7 +786,10 @@
     const lead =
       hero.festivalLead ||
       "A free family weekend of heritage, food, entertainment, and community — honoring where we come from and celebrating where we’re headed.";
-    const keepElkGrove = (s) => String(s).replace(/Elk Grove/g, "Elk\u00A0Grove");
+    const keepElkGrove = (s) =>
+      String(s)
+        .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
+        .replace(/Elk Grove/g, "Elk\u00A0Grove");
     const leadHtml = escapeHtml(lead);
 
     return `
@@ -2323,14 +2326,10 @@
       groupSingleTiers: true,
     });
     if (!tiersHtml) return "";
-    const title = sponsorship?.thankYou2027Title ?? "2027 Festival Sponsors";
-    const lead =
-      sponsorship?.thankYou2027Lead ??
-      "Thank you to these partners and sponsors for standing with the 2027 festival.";
+    const title = "Thank you to our partners and sponsors!";
     return `
           <section class="content-section home-build-cta home-sponsors-2027">
             <h2>${escapeHtml(title)}</h2>
-            <p>${escapeHtml(lead)}</p>
             ${tiersHtml}
           </section>`;
   }
