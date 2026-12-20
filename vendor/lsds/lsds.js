@@ -1088,6 +1088,7 @@ function openLightbox(items, index = 0, options = {}) {
   document.documentElement.classList.add("ls-lightbox-open");
   const wasOpen = parts.dialog.open;
   if (!wasOpen) parts.dialog.showModal();
+  sizeLightboxPreview(parts);
   parts.close.focus({ preventScroll: true });
   if (!wasOpen) zoomIn(parts);
 }
@@ -1337,6 +1338,7 @@ function sizeLightboxPreview(parts) {
   const target = parts.viewSize || (previewW && previewH ? { width: previewW, height: previewH } : null);
   if (!target) return;
   const box = lightboxStageBox(parts.stage);
+  if (box.width < 32 || box.height < 32) return;
   const fitted = fitLightboxSize(target.width, target.height, box, !parts.viewSize);
   if (!fitted) return;
   img.style.width = `${fitted.width}px`;
@@ -1395,11 +1397,7 @@ function upgradeLightboxImage(parts, nextSrc) {
   loader.addEventListener("error", () => {
     if (parts.session !== session || parts.fullSrc !== token) return;
     if (nextSrc !== parts.fullSrc) upgradeLightboxImage(parts, parts.fullSrc);
-    else {
-      parts.img.classList.remove("ls-is-preview");
-      parts.img.classList.add("ls-is-full");
-      setLightboxLoading(parts, false);
-    }
+    else setLightboxLoading(parts, false);
   }, { once: true });
   loader.src = nextSrc;
 }

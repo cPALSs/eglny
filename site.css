@@ -5218,11 +5218,15 @@ button.shows-card-more:hover { text-decoration: underline; }
   display: none !important;
 }
 .ls-lightbox-spinner {
-  width: 2rem;
-  height: 2rem;
-  border: 2px solid color-mix(in srgb, var(--ls-lightbox-fg, #fff) 28%, transparent);
-  border-top-color: var(--ls-lightbox-fg, #fff);
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0.55rem;
+  box-sizing: content-box;
+  border: 2px solid color-mix(in srgb, #fff 32%, transparent);
+  border-top-color: #fff;
   border-radius: 50%;
+  background: color-mix(in srgb, #000 48%, transparent);
+  background-clip: padding-box;
   animation: eglny-lightbox-spin 0.7s linear infinite;
 }
 @keyframes eglny-lightbox-spin {
@@ -5232,7 +5236,7 @@ button.shows-card-more:hover { text-decoration: underline; }
   .ls-lightbox-img.ls-is-full { animation: none; }
   .ls-lightbox-spinner {
     animation: none;
-    border-top-color: color-mix(in srgb, var(--ls-lightbox-fg, #fff) 28%, transparent);
-    opacity: 0.85;
+    border-top-color: color-mix(in srgb, #fff 32%, transparent);
+    opacity: 0.9;
   }
 }
