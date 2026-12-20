@@ -26,6 +26,14 @@
     "thumb": 192,
     "view": 512
   },
+  "assets/food-menu/2027/baboy-boys/lumpia.jpg": {
+    "thumb": 144,
+    "view": 720
+  },
+  "assets/food-menu/2027/baboy-boys/sisig-rice-plate.jpg": {
+    "thumb": 144,
+    "view": 720
+  },
   "assets/food-menu/2027/boba-meet-up/logo.jpg": {
     "thumb": 192,
     "view": 512
@@ -41,6 +49,10 @@
   "assets/food-menu/2027/bobette-tea/milk-tea.jpg": {
     "thumb": 144,
     "view": 1080
+  },
+  "assets/food-menu/2027/chez-chibi-bakery/cookies-and-pastries.jpg": {
+    "thumb": 192,
+    "view": 695
   },
   "assets/food-menu/2027/chez-chibi-bakery/logo.jpg": {
     "thumb": 192,
@@ -106,6 +118,14 @@
     "thumb": 192,
     "view": 864
   },
+  "assets/food-menu/2027/gim-belly/bbq-chicken-plate.jpg": {
+    "thumb": 144,
+    "view": 720
+  },
+  "assets/food-menu/2027/gim-belly/garlic-shrimp-plate.jpg": {
+    "thumb": 144,
+    "view": 720
+  },
   "assets/food-menu/2027/gim-belly/kalbi-short-ribs-plate.jpg": {
     "thumb": 149,
     "view": 720
@@ -113,6 +133,10 @@
   "assets/food-menu/2027/gim-belly/logo.jpg": {
     "thumb": 192,
     "view": 512
+  },
+  "assets/food-menu/2027/gim-belly/pork-belly-plate.jpg": {
+    "thumb": 166,
+    "view": 640
   },
   "assets/food-menu/2027/gim-belly/pork-chops-plate.jpg": {
     "thumb": 108,
@@ -218,6 +242,14 @@
     "thumb": 123,
     "view": 640
   },
+  "assets/food-menu/2027/mr-cane/vietnamese-coffee-latte.jpg": {
+    "thumb": 172,
+    "view": 1077
+  },
+  "assets/food-menu/2027/mr-pops/cotton-candy.jpg": {
+    "thumb": 138,
+    "view": 720
+  },
   "assets/food-menu/2027/mr-pops/logo.jpg": {
     "thumb": 192,
     "view": 512
@@ -297,6 +329,10 @@
   "assets/food-menu/2027/rays-kitchen/rice-plate.jpg": {
     "thumb": 108,
     "view": 675
+  },
+  "assets/food-menu/2027/rays-kitchen/smash-burger.jpg": {
+    "thumb": 154,
+    "view": 720
   },
   "assets/food-menu/2027/spicy-lao-papaya/logo.jpg": {
     "thumb": 192,

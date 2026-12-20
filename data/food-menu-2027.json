@@ -1,6 +1,6 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027 — Food vendors",
-  "published_at": "2026-12-20T01:57:50Z",
+  "published_at": "2026-12-20T03:12:07Z",
   "year": 2027,
   "disclaimer": "Menu subject to change. Filters reflect vendor self-report — not medical advice.",
   "booth_kind_note": "booth_kind is a menu display archetype (canopy vs truck vs prepack). On-site cooking uses one festival inventory pool of 15 — trucks and trailers are on-site cooking, not a separate cap from canopy open cook.",
@@ -158,7 +158,10 @@
           "cuisine": [
             "vietnamese",
             "filipino"
-          ]
+          ],
+          "image": "assets/food-menu/2027/mr-cane/vietnamese-coffee-latte.jpg",
+          "image_alt": "Iced Vietnamese drip coffee topped with ice cream from Mr Cane",
+          "image_credit": "Mr. Cane"
         }
       ]
     },
@@ -689,7 +692,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/gim-belly/bbq-chicken-plate.jpg",
+          "image_alt": "Glazed BBQ chicken grilling from GIM Belly",
+          "image_credit": "GIM Belly"
         },
         {
           "name": "Pork belly plate, grilled",
@@ -703,7 +709,10 @@
           "dietary_warnings": [
             "contains_pork",
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/gim-belly/pork-belly-plate.jpg",
+          "image_alt": "Grilled pork belly with yellow rice and sauce from GIM Belly",
+          "image_credit": "GIM Belly"
         },
         {
           "name": "Garlic shrimp plate, Hawaiian-style",
@@ -716,7 +725,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/gim-belly/garlic-shrimp-plate.jpg",
+          "image_alt": "Hawaiian-style garlic shrimp from GIM Belly",
+          "image_credit": "GIM Belly"
         },
         {
           "name": "Kalbi short ribs plate",
@@ -851,7 +863,10 @@
             "contains_meat",
             "contains_dairy",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/rays-kitchen/smash-burger.jpg",
+          "image_alt": "Burger with fries from Ray's Kitchen",
+          "image_credit": "Ray's Kitchen"
         },
         {
           "name": "Chicken wings",
@@ -1016,7 +1031,10 @@
           "price": null,
           "category": "sweets",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/mr-pops/cotton-candy.jpg",
+          "image_alt": "Prepackaged cotton candy from Mr Pops",
+          "image_credit": "Mr Pops"
         }
       ]
     },
@@ -1109,7 +1127,10 @@
           "price": null,
           "category": "sweets",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/chez-chibi-bakery/cookies-and-pastries.jpg",
+          "image_alt": "Tray of colorful macarons from Chez Chibi Bakery",
+          "image_credit": "Chez Chibi Bakery"
         }
       ]
     },
@@ -1492,7 +1513,10 @@
           "dietary_warnings": [
             "contains_pork",
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/baboy-boys/sisig-rice-plate.jpg",
+          "image_alt": "Pork sisig with egg from Baboy Boys",
+          "image_credit": "Baboy Boys"
         },
         {
           "name": "Chicken skewers",
@@ -1520,7 +1544,10 @@
           "dietary_warnings": [
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/baboy-boys/lumpia.jpg",
+          "image_alt": "Tray of crispy lumpia with sweet chili sauce from Baboy Boys",
+          "image_credit": "Baboy Boys"
         }
       ]
     },
