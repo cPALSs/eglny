@@ -2066,12 +2066,11 @@
       let startX = 0;
       let startScroll = 0;
       let dragged = false;
-      let paused = false;
+      let touching = false;
       let recycling = false;
       let programmedScroll = null;
-      let raf = 0;
-      let lastTs = 0;
-      let wheelTimer = 0;
+      let recycleQueued = false;
+      let lastPageY = window.scrollY || window.pageYOffset || 0;
       let offset = track.scrollLeft;
 
       const itemSpan = (item) => {
@@ -2084,25 +2083,38 @@
         programmedScroll = track.scrollLeft;
       };
 
+      const shiftTrackScroll = (delta) => {
+        const before = track.scrollLeft;
+        setTrackScroll(before + delta);
+        return track.scrollLeft - before;
+      };
+
       const recycleTrainItems = () => {
         if (recycling || !track.firstElementChild) return;
         if (track.scrollWidth <= track.clientWidth + 1) return;
         recycling = true;
         const trackRect = track.getBoundingClientRect();
         const buffer = itemSpan(track.firstElementChild) * 2;
+        const startFirst = track.firstElementChild;
         let guard = 0;
-        while (track.firstElementChild && guard < 80) {
+        while (track.firstElementChild && guard < 8) {
           guard += 1;
           const first = track.firstElementChild;
-          if (first.getBoundingClientRect().right > trackRect.left + 1) break;
+          if (first.getBoundingClientRect().right >= trackRect.left - buffer) break;
           const span = itemSpan(first);
           if (span <= 0) break;
+          const next = first.nextElementSibling;
           track.appendChild(first);
-          setTrackScroll(track.scrollLeft - span);
-          offset -= span;
+          const moved = shiftTrackScroll(-span);
+          if (Math.abs(moved + span) > 2) {
+            track.insertBefore(first, next);
+            shiftTrackScroll(-moved);
+            break;
+          }
+          offset += moved;
         }
         guard = 0;
-        while (track.lastElementChild && track.firstElementChild && guard < 80) {
+        while (track.lastElementChild && track.firstElementChild && guard < 8) {
           guard += 1;
           const first = track.firstElementChild;
           if (first.getBoundingClientRect().left <= trackRect.left - buffer) break;
@@ -2110,31 +2122,57 @@
           const span = itemSpan(last);
           if (span <= 0) break;
           track.insertBefore(last, first);
-          setTrackScroll(track.scrollLeft + span);
-          offset += span;
+          const moved = shiftTrackScroll(span);
+          if (Math.abs(moved - span) > 2) {
+            track.appendChild(last);
+            shiftTrackScroll(-moved);
+            break;
+          }
+          offset += moved;
         }
         recycling = false;
+        const first = track.firstElementChild;
+        const nextRect = track.getBoundingClientRect();
+        const nextBuffer = first ? itemSpan(first) * 2 : 0;
+        const needsMore =
+          first &&
+          (first.getBoundingClientRect().right < nextRect.left - nextBuffer ||
+            first.getBoundingClientRect().left > nextRect.left - nextBuffer);
+        if (needsMore && first !== startFirst && !recycleQueued) {
+          recycleQueued = true;
+          window.requestAnimationFrame(() => {
+            recycleQueued = false;
+            recycleTrainItems();
+          });
+        }
+      };
+
+      const recycleUntilStable = () => {
+        for (let i = 0; i < 60; i += 1) {
+          const first = track.firstElementChild;
+          const before = track.scrollLeft;
+          recycleTrainItems();
+          if (track.firstElementChild === first && Math.abs(track.scrollLeft - before) < 1) break;
+        }
       };
 
       const startInMiddle = () => {
         const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
         setTrackScroll(maxScroll / 2);
-        recycleTrainItems();
+        recycleUntilStable();
         offset = track.scrollLeft;
       };
 
-      const tick = (ts) => {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min(48, ts - lastTs);
-        lastTs = ts;
-        if (!paused && !dragged && !reduceMotion && document.visibilityState === "visible") {
-          offset += scrollDir * dt * 0.028;
-          setTrackScroll(offset);
-          recycleTrainItems();
-        } else {
-          offset = track.scrollLeft;
-        }
-        raf = window.requestAnimationFrame(tick);
+      const onPageScroll = () => {
+        const pageY = window.scrollY || window.pageYOffset || 0;
+        const dy = pageY - lastPageY;
+        lastPageY = pageY;
+        if (!dy || reduceMotion || pointerId || touching) return;
+        const rect = train.getBoundingClientRect();
+        if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
+        offset += scrollDir * dy * 0.55;
+        setTrackScroll(offset);
+        recycleTrainItems();
       };
 
       track.addEventListener("scroll", () => {
@@ -2150,11 +2188,15 @@
 
       track.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        dragged = false;
+        if (event.pointerType !== "mouse") {
+          touching = true;
+          pointerId = null;
+          return;
+        }
         pointerId = event.pointerId;
         startX = event.clientX;
         startScroll = track.scrollLeft;
-        dragged = false;
-        paused = true;
       });
 
       track.addEventListener("pointermove", (event) => {
@@ -2170,37 +2212,38 @@
       });
 
       const endDrag = (event) => {
+        if (event.pointerType && event.pointerType !== "mouse") {
+          touching = false;
+          return;
+        }
         if (pointerId !== event.pointerId) return;
         pointerId = null;
         track.classList.remove("is-dragging");
-        paused = track.matches(":hover") || track.contains(document.activeElement);
       };
 
       track.addEventListener("pointerup", endDrag);
       track.addEventListener("pointercancel", endDrag);
-      track.addEventListener("pointerenter", () => {
-        paused = true;
-      });
-      track.addEventListener("pointerleave", () => {
-        if (!pointerId) paused = track.contains(document.activeElement);
-      });
       track.addEventListener(
-        "wheel",
+        "touchstart",
         () => {
-          paused = true;
-          window.clearTimeout(wheelTimer);
-          wheelTimer = window.setTimeout(() => {
-            paused = track.matches(":hover") || track.contains(document.activeElement);
-          }, 700);
+          touching = true;
         },
         { passive: true },
       );
-      track.addEventListener("focusin", () => {
-        paused = true;
-      });
-      track.addEventListener("focusout", () => {
-        paused = track.matches(":hover");
-      });
+      track.addEventListener(
+        "touchend",
+        () => {
+          touching = false;
+        },
+        { passive: true },
+      );
+      track.addEventListener(
+        "touchcancel",
+        () => {
+          touching = false;
+        },
+        { passive: true },
+      );
       track.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -2237,14 +2280,14 @@
       );
 
       startInMiddle();
+      window.addEventListener("scroll", onPageScroll, { passive: true });
       window.addEventListener("resize", () => {
-        recycleTrainItems();
+        recycleUntilStable();
         offset = track.scrollLeft;
+        lastPageY = window.scrollY || window.pageYOffset || 0;
       });
       window.addEventListener("pointerup", endDrag);
       window.addEventListener("pointercancel", endDrag);
-      if (!reduceMotion) raf = window.requestAnimationFrame(tick);
-      track.dataset.rafBound = String(raf);
     });
   }
 
