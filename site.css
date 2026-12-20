@@ -3525,6 +3525,14 @@ a.co-chair-name {
   text-wrap: balance;
 }
 
+/* Wide sticky tabs pull up 1.5rem; keep that much space under the lead
+   so the tab bar’s background can’t clip the last line. */
+@media (min-width: 1100px) {
+  .page-wrap--food-menu > .hero .hero-lead {
+    margin-bottom: 1.5rem;
+  }
+}
+
 .page-wrap--food-menu .food-menu-viewer > header {
   display: none;
 }
