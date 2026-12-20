@@ -566,17 +566,13 @@
     "thumb": 144,
     "view": 900
   },
-  "assets/vendors-directory/2027/photos/att/2.jpeg": {
-    "thumb": 144,
-    "view": 900
-  },
-  "assets/vendors-directory/2027/photos/att/3.jpeg": {
-    "thumb": 192,
-    "view": 1200
-  },
   "assets/vendors-directory/2027/photos/bloomii/1.jpg": {
     "thumb": 128,
     "view": 552
+  },
+  "assets/vendors-directory/2027/photos/em-be-books/1.jpg": {
+    "thumb": 192,
+    "view": 1080
   },
   "assets/vendors-directory/2027/photos/erulite/1.jpg": {
     "thumb": 192,
@@ -618,17 +614,37 @@
     "thumb": 144,
     "view": 900
   },
-  "assets/vendors-directory/2027/photos/leaffilter/1.jpg": {
+  "assets/vendors-directory/2027/photos/kc-trendy/1.jpg": {
+    "thumb": 108,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/kc-trendy/2.jpg": {
     "thumb": 192,
-    "view": 1029
+    "view": 1440
+  },
+  "assets/vendors-directory/2027/photos/kc-trendy/3.jpg": {
+    "thumb": 155,
+    "view": 1294
   },
   "assets/vendors-directory/2027/photos/leaffilter/2.jpg": {
     "thumb": 192,
     "view": 632
   },
-  "assets/vendors-directory/2027/photos/patelco/1.jpg": {
-    "thumb": 192,
+  "assets/vendors-directory/2027/photos/lunarstar/1.jpg": {
+    "thumb": 144,
     "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/lunarstar/2.jpg": {
+    "thumb": 108,
+    "view": 640
+  },
+  "assets/vendors-directory/2027/photos/luxury-boutique-0724/1.jpg": {
+    "thumb": 108,
+    "view": 900
+  },
+  "assets/vendors-directory/2027/photos/luxury-boutique-0724/2.jpg": {
+    "thumb": 108,
+    "view": 720
   },
   "assets/vendors-directory/2027/photos/patelco/2.jpg": {
     "thumb": 192,
@@ -673,6 +689,10 @@
   "assets/vendors-directory/2027/photos/the-velvet-cart/1.jpeg": {
     "thumb": 192,
     "view": 1200
+  },
+  "assets/vendors-directory/2027/photos/the-velvet-cart/2.jpg": {
+    "thumb": 144,
+    "view": 1080
   },
   "assets/vendors-directory/2027/photos/xuan-lee/1.jpeg": {
     "thumb": 192,

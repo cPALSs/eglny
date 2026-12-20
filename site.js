@@ -1421,7 +1421,9 @@
         const alt =
           (typeof photo === "object" && photo?.alt) ||
           `${vendor?.name ?? "Vendor"} photo`;
-        return { src, alt };
+        const videoRaw = typeof photo === "object" ? photo?.video : "";
+        const video = videoRaw ? vendorLogoSrc(videoRaw) : "";
+        return video ? { src, alt, video } : { src, alt };
       })
       .filter(Boolean);
   }
@@ -1432,13 +1434,19 @@
     const group = `vendor-photos-${vendor.id || vendor.name || "vendor"}`;
     const thumbs = photos
       .map((photo, index) => {
+        const kind = photo.video ? "video" : "photo";
         const label =
           photos.length > 1
-            ? `View photo ${index + 1} of ${photos.length}: ${photo.alt}`
-            : `View photo: ${photo.alt}`;
+            ? `View ${kind} ${index + 1} of ${photos.length}: ${photo.alt}`
+            : `View ${kind}: ${photo.alt}`;
+        const videoAttrs = photo.video
+          ? ` data-ls-lightbox-video="${escapeHtml(photo.video)}" data-ls-lightbox-poster="${escapeHtml(
+              photo.src
+            )}"`
+          : "";
         return `<button type="button" class="vendor-directory-photo" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
           photo.src
-        )}" data-ls-lightbox-alt="${escapeHtml(photo.alt)}" data-ls-lightbox-caption="${escapeHtml(
+        )}"${videoAttrs} data-ls-lightbox-alt="${escapeHtml(photo.alt)}" data-ls-lightbox-caption="${escapeHtml(
           vendor.name ?? ""
         )}" data-ls-lightbox-group="${escapeHtml(group)}" aria-label="${escapeHtml(label)}">
           <img src="${escapeHtml(thumbSrc(photo.src))}" data-full-src="${escapeHtml(
@@ -1819,6 +1827,12 @@
     return null;
   }
 
+  /** White plates keep the theme opacity so dark mode can subdue them. */
+  function sponsorPlateUsesThemeOpacity(cardBg) {
+    const lum = sponsorCardBgLuminance(cardBg);
+    return lum == null || lum >= 0.95;
+  }
+
   function renderSponsorTierHtml(sponsorsData, options = {}) {
     const sponsors = sponsorsData?.sponsors ?? [];
     const tierOrder = sponsorsData?.tierOrder ?? [];
@@ -1855,7 +1869,9 @@
                 : escapeHtml(s.name);
             const cardBg = resolveSponsorCardBg(s);
             const styleAttr = cardBg
-              ? ` style="--ls-sponsor-card-bg:${cardBg};--ls-sponsor-opacity:1"`
+              ? ` style="--ls-sponsor-card-bg:${cardBg}${
+                  sponsorPlateUsesThemeOpacity(cardBg) ? "" : ";--ls-sponsor-opacity:1"
+                }"`
               : "";
             const lum = cardBg ? sponsorCardBgLuminance(cardBg) : null;
             const onDark =
@@ -1972,6 +1988,7 @@
           alt: photo.alt,
           title: vendor.name || "Vendor",
           caption: vendor.name || "",
+          video: photo.video || "",
         });
       }
     }
@@ -2002,7 +2019,13 @@
             <li class="home-preview-train-item"${cloneAttrs}>
               <button type="button" class="home-preview-train-card"${tabIndex} data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
                 item.src,
-              )}" data-ls-lightbox-alt="${escapeHtml(item.alt)}" data-ls-lightbox-caption="${escapeHtml(
+              )}"${
+                item.video
+                  ? ` data-ls-lightbox-video="${escapeHtml(item.video)}" data-ls-lightbox-poster="${escapeHtml(
+                      item.src,
+                    )}"`
+                  : ""
+              } data-ls-lightbox-alt="${escapeHtml(item.alt)}" data-ls-lightbox-caption="${escapeHtml(
                 item.caption && item.caption !== item.title
                   ? `${item.title} · ${item.caption}`
                   : item.title,

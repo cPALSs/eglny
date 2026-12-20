@@ -1,7 +1,7 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027",
   "season": 2027,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "source": "Eventeny approvals (merchants app 54806; partner / booth-swap app 58271; nonprofit info app 57657), including Round 2 early selects with booth fee due Jan 29. Kids activity tables (57739) listed on Kids Village, not this directory.",
   "headline": "Vendors",
   "lead": "Craft merchants and nonprofit community tables at the festival. Children’s activity tables will be listed on [Kids Village](/kids-village/). Meals, drinks, and snacks are on the [Food menu](/food/). [Register as a vendor](/vendor-booths/).",
@@ -54,14 +54,6 @@
             {
               "src": "/assets/vendors-directory/2027/photos/att/1.jpeg",
               "alt": "AT&T outdoor booth with prize wheel at night"
-            },
-            {
-              "src": "/assets/vendors-directory/2027/photos/att/2.jpeg",
-              "alt": "AT&T indoor booth with prize wheel and promotional signs"
-            },
-            {
-              "src": "/assets/vendors-directory/2027/photos/att/3.jpeg",
-              "alt": "AT&T promotional booth at a convention center"
             }
           ]
         },
@@ -86,7 +78,13 @@
           "description": "Children's books and gifts — Vietnamese and bilingual titles.",
           "logo": "/assets/vendors-directory/2027/em-be-books.jpg",
           "website": "https://embebooks.com/",
-          "instagram": "embebooks"
+          "instagram": "embebooks",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/em-be-books/1.jpg",
+              "alt": "Cover of Em Bé’s First Words, a bilingual Vietnamese board book"
+            }
+          ]
         },
         {
           "id": "erulite",
@@ -164,7 +162,22 @@
           "description": "Sensory blankets, plush, and toys — try before you buy.",
           "logo": "/assets/vendors-directory/2027/kc-trendy.jpg",
           "website": null,
-          "instagram": "kandc.trendy"
+          "instagram": "kandc.trendy",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/kc-trendy/1.jpg",
+              "alt": "Selena Hello Kitty plush in a pink outfit holding a microphone",
+              "video": "/assets/vendors-directory/2027/photos/kc-trendy/1.mp4"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/kc-trendy/2.jpg",
+              "alt": "Sanrio silicone coin pouches and keychains"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/kc-trendy/3.jpg",
+              "alt": "Handmade punch-needle character coasters"
+            }
+          ]
         },
         {
           "id": "leaffilter",
@@ -175,10 +188,6 @@
           "instagram": "leaffilter",
           "facebook": "LeafFilter",
           "photos": [
-            {
-              "src": "/assets/vendors-directory/2027/photos/leaffilter/1.jpg",
-              "alt": "LeafFilter Gutter Protection logo"
-            },
             {
               "src": "/assets/vendors-directory/2027/photos/leaffilter/2.jpg",
               "alt": "LeafFilter booth with staff handing out flyers"
@@ -191,7 +200,19 @@
           "description": "Jewelry and press-on nails.",
           "logo": "/assets/vendors-directory/2027/luxury-boutique-0724.jpg",
           "website": null,
-          "instagram": "luxury_boutique_0724"
+          "instagram": "luxury_boutique_0724",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/luxury-boutique-0724/1.jpg",
+              "alt": "Handmade light-blue donut bead earrings",
+              "video": "/assets/vendors-directory/2027/photos/luxury-boutique-0724/1.mp4"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/luxury-boutique-0724/2.jpg",
+              "alt": "Press-on nail sets on display cards",
+              "video": "/assets/vendors-directory/2027/photos/luxury-boutique-0724/2.mp4"
+            }
+          ]
         },
         {
           "id": "lunarstar",
@@ -199,7 +220,18 @@
           "description": "Handmade gemstone jewelry — bracelets and necklaces.",
           "logo": "/assets/vendors-directory/2027/lunarstar.jpg",
           "website": "https://lunarstar.online/",
-          "instagram": "lunarstar.creations"
+          "instagram": "lunarstar.creations",
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/lunarstar/1.jpg",
+              "alt": "Purple and pink gemstone bracelet with a gold star charm"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/lunarstar/2.jpg",
+              "alt": "LunarStar night-market booth with handmade jewelry",
+              "video": "/assets/vendors-directory/2027/photos/lunarstar/2.mp4"
+            }
+          ]
         },
         {
           "id": "marcus-air-conditioning",
@@ -296,6 +328,11 @@
             {
               "src": "/assets/vendors-directory/2027/photos/the-velvet-cart/1.jpeg",
               "alt": "The Velvet Cart outdoor booth with squishy toys and collectibles"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/the-velvet-cart/2.jpg",
+              "alt": "Squishy toys and ducks displayed in acrylic cases",
+              "video": "/assets/vendors-directory/2027/photos/the-velvet-cart/2.mp4"
             }
           ]
         },
@@ -377,15 +414,11 @@
           "id": "patelco",
           "name": "Patelco Credit Union",
           "description": "Free financial wellness resources and youth savings information, plus a lì xì goal-setting activity for kids.",
-          "logo": "/assets/vendors-directory/2027/patelco.jpg",
+          "logo": "/assets/vendors-directory/2027/patelco.jpg?v=2",
           "website": "https://www.patelco.org",
           "instagram": "patelcocu",
           "facebook": "patelco",
           "photos": [
-            {
-              "src": "/assets/vendors-directory/2027/photos/patelco/1.jpg",
-              "alt": "Patelco Credit Union outdoor booth at a community event"
-            },
             {
               "src": "/assets/vendors-directory/2027/photos/patelco/2.jpg",
               "alt": "Families visiting a Patelco Credit Union tent"
