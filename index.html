@@ -194,15 +194,19 @@
       mountFooter,
       renderFestivalHero,
       renderHomeSponsors2027,
+      renderHomePreviewTrains,
+      initHomePreviewTrains,
       setPageTitle,
       escapeHtml,
       revealPage,
     } = window.EglnySite;
     initPageShell("home");
     try {
-      const [site, sponsors2027Data] = await Promise.all([
+      const [site, sponsors2027Data, foodMenu, vendorsDirectory] = await Promise.all([
         loadSiteData(),
         loadJsonData("data/lny-2027-sponsors-display.json"),
+        loadJsonData("data/food-menu-2027.json").catch(() => null),
+        loadJsonData("data/vendors-directory-2027.json").catch(() => null),
       ]);
       setPageTitle(site);
       const h = site.hero;
@@ -231,11 +235,13 @@
               <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.foodHref ?? "/food/")}">${escapeHtml(sneak.foodLabel ?? "Food menu")}</a>
               <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.vendorsHref ?? "/vendors/")}">${escapeHtml(sneak.vendorsLabel ?? "Vendors")}</a>
             </div>
+            ${renderHomePreviewTrains(foodMenu, vendorsDirectory, sneak)}
           </section>
           ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data)}
         </div>
       `;
       mountFooter(site);
+      initHomePreviewTrains(document.getElementById("main"));
       revealPage();
     } catch (err) {
       document.getElementById("main").innerHTML = `<p class="error-panel">${escapeHtml(err.message)}</p>`;

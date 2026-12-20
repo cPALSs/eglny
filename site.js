@@ -1916,6 +1916,288 @@
     return blocks.join("");
   }
 
+  function shuffleCopy(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function homeAssetSrc(src) {
+    const raw = String(src || "").trim();
+    if (!raw) return "";
+    if (/^(https?:|\/)/i.test(raw)) return raw;
+    return `/${raw.replace(/^\.\//, "")}`;
+  }
+
+  function isHomeTrainLogo(src, alt = "") {
+    const path = String(src || "").toLowerCase();
+    const label = String(alt || "").toLowerCase();
+    return /\blogos?\b/.test(label) || /(?:^|\/)logo(?:[-.]|$)/.test(path);
+  }
+
+  function collectHomeFoodTrainItems(foodMenu) {
+    const items = [];
+    for (const vendor of foodMenu?.vendors ?? []) {
+      for (const item of vendor.items ?? []) {
+        const src = homeAssetSrc(item?.image);
+        const alt = item.image_alt || `${item.name} from ${vendor.name}`;
+        if (!src || isHomeTrainLogo(src, alt)) continue;
+        items.push({
+          src,
+          alt,
+          title: item.name || "Menu item",
+          caption: vendor.name || "",
+        });
+      }
+    }
+    return items;
+  }
+
+  function collectHomeVendorTrainItems(vendorsDirectory) {
+    const items = [];
+    for (const section of vendorsDirectory?.sections ?? []) {
+      for (const vendor of section.vendors ?? []) {
+        const photos = vendorDirectoryPhotos(vendor).filter(
+          (photo) => photo?.src && !isHomeTrainLogo(photo.src, photo.alt),
+        );
+        if (!photos.length) continue;
+        const photo = photos[Math.floor(Math.random() * photos.length)];
+        const src = homeAssetSrc(photo.src);
+        if (!src) continue;
+        items.push({
+          src,
+          alt: photo.alt,
+          title: vendor.name || "Vendor",
+          caption: vendor.name || "",
+        });
+      }
+    }
+    return items;
+  }
+
+  function expandHomeTrainItems(items, minCount = 12) {
+    if (!items.length) return [];
+    const sequence = [];
+    while (sequence.length < Math.max(items.length, minCount)) sequence.push(...items);
+    return sequence;
+  }
+
+  function renderHomePreviewTrainItem(item, group, { clone = false } = {}) {
+    const caption =
+      item.caption && item.caption !== item.title
+        ? `<span class="home-preview-train-caption">${escapeHtml(item.caption)}</span>`
+        : `<span class="home-preview-train-caption" aria-hidden="true">&nbsp;</span>`;
+    const cloneAttrs = clone ? ` data-clone="1" aria-hidden="true"` : "";
+    const tabIndex = clone ? ` tabindex="-1"` : "";
+    const groupAttr = clone ? "" : ` data-ls-lightbox-group="${escapeHtml(group)}"`;
+    return `
+            <li class="home-preview-train-item"${cloneAttrs}>
+              <button type="button" class="home-preview-train-card"${tabIndex} data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
+                item.src,
+              )}" data-ls-lightbox-alt="${escapeHtml(item.alt)}" data-ls-lightbox-caption="${escapeHtml(
+                item.caption && item.caption !== item.title
+                  ? `${item.title} · ${item.caption}`
+                  : item.title,
+              )}"${groupAttr} aria-label="${escapeHtml(`View photo: ${item.alt}`)}">
+                <span class="home-preview-train-crop">
+                  <img src="${escapeHtml(thumbSrc(item.src))}"${responsiveImgAttrs(
+                    item.src,
+                    "7.25rem",
+                  )} data-full-src="${escapeHtml(item.src)}" alt="" width="116" height="116" loading="lazy" decoding="async" />
+                </span>
+                <span class="home-preview-train-title">${escapeHtml(item.title)}</span>
+                ${caption}
+              </button>
+            </li>`;
+  }
+
+  function renderHomePreviewTrain({ id, label, items, group, scrollDir = 1 }) {
+    if (!items.length) return "";
+    const sequence = expandHomeTrainItems(items);
+    const cards = sequence.map((item) => renderHomePreviewTrainItem(item, group)).join("");
+    const clones = sequence
+      .map((item) => renderHomePreviewTrainItem(item, group, { clone: true }))
+      .join("");
+    return `
+          <div class="home-preview-train" data-home-preview-train data-scroll-dir="${scrollDir < 0 ? "-1" : "1"}">
+            <ul class="home-preview-train-track" tabindex="0" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}">
+              ${cards}${clones}
+            </ul>
+          </div>`;
+  }
+
+  /** Random food + vendor photo trains for the homepage sneak preview. */
+  function renderHomePreviewTrains(foodMenu, vendorsDirectory, sneak = {}) {
+    const foodItems = shuffleCopy(collectHomeFoodTrainItems(foodMenu)).slice(0, 20);
+    const vendorItems = shuffleCopy(collectHomeVendorTrainItems(vendorsDirectory));
+    const foodHtml = renderHomePreviewTrain({
+      id: "home-food-train",
+      label: sneak.foodTrainLabel ?? "Food photos",
+      items: foodItems,
+      group: "home-food-train",
+      scrollDir: 1,
+    });
+    const vendorHtml = renderHomePreviewTrain({
+      id: "home-vendor-train",
+      label: sneak.vendorsTrainLabel ?? "Vendor photos",
+      items: vendorItems,
+      group: "home-vendor-train",
+      scrollDir: -1,
+    });
+    if (!foodHtml && !vendorHtml) return "";
+    return `<div class="home-preview-trains">${foodHtml}${vendorHtml}</div>`;
+  }
+
+  function initHomePreviewTrains(root = document) {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    root.querySelectorAll("[data-home-preview-train]").forEach((train) => {
+      const track = train.querySelector(".home-preview-train-track");
+      if (!track || track.dataset.dragBound === "1") return;
+      track.dataset.dragBound = "1";
+      const scrollDir = train.getAttribute("data-scroll-dir") === "-1" ? -1 : 1;
+      let pointerId = null;
+      let startX = 0;
+      let startScroll = 0;
+      let dragged = false;
+      let paused = false;
+      let wrapping = false;
+      let raf = 0;
+      let lastTs = 0;
+      let offset = track.scrollLeft;
+
+      const loopWidth = () => track.scrollWidth / 2;
+
+      const applyOffset = () => {
+        wrapping = true;
+        track.scrollLeft = offset;
+        lastScroll = track.scrollLeft;
+        window.requestAnimationFrame(() => {
+          wrapping = false;
+        });
+      };
+
+      const wrapScroll = (direction = 0) => {
+        const half = loopWidth();
+        if (half > track.clientWidth) {
+          if (direction >= 0 && offset >= half) offset -= half;
+          else if (direction < 0 && offset <= 0) offset += half;
+        }
+        applyOffset();
+      };
+
+      const tick = (ts) => {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(48, ts - lastTs);
+        lastTs = ts;
+        if (!paused && !dragged && !reduceMotion && document.visibilityState === "visible") {
+          offset += scrollDir * dt * 0.028;
+          wrapScroll(scrollDir);
+        }
+        raf = window.requestAnimationFrame(tick);
+      };
+
+      let lastScroll = track.scrollLeft;
+      track.addEventListener("scroll", () => {
+        if (wrapping) return;
+        const direction = track.scrollLeft - lastScroll;
+        lastScroll = track.scrollLeft;
+        offset = track.scrollLeft;
+        wrapScroll(direction);
+        lastScroll = track.scrollLeft;
+        offset = track.scrollLeft;
+      });
+
+      track.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startScroll = track.scrollLeft;
+        dragged = false;
+        paused = true;
+      });
+
+      track.addEventListener("pointermove", (event) => {
+        if (pointerId !== event.pointerId) return;
+        const dx = event.clientX - startX;
+        if (!dragged && Math.abs(dx) < 6) return;
+        dragged = true;
+        track.classList.add("is-dragging");
+        track.scrollLeft = startScroll - dx;
+        offset = track.scrollLeft;
+        wrapScroll(-dx);
+        startScroll = track.scrollLeft + dx;
+      });
+
+      const endDrag = (event) => {
+        if (pointerId !== event.pointerId) return;
+        pointerId = null;
+        track.classList.remove("is-dragging");
+        paused = track.matches(":hover") || track.contains(document.activeElement);
+      };
+
+      track.addEventListener("pointerup", endDrag);
+      track.addEventListener("pointercancel", endDrag);
+      track.addEventListener("pointerenter", () => {
+        paused = true;
+      });
+      track.addEventListener("pointerleave", () => {
+        if (!pointerId) paused = track.contains(document.activeElement);
+      });
+      track.addEventListener("focusin", () => {
+        paused = true;
+      });
+      track.addEventListener("focusout", () => {
+        paused = track.matches(":hover");
+      });
+      track.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          offset = track.scrollLeft + 160;
+          wrapScroll(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          offset = track.scrollLeft - 160;
+          wrapScroll(-1);
+        }
+      });
+      track.addEventListener(
+        "click",
+        (event) => {
+          if (dragged) {
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+            return;
+          }
+          const cloneBtn = event.target.closest('[data-clone="1"] .home-preview-train-card');
+          if (!cloneBtn) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const src = cloneBtn.getAttribute("data-ls-lightbox-src");
+          const original = [
+            ...track.querySelectorAll('.home-preview-train-item:not([data-clone]) .home-preview-train-card'),
+          ].find((btn) => btn.getAttribute("data-ls-lightbox-src") === src);
+          original?.click();
+        },
+        true,
+      );
+
+      if (scrollDir < 0) {
+        const half = loopWidth();
+        if (half > track.clientWidth) {
+          offset = half;
+          applyOffset();
+          lastScroll = track.scrollLeft;
+        }
+      }
+      if (!reduceMotion) raf = window.requestAnimationFrame(tick);
+      track.dataset.rafBound = String(raf);
+    });
+  }
+
   /** Homepage thank-you block — same 2027 copy + tiers as /sponsorship/. */
   function renderHomeSponsors2027(sponsorship, sponsors2027Data) {
     const tiersHtml = renderSponsorTierHtml(sponsors2027Data, {
@@ -4296,6 +4578,8 @@
     renderSponsorshipPage,
     renderSponsorTierHtml,
     renderHomeSponsors2027,
+    renderHomePreviewTrains,
+    initHomePreviewTrains,
     loadSkuCatalog,
     renderHostActivations,
     initHostPageToc,

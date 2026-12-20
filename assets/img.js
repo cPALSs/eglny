@@ -212,7 +212,7 @@
   },
   "assets/food-menu/2027/jerky-jerky/beef-jerky.jpg": {
     "thumb": 192,
-    "view": 800
+    "view": 1440
   },
   "assets/food-menu/2027/jerky-jerky/freeze-dried-candy.jpg": {
     "thumb": 144,
@@ -255,8 +255,8 @@
     "view": 512
   },
   "assets/food-menu/2027/mr-cane/sugarcane-juice.jpg": {
-    "thumb": 123,
-    "view": 640
+    "thumb": 192,
+    "view": 1200
   },
   "assets/food-menu/2027/mr-cane/vietnamese-coffee-latte.jpg": {
     "thumb": 172,
@@ -575,11 +575,7 @@
     "view": 1200
   },
   "assets/vendors-directory/2027/photos/bloomii/1.jpg": {
-    "thumb": 88,
-    "view": 552
-  },
-  "assets/vendors-directory/2027/photos/bloomii/2.jpg": {
-    "thumb": 88,
+    "thumb": 128,
     "view": 552
   },
   "assets/vendors-directory/2027/photos/erulite/1.jpg": {
