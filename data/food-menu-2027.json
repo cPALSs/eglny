@@ -1,6 +1,6 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027 — Food vendors",
-  "published_at": "2026-12-12T09:09:13Z",
+  "published_at": "2026-12-20T01:57:50Z",
   "year": 2027,
   "disclaimer": "Menu subject to change. Filters reflect vendor self-report — not medical advice.",
   "booth_kind_note": "booth_kind is a menu display archetype (canopy vs truck vs prepack). On-site cooking uses one festival inventory pool of 15 — trucks and trailers are on-site cooking, not a separate cap from canopy open cook.",
@@ -128,7 +128,10 @@
           "category": "drinks",
           "subcategory": "others",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/mr-cane/sugarcane-juice.jpg",
+          "image_alt": "Fresh-pressed sugarcane juice from Mr. Cane",
+          "image_credit": "Mr. Cane"
         },
         {
           "name": "Herbal tea",
@@ -177,7 +180,10 @@
           "category": "drinks",
           "subcategory": "others",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/next-gen-lemonade/lemonade.jpg",
+          "image_alt": "Fruit-infused lemonade from Next Gen Lemonade",
+          "image_credit": "Next Gen Lemonade"
         }
       ]
     },
@@ -320,7 +326,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/fairy-bites-delicacies/beef-tapa-rice-plate.jpg",
+          "image_alt": "Beef tapa rice plate with lumpia from Fairy Bites & Delicacies",
+          "image_credit": "Fairy Bites & Delicacies"
         },
         {
           "name": "Sisig rice plate",
@@ -333,7 +342,10 @@
           "dietary_warnings": [
             "contains_pork",
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/fairy-bites-delicacies/sisig-rice-plate.jpg",
+          "image_alt": "Pork sisig rice plate from Fairy Bites & Delicacies",
+          "image_credit": "Fairy Bites & Delicacies"
         },
         {
           "name": "Lumpia",
@@ -406,7 +418,10 @@
           "dietary_warnings": [
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/happy-foods/garlic-noodles-shrimp.jpg",
+          "image_alt": "Garlic noodles topped with shrimp from Happy Foods",
+          "image_credit": "Happy Foods"
         },
         {
           "name": "Garlic butter shrimp plate, Hawaiian-style",
@@ -489,7 +504,10 @@
             "contains_meat",
             "contains_dairy",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/dellsubi/burnt-cream-musubi.jpg",
+          "image_alt": "Burnt cream musubi from Dellsubi",
+          "image_credit": "Dellsubi"
         },
         {
           "name": "Surf & turf musubi",
@@ -507,7 +525,10 @@
             "contains_pork",
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/dellsubi/surf-turf-musubi.jpg",
+          "image_alt": "Surf and turf musubi from Dellsubi",
+          "image_credit": "Dellsubi"
         },
         {
           "name": "Lucky Floss musubi",
@@ -562,7 +583,10 @@
             "contains_pork",
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/dellsubi/keiki-musubi.jpg",
+          "image_alt": "Keiki meal tray with musubi, juice and orange from Dellsubi",
+          "image_credit": "Dellsubi"
         }
       ]
     },
@@ -601,7 +625,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/myzz-piggyz-tiger-bite/meat-skewers.jpg",
+          "image_alt": "Grilled meat skewers from Myzz Piggy'z Tiger Bite",
+          "image_credit": "Myzz Piggy'z Tiger Bite"
         },
         {
           "name": "Pork eggrolls, housemade",
@@ -616,7 +643,10 @@
             "contains_pork",
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/myzz-piggyz-tiger-bite/pork-eggrolls.jpg",
+          "image_alt": "Housemade pork eggrolls from Myzz Piggy'z Tiger Bite",
+          "image_credit": "Myzz Piggy'z Tiger Bite"
         }
       ]
     },
@@ -643,7 +673,10 @@
           "dietary_warnings": [
             "contains_pork",
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/gim-belly/pork-chops-plate.jpg",
+          "image_alt": "Deep-fried pork chops plate from GIM Belly",
+          "image_credit": "GIM Belly"
         },
         {
           "name": "BBQ chicken plate, glazed",
@@ -696,7 +729,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/gim-belly/kalbi-short-ribs-plate.jpg",
+          "image_alt": "Kalbi short ribs with garlic noodles and rice from GIM Belly",
+          "image_credit": "GIM Belly"
         }
       ]
     },
@@ -761,7 +797,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/rays-kitchen/rice-plate.jpg",
+          "image_alt": "Halal rice platters from Ray's Kitchen",
+          "image_credit": "Ray's Kitchen"
         },
         {
           "name": "Gyro",
@@ -774,7 +813,10 @@
           "dietary_warnings": [
             "contains_meat",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/rays-kitchen/gyro.jpg",
+          "image_alt": "Gyro with white and red sauce from Ray's Kitchen",
+          "image_credit": "Ray's Kitchen"
         },
         {
           "name": "Loaded fries",
@@ -792,7 +834,10 @@
             "contains_meat",
             "contains_dairy",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/rays-kitchen/loaded-fries.jpg",
+          "image_alt": "Loaded fries from Ray's Kitchen",
+          "image_credit": "Ray's Kitchen"
         },
         {
           "name": "Smash burger",
@@ -1091,7 +1136,10 @@
             "contains_dairy",
             "contains_nuts",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/applesbyterri/caramel-apples.jpg",
+          "image_alt": "Hand-dipped caramel apples from applesbyterri",
+          "image_credit": "applesbyterri"
         },
         {
           "name": "Oatmeal lace cookies",
@@ -1105,7 +1153,10 @@
           "dietary_warnings": [
             "contains_gluten",
             "contains_dairy"
-          ]
+          ],
+          "image": "assets/food-menu/2027/applesbyterri/oatmeal-lace-cookies.jpg",
+          "image_alt": "Oatmeal lace cookies from applesbyterri",
+          "image_credit": "applesbyterri"
         }
       ]
     },
@@ -1214,7 +1265,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_dairy"
-          ]
+          ],
+          "image": "assets/food-menu/2027/veneto-authentic-italian-gelato/italian-gelato.jpg",
+          "image_alt": "Gelato sundae with berries from Veneto Authentic Italian Gelato",
+          "image_credit": "Veneto Authentic Italian Gelato"
         },
         {
           "name": "Italian sorbet",
@@ -1251,7 +1305,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/jerky-jerky/beef-jerky.jpg",
+          "image_alt": "Beef jerky packages from Jerky Jerky",
+          "image_credit": "Jerky Jerky"
         },
         {
           "name": "Wild game jerky, prepackaged",
@@ -1272,7 +1329,10 @@
           "price": null,
           "category": "sweets",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/jerky-jerky/freeze-dried-candy.jpg",
+          "image_alt": "Freeze-dried candy package from Jerky Jerky",
+          "image_credit": "Jerky Jerky"
         }
       ]
     },
@@ -1371,7 +1431,10 @@
             "contains_meat",
             "contains_dairy",
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/my-lumpia-lady/lumpia.jpg",
+          "image_alt": "Beef and veggie lumpia with dipping sauces from My Lumpia Lady",
+          "image_credit": "My Lumpia Lady"
         },
         {
           "name": "Turon, banana",
@@ -1411,7 +1474,10 @@
           "dietary_warnings": [
             "contains_pork",
             "contains_meat"
-          ]
+          ],
+          "image": "assets/food-menu/2027/baboy-boys/lechon-rice-plate.jpg",
+          "image_alt": "Lechon rice plate from Baboy Boys",
+          "image_credit": "Baboy Boys"
         },
         {
           "name": "Sisig rice plate",
@@ -1480,7 +1546,10 @@
           "dietary_tags": [],
           "dietary_warnings": [
             "contains_gluten"
-          ]
+          ],
+          "image": "assets/food-menu/2027/jar-bakery/focaccia-mix.jpg",
+          "image_alt": "Roasted garlic focaccia bread mix from Jar Bakery",
+          "image_credit": "Jar Bakery"
         },
         {
           "name": "Soup mix, prepackaged",
@@ -1489,7 +1558,10 @@
           "price": null,
           "category": "snacks",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/jar-bakery/soup-mix.jpg",
+          "image_alt": "Cheese and broccoli soup mix from Jar Bakery",
+          "image_credit": "Jar Bakery"
         },
         {
           "name": "Olive oil, bottled",
@@ -1498,7 +1570,10 @@
           "price": null,
           "category": "snacks",
           "allergens": [],
-          "dietary_tags": []
+          "dietary_tags": [],
+          "image": "assets/food-menu/2027/jar-bakery/olive-oil.jpg",
+          "image_alt": "Bottled extra virgin olive oil from Jar Bakery",
+          "image_credit": "Jar Bakery"
         },
         {
           "name": "Seasoning rubs, prepackaged",
