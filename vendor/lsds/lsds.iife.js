@@ -829,6 +829,8 @@ var LSDS = (() => {
       zoom: { scale: 1, tx: 0, ty: 0 },
       session: null,
       viewSize: null,
+      videoSize: null,
+      videoToken: "",
       loadingTimer: 0
     };
     window.addEventListener("resize", () => {
@@ -1063,6 +1065,10 @@ var LSDS = (() => {
       setLightboxLoading(parts, false);
     }
     parts.video.hidden = !isVideo;
+    parts.videoSize = null;
+    parts.videoToken = "";
+    parts.video.style.width = "";
+    parts.video.style.height = "";
     if (isVideo) {
       parts.video.muted = true;
       parts.video.defaultMuted = true;
@@ -1070,6 +1076,7 @@ var LSDS = (() => {
       parts.video.playsInline = true;
       parts.video.src = item.video;
       if (item.poster) parts.video.poster = item.poster;
+      bindLightboxVideoSize(parts, item);
       const play = parts.video.play();
       if (play && typeof play.catch === "function") play.catch(() => {});
     }
@@ -1108,6 +1115,8 @@ var LSDS = (() => {
     setLightboxLoading(parts, false);
     clearLightboxPreviewSize(parts);
     parts.viewSize = null;
+    parts.videoSize = null;
+    parts.videoToken = "";
     document.documentElement.classList.remove("ls-lightbox-open");
     const session = parts.session;
     parts.session = null;
@@ -1366,26 +1375,71 @@ var LSDS = (() => {
     const scale = Math.min(box.width / nw, box.height / nh);
     return { width: nw * scale, height: nh * scale };
   }
+  function clearLightboxMediaSize(el) {
+    if (!el) return;
+    el.style.width = "";
+    el.style.height = "";
+  }
   function clearLightboxPreviewSize(parts) {
-    parts.img.style.width = "";
-    parts.img.style.height = "";
+    clearLightboxMediaSize(parts.img);
+    clearLightboxMediaSize(parts.video);
+  }
+  function applyLightboxMediaSize(el, nw, nh, stage) {
+    if (!el || !nw || !nh) return;
+    const box = lightboxStageBox(stage);
+    if (box.width < 32 || box.height < 32) return;
+    const fitted = fitLightboxSize(nw, nh, box);
+    if (!fitted) return;
+    el.style.width = `${fitted.width}px`;
+    el.style.height = `${fitted.height}px`;
   }
   function sizeLightboxPreview(parts) {
     const img = parts.img;
-    if (!img || img.hidden) {
-      if (img) clearLightboxPreviewSize(parts);
-      return;
+    if (img && !img.hidden) {
+      const previewW = img.naturalWidth;
+      const previewH = img.naturalHeight;
+      const target = parts.viewSize || (previewW && previewH ? { width: previewW, height: previewH } : null);
+      if (target) applyLightboxMediaSize(img, target.width, target.height, parts.stage);
+    } else {
+      clearLightboxMediaSize(img);
     }
-    const previewW = img.naturalWidth;
-    const previewH = img.naturalHeight;
-    const target = parts.viewSize || (previewW && previewH ? { width: previewW, height: previewH } : null);
-    if (!target) return;
-    const box = lightboxStageBox(parts.stage);
-    if (box.width < 32 || box.height < 32) return;
-    const fitted = fitLightboxSize(target.width, target.height, box);
-    if (!fitted) return;
-    img.style.width = `${fitted.width}px`;
-    img.style.height = `${fitted.height}px`;
+    const video = parts.video;
+    if (video && !video.hidden) {
+      const nw = video.videoWidth || parts.videoSize?.width;
+      const nh = video.videoHeight || parts.videoSize?.height;
+      if (nw && nh) applyLightboxMediaSize(video, nw, nh, parts.stage);
+    } else {
+      clearLightboxMediaSize(video);
+    }
+  }
+  function bindLightboxVideoSize(parts, item) {
+    const session = parts.session;
+    const video = parts.video;
+    const token = item.video || "";
+    parts.videoToken = token;
+    const applyVideoSize = () => {
+      if (parts.session !== session || parts.videoToken !== token || video.hidden) return;
+      if (video.videoWidth && video.videoHeight) {
+        parts.videoSize = { width: video.videoWidth, height: video.videoHeight };
+        sizeLightboxPreview(parts);
+      }
+    };
+    video.addEventListener("loadedmetadata", applyVideoSize, { once: true });
+    if (video.readyState >= 1) applyVideoSize();
+    const posterSrc = item.poster || item.src || "";
+    if (!posterSrc) return;
+    const poster = new Image();
+    const applyPoster = () => {
+      if (parts.session !== session || parts.videoToken !== token || video.hidden) return;
+      if (video.videoWidth && video.videoHeight) return;
+      if (poster.naturalWidth && poster.naturalHeight) {
+        parts.videoSize = { width: poster.naturalWidth, height: poster.naturalHeight };
+        sizeLightboxPreview(parts);
+      }
+    };
+    poster.addEventListener("load", applyPoster, { once: true });
+    poster.src = posterSrc;
+    if (poster.complete) applyPoster();
   }
   function setLightboxLoading(parts, loading) {
     if (!parts.loading) return;
