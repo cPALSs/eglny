@@ -3,10 +3,10 @@
     "name": "Elk Grove Lunar New Year T\u1ebft",
     "venue": "Elk Grove Park, California",
     "dates": "Feb 13\u201314, 2027 \u00b7 11 AM\u20137 PM",
-    "mvpCap": 71600,
-    "coreSponsorGap": 30079,
+    "mvpCap": 71650,
+    "coreSponsorGap": 30129,
     "vendorRev100": 21300,
-    "registryFull": 206600,
+    "registryFull": 206650,
     "vendorSlots": 72,
     "attendance": 6000
   },
@@ -15,9 +15,9 @@
     "label": "Planning baseline",
     "fillRate": 1.0,
     "attendance": 6000,
-    "mvpCap": 71600,
+    "mvpCap": 71650,
     "vendorRevenue": 41521,
-    "headroomOrGap": 30079,
+    "headroomOrGap": 30129,
     "vendorSlots": 72,
     "estimatedRevenue": {
       "total": 41521,
@@ -87,7 +87,7 @@
     {
       "id": "logistics_core",
       "name": "Logistics Core",
-      "amount": 3250,
+      "amount": 3300,
       "category": "core",
       "sortOrder": 3,
       "tagline": "Moves the festival on the ground \u2014 ops canopies, golf carts, street signs, and volunteer meals.",
@@ -98,7 +98,7 @@
       "lineItems": [
         {
           "label": "Festival ops canopies (3)",
-          "amount": 450
+          "amount": 500
         },
         {
           "label": "Golf carts",
