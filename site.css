@@ -117,6 +117,14 @@ img {
   position: sticky;
   top: 0;
   z-index: var(--ls-z-nav);
+  /* A translucent blurred bar flickers while an animated pet canvas passes underneath. */
+  background: var(--ls-card);
+}
+
+#site-nav .ls-nav {
+  background: var(--ls-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .icon-btn {
