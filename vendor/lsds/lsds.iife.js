@@ -1024,14 +1024,15 @@ var LSDS = (() => {
     const ytId = youtubeId(item.youtube);
     const isYoutube = !isVideo && Boolean(ytId);
     const isImage = !isVideo && !isYoutube;
-    parts.img.hidden = !isImage;
+    const deferVideo = Boolean(parts.deferVideo && isVideo);
+    parts.img.hidden = !(isImage || deferVideo);
     parts.zoomGroup.hidden = !isImage;
     resetZoom(parts);
-    if (isImage) {
-      const fullSrc = item.src || "";
-      const viewSrc = viewSrcFor(fullSrc);
+    if (isImage || deferVideo) {
+      const fullSrc = deferVideo ? item.poster || item.src || "" : item.src || "";
+      const viewSrc = deferVideo ? fullSrc : viewSrcFor(fullSrc);
       const previewSrc = previewSrcFor(item, parts.session.trigger, fullSrc, viewSrc);
-      const upgrading = Boolean(previewSrc && viewSrc && previewSrc !== viewSrc);
+      const upgrading = !deferVideo && Boolean(previewSrc && viewSrc && previewSrc !== viewSrc);
       parts.fullSrc = fullSrc;
       parts.viewSrc = viewSrc;
       parts.viewSize = cachedNaturalSize(viewSrc) || viewSizeFromMeta(fullSrc, previewAspect(item, parts.session.trigger, fullSrc));
@@ -1064,7 +1065,7 @@ var LSDS = (() => {
       clearLightboxPreviewSize(parts);
       setLightboxLoading(parts, false);
     }
-    parts.video.hidden = !isVideo;
+    parts.video.hidden = !isVideo || deferVideo;
     parts.videoSize = null;
     parts.videoToken = "";
     parts.video.style.width = "";
@@ -1072,13 +1073,19 @@ var LSDS = (() => {
     if (isVideo) {
       parts.video.muted = true;
       parts.video.defaultMuted = true;
-      parts.video.autoplay = true;
+      parts.video.autoplay = !deferVideo;
+      if (deferVideo) parts.video.removeAttribute("autoplay");
+      else parts.video.setAttribute("autoplay", "");
       parts.video.playsInline = true;
       parts.video.src = item.video;
       if (item.poster) parts.video.poster = item.poster;
       bindLightboxVideoSize(parts, item);
-      const play = parts.video.play();
-      if (play && typeof play.catch === "function") play.catch(() => {});
+      if (deferVideo) {
+        parts.video.pause();
+      } else {
+        const play = parts.video.play();
+        if (play && typeof play.catch === "function") play.catch(() => {});
+      }
     }
     parts.youtube.hidden = !isYoutube;
     if (isYoutube) {
@@ -1104,11 +1111,16 @@ var LSDS = (() => {
   function step(parts, delta) {
     const s = parts.session;
     if (!s || s.items.length < 2) return;
+    parts.deferVideo = false;
+    clearAnims(parts.anims);
+    parts.anims = null;
+    showThumb(parts);
     s.index = (s.index + delta + s.items.length) % s.items.length;
     render(parts);
   }
   function onClose(parts) {
     showThumb(parts);
+    parts.deferVideo = false;
     parts.closing = false;
     stopMedia(parts);
     resetZoom(parts);
@@ -1131,15 +1143,17 @@ var LSDS = (() => {
     if (!list.length) return;
     const labels = options.labels || labelsFor();
     const parts = ensure(labels);
+    const wasOpen = parts.dialog.open;
+    const start = Math.min(Math.max(0, index), list.length - 1);
+    parts.deferVideo = !wasOpen && Boolean(list[start].video);
     parts.session = {
       items: list,
-      index: Math.min(Math.max(0, index), list.length - 1),
+      index: start,
       renderChrome: typeof options.renderChrome === "function" ? options.renderChrome : null,
       trigger: options.trigger || null
     };
     render(parts);
     document.documentElement.classList.add("ls-lightbox-open");
-    const wasOpen = parts.dialog.open;
     if (!wasOpen) parts.dialog.showModal();
     sizeLightboxPreview(parts);
     parts.close.focus({ preventScroll: true });
@@ -1244,15 +1258,32 @@ var LSDS = (() => {
       img.addEventListener("error", onErr);
     });
   }
+  function finishVideoIntro(parts, session) {
+    if (!parts.deferVideo || parts.closing || parts.session !== session) return;
+    parts.deferVideo = false;
+    const item = session.items[session.index];
+    if (!item?.video) return;
+    parts.img.hidden = true;
+    parts.img.style.visibility = "";
+    clearLightboxMediaSize(parts.img);
+    parts.video.hidden = false;
+    parts.video.autoplay = true;
+    parts.video.setAttribute("autoplay", "");
+    sizeLightboxPreview(parts);
+    const play = parts.video.play();
+    if (play && typeof play.catch === "function") play.catch(() => {});
+  }
   async function zoomIn(parts) {
     const session = parts.session;
     if (!session) return;
     if (reducedMotion()) {
+      finishVideoIntro(parts, session);
       parts.anims = fade(parts, 0, 1, FADE_MS);
       return;
     }
     const thumb = parts.img.hidden ? null : thumbFor(session.trigger);
     if (!thumb) {
+      finishVideoIntro(parts, session);
       parts.anims = fade(parts, 0, 1, FADE_MS);
       return;
     }
@@ -1260,12 +1291,13 @@ var LSDS = (() => {
     hideThumb(parts, thumb);
     parts.anims = fadeChrome(parts, 0, 1, ZOOM_MS);
     const loaded = await whenLoaded(parts.img, LOAD_WAIT_MS);
-    if (parts.session !== session) return;
+    if (parts.session !== session || parts.closing) return;
     sizeLightboxPreview(parts);
     parts.img.style.visibility = "";
     const frames = loaded ? flipKeyframes(parts, thumb) : null;
     if (!frames) {
       showThumb(parts);
+      finishVideoIntro(parts, session);
       parts.anims.push(parts.stage.animate({ opacity: [0, 1] }, { duration: FADE_MS, easing: "ease-out" }));
       return;
     }
@@ -1276,7 +1308,10 @@ var LSDS = (() => {
     anim.finished.catch(() => {
     }).finally(() => {
       parts.img.style.transition = prevTransition;
-      if (parts.session === session && !parts.closing) showThumb(parts);
+      if (parts.session === session && !parts.closing) {
+        showThumb(parts);
+        finishVideoIntro(parts, session);
+      }
     });
   }
   function requestClose(parts) {
@@ -1418,10 +1453,10 @@ var LSDS = (() => {
     const token = item.video || "";
     parts.videoToken = token;
     const applyVideoSize = () => {
-      if (parts.session !== session || parts.videoToken !== token || video.hidden) return;
+      if (parts.session !== session || parts.videoToken !== token) return;
       if (video.videoWidth && video.videoHeight) {
         parts.videoSize = { width: video.videoWidth, height: video.videoHeight };
-        sizeLightboxPreview(parts);
+        if (!video.hidden) sizeLightboxPreview(parts);
       }
     };
     video.addEventListener("loadedmetadata", applyVideoSize, { once: true });
@@ -1430,11 +1465,11 @@ var LSDS = (() => {
     if (!posterSrc) return;
     const poster = new Image();
     const applyPoster = () => {
-      if (parts.session !== session || parts.videoToken !== token || video.hidden) return;
+      if (parts.session !== session || parts.videoToken !== token) return;
       if (video.videoWidth && video.videoHeight) return;
       if (poster.naturalWidth && poster.naturalHeight) {
         parts.videoSize = { width: poster.naturalWidth, height: poster.naturalHeight };
-        sizeLightboxPreview(parts);
+        if (!video.hidden) sizeLightboxPreview(parts);
       }
     };
     poster.addEventListener("load", applyPoster, { once: true });

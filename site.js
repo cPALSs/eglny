@@ -2298,11 +2298,29 @@
           if (!cloneBtn) return;
           event.preventDefault();
           event.stopPropagation();
+          // The looping copies are what people actually click. Open the unique
+          // set, but zoom from this visible circle instead of the off-screen original.
           const src = cloneBtn.getAttribute("data-ls-lightbox-src");
-          const original = [
+          const originals = [
             ...track.querySelectorAll('.home-preview-train-item:not([data-clone]) .home-preview-train-card'),
-          ].find((btn) => btn.getAttribute("data-ls-lightbox-src") === src);
-          original?.click();
+          ];
+          const index = originals.findIndex((btn) => btn.getAttribute("data-ls-lightbox-src") === src);
+          const items = originals
+            .map((btn) => {
+              const img = btn.querySelector("img");
+              const full = btn.getAttribute("data-ls-lightbox-src") || "";
+              const shown = img?.currentSrc || img?.getAttribute("src") || "";
+              return {
+                src: full,
+                thumb: shown && shown !== full ? shown : "",
+                video: btn.getAttribute("data-ls-lightbox-video") || "",
+                poster: btn.getAttribute("data-ls-lightbox-poster") || "",
+                alt: btn.getAttribute("data-ls-lightbox-alt") || "",
+                caption: btn.getAttribute("data-ls-lightbox-caption") || "",
+              };
+            })
+            .filter((item) => item.src || item.video);
+          window.LSDS?.openLightbox(items, Math.max(0, index), { trigger: cloneBtn });
         },
         true,
       );

@@ -1069,7 +1069,7 @@ body.ls-nav-open {
   background: none;
   color: inherit;
   font: inherit;
-  cursor: pointer;
+  cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1232,8 +1232,10 @@ body.ls-nav-open {
 }
 
 /* Home build CTAs: stacked ≤479px, equal 2×2 mid, intrinsic flex ≥720px.
-   Desktop wraps stay line-balanced: five across when they fit, otherwise 3 + 2. */
-.home-build-cta:not(.home-sneak-preview) {
+   Desktop wraps stay line-balanced: help-build is five across or 3 + 2;
+   sneak preview is four across or 2 + 2. */
+.home-build-cta:not(.home-sneak-preview),
+.home-sneak-preview {
   container-type: inline-size;
 }
 .home-build-cta .cta-row {
@@ -1301,6 +1303,14 @@ body.ls-nav-open {
   @container (max-width: 49.6rem) {
     .home-build-cta:not(.home-sneak-preview) .cta-row {
       max-width: 34rem;
+    }
+  }
+
+  /* Four sneak-preview buttons need ~713px. Below that, cap the row so the
+     wrap is 2 + 2 instead of 3 + 1. 26rem fits the two long labels, not three. */
+  @container (max-width: 39.6rem) {
+    .home-sneak-preview .cta-row {
+      max-width: 26rem;
     }
   }
 }
