@@ -788,7 +788,16 @@ function fitTorso(pet) {
   const pts = Float32Array.from(torsoPts);
   const yRange = torsoAxisRange(pts, torsoCount, 1, 0.05);
   const xRange = torsoAxisRange(pts, torsoCount, 0, 0.06);
-  const yHi = trimTorsoTop(pts, torsoCount, yRange.hi);
+  let yHi = trimTorsoTop(pts, torsoCount, yRange.hi);
+  // Horns, antlers, crowns, and large ears can sit in a wide top band and
+  // hold the back pose above the rule. Keep the head itself as the contact.
+  const topCap = {
+    "animal-buffalo": 1.34,
+    "animal-jackalope": 1.28,
+    "animal-mouse": 1.26,
+    "animal-yeti": 1.3,
+  }[pet.name];
+  if (topCap) yHi = Math.min(yHi, topCap);
   const xTrim = trimTorsoSides(pts, torsoCount, xRange.lo, xRange.hi, yRange.lo, yHi);
   const box = {
     xLo: xTrim.lo,
