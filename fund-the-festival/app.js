@@ -386,11 +386,11 @@ function registryFundedAmount({ priorityOnly = null } = {}) {
   return gifts.filter((g) => state.enabled[g.id]).reduce((s, g) => s + (g.amount || 0), 0);
 }
 
-/** Catalog $ for registry gifts (skips variable/extra-cash gift). */
+/** Catalog $ still open for registry gifts (skips variable/extra-cash and already-funded gifts). */
 function registryCatalogAmount({ priorityOnly = null } = {}) {
   if (!state.data) return 0;
   return state.data.gifts
-    .filter((g) => g.category === "registry" && !g.draft && !isVariableAmountGift(g))
+    .filter((g) => g.category === "registry" && !g.draft && !isVariableAmountGift(g) && !giftFundedByConfirmed(g))
     .filter((g) => (priorityOnly == null ? true : priorityOnly ? !!g.priority : !g.priority))
     .reduce((s, g) => s + (g.amount || 0), 0);
 }
@@ -561,6 +561,7 @@ function isVariableAmountGift(gift) {
 function isSelectableGift(gift) {
   if (gift.draft) return false;
   if (gift.selectable === false) return false;
+  if (giftFundedByConfirmed(gift)) return false;
   return gift.category !== "secondary" && !isVariableAmountGift(gift);
 }
 
@@ -577,7 +578,8 @@ function isAllocatableEstimateGift(g) {
     !g.variableAmount &&
     !g.requiresBoothSpot &&
     !g.requiresSponsorThreshold &&
-    g.category === "registry"
+    g.category === "registry" &&
+    !giftFundedByConfirmed(g)
   );
 }
 
@@ -594,8 +596,27 @@ function confirmedSponsors(sponsorPayload = state.estimatedSponsors) {
   );
 }
 
+/** Confirmed sponsors whose cash is for one registry gift (e.g. Kids Show), not Core ops. */
+function confirmedGiftSponsors(giftId, sponsorPayload = state.estimatedSponsors) {
+  const gift = state.data?.gifts.find((g) => g.id === giftId);
+  if (!gift || gift.category !== "registry") return [];
+  return confirmedSponsors(sponsorPayload).filter((sp) => sp.giftId === giftId);
+}
+
+function giftFundedByConfirmed(gift) {
+  const total = confirmedGiftSponsors(gift.id).reduce((s, sp) => s + (Number(sp.amount) || 0), 0);
+  return total > 0 && total >= (gift.amount || 0);
+}
+
+function confirmedCoreSponsors(sponsorPayload = state.estimatedSponsors) {
+  return confirmedSponsors(sponsorPayload).filter(
+    (sp) => !confirmedGiftSponsors(sp.giftId, sponsorPayload).includes(sp),
+  );
+}
+
+/** Confirmed cash that counts toward Core ops. */
 function confirmedSponsorTotal(sponsorPayload = state.estimatedSponsors) {
-  return confirmedSponsors(sponsorPayload).reduce((s, sp) => s + (Number(sp.amount) || 0), 0);
+  return confirmedCoreSponsors(sponsorPayload).reduce((s, sp) => s + (Number(sp.amount) || 0), 0);
 }
 
 /** Remaining Core gap after vendors + confirmed cash (not the pinned planning figure alone). */
@@ -691,6 +712,9 @@ function estimatedSponsorTagsHtml(giftId) {
 
 function estimatedSponsorCardClass(giftId) {
   if (!state.showEstimatedSponsors) return "";
+  if (giftFundedByConfirmed({ id: giftId, amount: state.data?.gifts.find((g) => g.id === giftId)?.amount })) {
+    return " gift-card--sponsor-covered";
+  }
   if (estimatedSponsorFullyCovered(giftId)) return " gift-card--sponsor-covered";
   if (estimatedSponsorPartial(giftId)) return " gift-card--sponsor-partial";
   return " gift-card--sponsor-open";
@@ -1275,13 +1299,13 @@ function coreFundingState() {
 
 function estimatedRevenueData() {
   const er = state.data?.scenario?.estimatedRevenue;
-  const confirmed = confirmedSponsors();
+  const confirmed = confirmedCoreSponsors();
   const confirmedTotal = confirmedSponsorTotal();
   const confirmedLines =
     confirmed.length > 0
       ? [
           {
-            label: "Confirmed sponsors",
+            label: "Confirmed sponsors (core ops)",
             amount: confirmedTotal,
             note: confirmed
               .map((sp) => sp.name || "")
@@ -1540,6 +1564,11 @@ function giftCardHtml(gift) {
       </div>
       ${gift.tagline ? `<p class="gift-tagline">${formatMarkdown(gift.tagline)}</p>` : ""}
       ${giftCohortsHtml(gift)}
+      ${
+        giftFundedByConfirmed(gift)
+          ? `<p class="gift-gap-hint">Funded by ${escapeHtml(confirmedGiftSponsors(gift.id).map((sp) => sp.name).join(" · "))}</p>`
+          : ""
+      }
       ${includedByTier ? `<p class="gift-gap-hint">Included with your selected tier</p>` : ""}
       ${estimatedSponsorTagsHtml(gift.id)}
     </article>
