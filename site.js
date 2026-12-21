@@ -1406,9 +1406,10 @@
 
   function sortVendorsDirectory(vendors) {
     return [...(vendors ?? [])].sort((a, b) => {
-      const aHas = vendorHasAvatar(a) ? 0 : 1;
-      const bHas = vendorHasAvatar(b) ? 0 : 1;
-      if (aHas !== bHas) return aHas - bHas;
+      // Offering photos first, then logo only, then the rest; A to Z within each.
+      const rank = (v) => (vendorDirectoryPhotos(v).length ? 0 : vendorHasAvatar(v) ? 1 : 2);
+      const diff = rank(a) - rank(b);
+      if (diff) return diff;
       return String(a?.name ?? "").localeCompare(String(b?.name ?? ""), "en", {
         sensitivity: "base",
       });

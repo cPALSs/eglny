@@ -654,6 +654,10 @@
     "thumb": 144,
     "view": 900
   },
+  "assets/vendors-directory/2027/photos/pinwheels-family/1.jpg": {
+    "thumb": 144,
+    "view": 900
+  },
   "assets/vendors-directory/2027/photos/pop-berry-mer/1.jpg": {
     "thumb": 144,
     "view": 900
@@ -705,9 +709,6 @@
   "assets/vendors-directory/2027/photos/xuan-lee/3.jpeg": {
     "thumb": 101,
     "view": 632
-  },
-  "assets/vendors-directory/2027/pinwheels-family.jpg": {
-    "thumb": 160
   },
   "assets/vendors-directory/2027/tengy-stuff.jpg": {
     "thumb": 160

@@ -269,9 +269,15 @@
           "id": "pinwheels-family",
           "name": "Pinwheels Family",
           "description": "Handmade pinwheels, garden decor, and kids' outdoor toys.",
-          "logo": "/assets/vendors-directory/2027/pinwheels-family.jpg",
+          "logo": null,
           "website": null,
-          "instagram": null
+          "instagram": null,
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/pinwheels-family/1.jpg",
+              "alt": "Pinwheels Family booth with rows of colorful pinwheels and wind spinners"
+            }
+          ]
         },
         {
           "id": "pop-berry-mer",
