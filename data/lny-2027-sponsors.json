@@ -1,26 +1,13 @@
 {
-  "source": "2027 LNY estimated-sponsor projection — starts from 2026 deposit baselines (lny-2026-sponsors.json). Deltas vs 2026: drop Thien Ho / Sac DA; drop VABA + CWS (2026-11-20); add City of Elk Grove $3,000 estimated. Confirmed 2026-11-20: SMUD $2,500 · Sky River $1,500 (cash baseline, not estimate pool). Confirmed UC Davis Health $1,500 Community (2026-11-17). Confirmed Darren Suen $1,500 Community (2026-12-21). Liquid projected pool: close remaining Core gap without painting Core cards, then High Priority (impact order); leftover → Weather partial. Electives not auto-funded by estimate.",
-  "baseline": "lny-2026-sponsors.json",
+  "source": "2027 LNY sponsors for Fund the Festival. Confirmed sponsors are named and count as cash. Everything not yet confirmed is one unnamed total, so the public page and this file never name a business that hasn't committed. Updated 2026-12-21.",
   "sponsors": [
-    { "name": "American Furniture Galleries", "amount": 15000, "giftId": "outdoor_stage" },
-    { "name": "Duc Huong", "amount": 15000 },
-    { "name": "Fire Wings", "amount": 3000 },
-    { "name": "Metro by T-Mobile", "amount": 3000 },
-    { "name": "Verizon", "amount": 3000 },
-    { "name": "Xfinity", "amount": 3000 },
-    { "name": "City of Elk Grove", "amount": 3000 },
-    { "name": "AABC / Chason / Hook & Reel", "amount": 2000 },
-    { "name": "Hydro City", "amount": 2000 },
-    { "name": "Parkwest Casino Lotus", "amount": 2000 },
-    { "name": "SF Supermarket", "amount": 2000 },
-    { "name": "SMUD", "amount": 2500, "status": "confirmed", "tier": "Silver" },
+    { "name": "American Furniture Galleries", "amount": 15000, "status": "confirmed" },
     { "name": "Golden 1 Credit Union", "amount": 3500, "status": "confirmed", "giftId": "children_show", "tier": "Kids Show Presenter" },
-    { "name": "Anthem", "amount": 1500 },
-    { "name": "Rod Brewer", "amount": 1500 },
-    { "name": "Journey to the Dumpling", "amount": 1500 },
-    { "name": "Pat Hume", "amount": 1500 },
+    { "name": "City of Elk Grove", "amount": 3000, "status": "confirmed" },
+    { "name": "SMUD", "amount": 2500, "status": "confirmed", "tier": "Silver" },
     { "name": "Darren Suen", "amount": 1500, "status": "confirmed", "tier": "Community" },
     { "name": "Sky River", "amount": 1500, "status": "confirmed", "tier": "Community" },
-    { "name": "UC Davis Health", "amount": 1500, "status": "confirmed", "tier": "Community" }
+    { "name": "UC Davis Health", "amount": 1500, "status": "confirmed", "tier": "Community" },
+    { "amount": 41000, "status": "estimated" }
   ]
 }

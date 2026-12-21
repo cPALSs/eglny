@@ -3,11 +3,11 @@
     "name": "Elk Grove Lunar New Year T\u1ebft",
     "venue": "Elk Grove Park, California",
     "dates": "Feb 13\u201314, 2027 \u00b7 11 AM\u20137 PM",
-    "mvpCap": 62450,
-    "coreSponsorGap": 16354,
-    "vendorRev100": 24875,
-    "registryFull": 200250,
-    "vendorSlots": 90,
+    "mvpCap": 71150,
+    "coreSponsorGap": 29629,
+    "vendorRev100": 21300,
+    "registryFull": 206150,
+    "vendorSlots": 72,
     "attendance": 6000
   },
   "scenario": {
@@ -15,23 +15,23 @@
     "label": "Planning baseline",
     "fillRate": 1.0,
     "attendance": 6000,
-    "mvpCap": 62450,
-    "vendorRevenue": 46096,
-    "headroomOrGap": 16354,
-    "vendorSlots": 90,
+    "mvpCap": 71150,
+    "vendorRevenue": 41521,
+    "headroomOrGap": 29629,
+    "vendorSlots": 72,
     "estimatedRevenue": {
-      "total": 46096,
-      "summary": "90 paid booths \u00b7 6,000 attendance \u00b7 100% fill",
+      "total": 41521,
+      "summary": "72 booths booked or expected \u00b7 6,000 attendance",
       "lines": [
         {
           "label": "Vendor booth fees (est.)",
-          "amount": 24875,
-          "note": "90 paid booths \u00b7 15 open cooking \u00d7 $750 \u00b7 5 drinks \u00d7 $500 \u00b7 21 snacks + 29 merchant/craft/paid \u00d7 $150 \u00b7 5 corporate \u00d7 $500 \u00b7 15 nonprofit \u00d7 $75"
+          "amount": 21300,
+          "note": "14 cooking booths and food trucks \u00b7 7 drinks \u00b7 11 snacks and sealed treats \u00b7 20 merchants, crafts, and activities \u00b7 6 open merchant or snack spots \u00b7 2 corporate \u00b7 5 nonprofit \u00b7 7 student booths"
         },
         {
           "label": "Parking (est.)",
-          "amount": 16000,
-          "note": "About 1,000 cars a day (6,000 guests, about 3 per car, over 2 days) \u00d7 $10 a day, minus about 20% for parking staff \u00b7 1,098 paid spaces"
+          "amount": 15000,
+          "note": "Presale passes at $5, plus $10 at the gate"
         },
         {
           "label": "Carnival share (est.)",
@@ -45,11 +45,11 @@
     {
       "id": "festival_foundation",
       "name": "Festival Foundation",
-      "amount": 8300,
+      "amount": 8100,
       "category": "core",
       "sortOrder": 0,
-      "tagline": "Opens the insured public festival \u2014 insurance, park permit, on-site coordination, and festival ops.",
-      "description": "Opens the insured public festival \u2014 insurance, park permit, on-site coordination, and festival ops.",
+      "tagline": "Opens the insured public festival \u2014 insurance, park partnership, permits, and festival ops.",
+      "description": "Opens the insured public festival \u2014 insurance, park partnership, permits, and festival ops.",
       "benefits": [
         "Foundation sponsor recognition on website + email"
       ],
@@ -59,107 +59,99 @@
           "amount": 3700
         },
         {
-          "label": "CSD permit + service + TFF coordinator",
-          "amount": 1500
-        },
-        {
-          "label": "Organic digital marketing",
+          "label": "Cosumnes CSD partnership donation",
           "amount": 1000
         },
         {
-          "label": "Finance admin + ops coordination",
-          "amount": 2100
+          "label": "Fire special events permit",
+          "amount": 1050
+        },
+        {
+          "label": "County health permit for food booths",
+          "amount": 850
+        },
+        {
+          "label": "Crowd manager training",
+          "amount": 150
+        },
+        {
+          "label": "Social media ads",
+          "amount": 1000
+        },
+        {
+          "label": "Online tools, waivers, and printing",
+          "amount": 350
         }
       ]
     },
     {
       "id": "logistics_core",
       "name": "Logistics Core",
-      "amount": 3600,
+      "amount": 2800,
       "category": "core",
       "sortOrder": 3,
-      "tagline": "Moves the festival on the ground \u2014 ops tent, golf carts, haul, signage, and volunteer meals.",
-      "description": "Moves the festival on the ground \u2014 ops tent, golf carts, haul, signage, and volunteer meals.",
+      "tagline": "Moves the festival on the ground \u2014 golf carts, street signs, and volunteer meals.",
+      "description": "Moves the festival on the ground \u2014 golf carts, street signs, and volunteer meals.",
       "benefits": [
         "Logistics Core sponsor recognition on website + email"
       ],
       "lineItems": [
         {
-          "label": "Festival ops tent",
-          "amount": 1200
+          "label": "Golf carts",
+          "amount": 800
         },
         {
-          "label": "Golf carts, transport, and signage",
-          "amount": 2000
+          "label": "City street signs",
+          "amount": 300
         },
         {
-          "label": "Volunteer food",
-          "amount": 400
+          "label": "Volunteer meals",
+          "amount": 1700
         }
       ]
     },
     {
       "id": "outdoor_stage",
       "name": "Main Stage",
-      "amount": 15600,
+      "amount": 28100,
       "category": "core",
       "sortOrder": 4,
-      "tagline": "Covered singing house for small sets and lion dances; large dance crews on mats out front \u2014 one audience, one PA.",
-      "description": "Covered singing house for small sets and lion dances; large dance crews on mats out front \u2014 one audience, one PA.",
+      "tagline": "Covered concert stage with sound, lights, and crew, a shaded audience tent, power, and lion dances.",
+      "description": "Covered concert stage with sound, lights, and crew, a shaded audience tent, power, and lion dances.",
       "benefits": [
         "Main stage sponsor recognition on website + digital sponsor slide"
       ],
       "lineItems": [
         {
-          "label": "Weekend PA + sound engineer",
-          "amount": 4500
+          "label": "Stage, roof, sound, lights, crew, and ADA ramp",
+          "amount": 15800
         },
         {
-          "label": "Site generators + diesel",
-          "amount": 2000
+          "label": "Audience tent (40\u2032 \u00d7 60\u2032)",
+          "amount": 3950
         },
         {
-          "label": "Rigging + power distribution (stage)",
-          "amount": 600
-        },
-        {
-          "label": "Narrow riser under the tent \u2014 singers and small sets (~5 dancers)",
-          "amount": 1200
-        },
-        {
-          "label": "ADA ramp + delivery for the low riser",
-          "amount": 500
-        },
-        {
-          "label": "Smaller frame tent + weights \u2014 singers, small sets, PA cover (rain day still cancels)",
-          "amount": 2000
-        },
-        {
-          "label": "Changing-room trailer(s) \u2014 performers",
+          "label": "Changing-room trailer \u2014 performers",
           "amount": 2500
         },
         {
-          "label": "Lion dances (Sat + Sun)",
-          "amount": 700
+          "label": "Site generators, light towers, and fuel",
+          "amount": 3350
         },
         {
-          "label": "Stage lights",
-          "amount": 800
-        },
-        {
-          "label": "Rubber dance mats on the lot \u2014 large crews",
-          "amount": 800
+          "label": "Lion dances",
+          "amount": 2500
         }
       ]
     },
     {
       "id": "partnership_operations",
       "name": "Partnership Operations",
-      "amount": 8700,
+      "amount": 2700,
       "category": "core",
       "sortOrder": 6,
-      "tagline": "Recognition plaques, banners, thank-you gifts, and partnership care that keep sponsors close year to year.",
-      "description": "Recognition plaques, banners, thank-you gifts, and partnership care that keep sponsors close year to year.",
+      "tagline": "Recognition plaques, the stage banner, and partnership care that keep sponsors close year to year.",
+      "description": "Recognition plaques, the stage banner, and partnership care that keep sponsors close year to year.",
       "benefits": [
         "Partnership Operations sponsor recognition on website + email"
       ],
@@ -170,79 +162,71 @@
         },
         {
           "label": "Main stage banner printing",
-          "amount": 2000
+          "amount": 1050
         },
         {
-          "label": "Sponsor gratitude gifts",
-          "amount": 850
-        },
-        {
-          "label": "Business development services",
-          "amount": 4300
+          "label": "Community partner events",
+          "amount": 100
         }
       ]
     },
     {
       "id": "safe_festival",
       "name": "Security Core",
-      "amount": 18000,
+      "amount": 20500,
       "category": "core",
       "sortOrder": 1,
-      "tagline": "Private security plus City Extra Duty police and Public Works \u2014 crowd safety, traffic posts, and overnight coverage.",
-      "description": "Private security plus City Extra Duty police and Public Works \u2014 crowd safety, traffic posts, and overnight coverage.",
+      "tagline": "Private security, Elk Grove Police extra duty officers, and parking and traffic control.",
+      "description": "Private security, Elk Grove Police extra duty officers, and parking and traffic control.",
       "benefits": [
         "Security Core sponsor recognition on website + email"
       ],
       "lineItems": [
         {
-          "label": "Private security \u2014 festival grounds (peak)",
-          "amount": 2800
+          "label": "Elk Grove Police \u2014 extra duty officers",
+          "amount": 8200
         },
         {
-          "label": "Private security \u2014 traffic / parking direction",
-          "amount": 1000
+          "label": "Private security",
+          "amount": 4300
         },
         {
-          "label": "Private security \u2014 overnight (Sat\u2192Sun site / stage)",
-          "amount": 1000
-        },
-        {
-          "label": "Police + Public Works support",
-          "amount": 13200
+          "label": "Parking and traffic control",
+          "amount": 8000
         }
       ]
     },
     {
       "id": "festival_amenities",
       "name": "Sanitation / Amenities",
-      "amount": 8250,
+      "amount": 8950,
       "category": "core",
       "sortOrder": 2,
-      "tagline": "Weekend restrooms and hand-wash, waste carts, cleaning supplies, and staff tables and chairs.",
-      "description": "Weekend restrooms and hand-wash, waste carts, cleaning supplies, and staff tables and chairs.",
+      "tagline": "Weekend restrooms and hand-wash, waste carts, supplies, and tables and chairs.",
+      "description": "Weekend restrooms and hand-wash, waste carts, supplies, and tables and chairs.",
       "benefits": [
         "Sanitation / Amenities sponsor recognition on website + email"
       ],
       "lineItems": [
         {
           "label": "Restrooms / hand-wash stations",
-          "amount": 3000
-        },
-        {
-          "label": "Hired porters + trash haul (heavy/gross waste)",
-          "amount": 1000
+          "amount": 4650
         },
         {
           "label": "Trash / recycling / organics carts",
           "amount": 2250
         },
         {
-          "label": "Cleaning and safety supplies",
-          "amount": 1600
+          "label": "Porter \u2014 trash and restroom upkeep",
+          "amount": 450
         },
         {
           "label": "Tables and chairs",
-          "amount": 400
+          "amount": 1300
+        },
+        {
+          "label": "Radios, badges, and trash supplies",
+          "amount": 300
         }
       ]
     },
@@ -317,7 +301,7 @@
       "id": "decor",
       "name": "Decor",
       "emoji": "\ud83c\udfee",
-      "amount": 4800,
+      "amount": 2000,
       "category": "registry",
       "priority": true,
       "cohorts": [
@@ -334,16 +318,12 @@
       ],
       "lineItems": [
         {
-          "label": "Lanterns + pole decor materials",
-          "amount": 2500
+          "label": "Photo booth decor",
+          "amount": 450
         },
         {
-          "label": "Stage flowers + site accents",
-          "amount": 1500
-        },
-        {
-          "label": "Decor crew meals (install days)",
-          "amount": 800
+          "label": "Lanterns, stage flowers, and site accents",
+          "amount": 1550
         }
       ],
       "chapterDays": "saturday"
