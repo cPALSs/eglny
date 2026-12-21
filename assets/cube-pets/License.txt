@@ -1,9 +1,9 @@
 	
 
-	Cube Pets (2.0)
+	Cube Pets (3.0)
 
 	Created/distributed by Kenney (www.kenney.nl)
-	Creation date: 26-03-2026 11:16
+	Creation date: 21-12-2026 13:42
 	
 			------------------------------
 

@@ -3,35 +3,56 @@ import { GLTFLoader } from "/vendor/three/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "/vendor/three/utils/SkeletonUtils.js";
 
 const PETS = [
+  "animal-axolotl",
   "animal-beaver",
   "animal-bee",
+  "animal-beetle",
+  "animal-buffalo",
   "animal-bunny",
   "animal-cat",
   "animal-caterpillar",
   "animal-chick",
   "animal-cow",
   "animal-crab",
+  "animal-crystal-golem",
   "animal-deer",
   "animal-dog",
+  "animal-donkey",
+  "animal-dragon",
+  "animal-eagle",
   "animal-elephant",
   "animal-fish",
   "animal-fox",
   "animal-giraffe",
+  "animal-goat",
+  "animal-hamster",
   "animal-hog",
+  "animal-hyena",
+  "animal-jackalope",
   "animal-koala",
   "animal-lion",
+  "animal-mallard",
   "animal-monkey",
+  "animal-mouse",
   "animal-panda",
   "animal-parrot",
   "animal-penguin",
   "animal-pig",
+  "animal-platypus",
   "animal-polar",
+  "animal-raccoon",
+  "animal-skunk",
+  "animal-squirrel",
+  "animal-tapir",
   "animal-tiger",
+  "animal-unicorn",
+  "animal-yeti",
+  "animal-zebra",
 ];
 
 export const CUBE_PET_NAMES = PETS;
 
-const BAG_KEY = "eglny-cube-pet-bag";
+const BAG_KEY = "eglny-cube-pet-bag-v3";
 const loader = new GLTFLoader();
 const modelCache = new Map();
 let bag = [];
@@ -293,7 +314,7 @@ function startFlourish(pet, half) {
   pet.flourishT = 0;
   pet.flourishDur = pet.flourish === "leap" ? 0.62 : 1.15;
   pet.rollDir = rollDir || 1;
-  setAction(pet, pet.flourish === "leap" ? "gesture-positive" : "dance");
+  setAction(pet, pet.flourish === "leap" ? "positive" : "dance");
 }
 
 function stepFlourish(pet, dt, half) {
@@ -349,7 +370,7 @@ export async function buildCubePet(name, pose = null) {
     if (!obj.isMesh) return;
     if (obj.name === "body") bodyMesh = obj;
     if (obj.name.startsWith("leg")) legs.push(obj);
-    if (obj.name !== "body" && !obj.name.startsWith("leg") && !obj.name.startsWith("wing") && obj.name !== "tail") {
+    if (obj.name !== "body" && !obj.name.startsWith("leg") && !obj.name.includes("wing") && obj.name !== "tail") {
       headMeshes.push(obj);
     }
   });
@@ -360,7 +381,7 @@ export async function buildCubePet(name, pose = null) {
     run: mixer.clipAction(clip(gltf, "run")),
     eat: mixer.clipAction(clip(gltf, "eat")),
     dance: mixer.clipAction(clip(gltf, "dance")),
-    "gesture-positive": mixer.clipAction(clip(gltf, "gesture-positive")),
+    positive: mixer.clipAction(clip(gltf, "positive")),
   };
   Object.values(actions).forEach((action) => {
     action.enabled = true;
@@ -767,9 +788,7 @@ function fitTorso(pet) {
   const pts = Float32Array.from(torsoPts);
   const yRange = torsoAxisRange(pts, torsoCount, 1, 0.05);
   const xRange = torsoAxisRange(pts, torsoCount, 0, 0.06);
-  let yHi = trimTorsoTop(pts, torsoCount, yRange.hi);
-  // The pig head cap sits a little above the snout on the back pose.
-  if (pet.name === "animal-pig") yHi = Math.min(yHi, 1.228);
+  const yHi = trimTorsoTop(pts, torsoCount, yRange.hi);
   const xTrim = trimTorsoSides(pts, torsoCount, xRange.lo, xRange.hi, yRange.lo, yHi);
   const box = {
     xLo: xTrim.lo,
