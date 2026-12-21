@@ -73,6 +73,14 @@
           ]
         },
         {
+          "id": "chiame",
+          "name": "CHIAME",
+          "description": "Jade and stone jewelry.",
+          "logo": null,
+          "website": null,
+          "instagram": null
+        },
+        {
           "id": "em-be-books",
           "name": "em bé books",
           "description": "Children's books and gifts — Vietnamese and bilingual titles.",
