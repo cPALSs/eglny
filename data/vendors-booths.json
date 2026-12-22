@@ -392,9 +392,23 @@
     "bullets": [
       "**Morning of:** you sign a pad condition sheet and note any problems already there.",
       "**After:** we walk the pads with Cosumnes CSD, photograph issues, and compare them to the morning sheets.",
-      "**If something’s wrong:** only the related deposit is held, and that deposit is the most you can lose. You’re never billed beyond it.",
+      "**If something’s wrong:** we hold the related deposit first, and keep part or all of it if cleanup or repair is needed. Deposits are not a liability cap.",
       "**First time:** a warning, noted in your vendor record. Repeat problems can affect future applications.",
       "**Before you leave:** take a short phone video of your empty pad that says your business name, date, and time."
+    ]
+  },
+  "agreement": {
+    "id": "agreement",
+    "title": "What you agree to when you apply",
+    "version": "December 22, 2026",
+    "intro": "These are the vendor booth terms, **version December 22, 2026**. Your Eventeny application names this version. If we change a term after you’ve agreed, we’ll email you.",
+    "bullets": [
+      "**Conduct:** follow festival staff and security directions, keep fire lanes clear, and leave your space clean.",
+      "**Missed the pay-by date?** You forfeit the $25 application deposit and we offer your booth to the next vendor on the waitlist. In Round 1, you stay on the Round 2 waitlist.",
+      "**If a charge doesn’t go through,** we’ll email you. Your booth isn’t fully confirmed until the amounts due for your booth type are paid.",
+      "**County food rules:** food booths must follow Sacramento County Environmental Management Department rules for their booth type.",
+      "**Corporate and marketing booths** are for brand activation, not general retail or paid guest activities. Those go under Merchant / craft.",
+      "**Deposits are not a liability cap.** See Getting your deposits back."
     ]
   },
   "hours": {

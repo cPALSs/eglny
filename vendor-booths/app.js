@@ -715,6 +715,10 @@
         `<p>${prose(d.intro)}</p><p class="booth-sub">What can hold a deposit</p>${renderFacts(d.holds)}${bulletList(d.bullets)}`,
       ];
     },
+    agreement(page) {
+      const g = page.agreement ?? {};
+      return [g.id ?? "agreement", g.title, `<p>${prose(g.intro)}</p>${bulletList(g.bullets)}`];
+    },
     hours(page) {
       const h = page.hours ?? {};
       return [h.id ?? "hours", h.title, `${renderFacts(h.schedule)}${bulletList(h.bullets)}`];
@@ -758,6 +762,7 @@
     if (state.stage === "apply" && t.food && t.round1Lock) keys.push("criteria");
     if (t.boothFee > 0) keys.push("cancellations");
     if (t.trash) keys.push("depositRefunds");
+    keys.push("agreement");
     keys.push("hours");
     return keys;
   }
@@ -877,7 +882,7 @@
     if (state.view === "all") {
       const details = renderDetails(
         page,
-        ["insurance", "setup", "selection", "criteria", "cancellations", "depositRefunds", "hours"],
+        ["insurance", "setup", "selection", "criteria", "cancellations", "depositRefunds", "agreement", "hours"],
         true,
       );
       return {
