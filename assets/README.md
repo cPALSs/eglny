@@ -27,7 +27,7 @@ Cached Instagram profile pictures (legacy EGLNY copies). Canonical roster + avat
 
 ## Social share image
 
-`og-default.jpg` (1200×630) is the Open Graph / Twitter card for eglny.com. Current art is the 2027 Golden Goat graphic. After replacing this file, run the festival SEO build so `?v=` cache-busts Facebook/Slack scrapers.
+`og-default.jpg` (1200×630) is the Open Graph / Twitter card for eglny.com. Current art is a 1200×630 screenshot of the desktop home hero (without the nav). After replacing this file, run the festival SEO build so `?v=` cache-busts Facebook/Slack scrapers.
 
 ## Hero (`hero/`)
 
