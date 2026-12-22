@@ -711,6 +711,23 @@
     };
   }
 
+  /** Two-line hours beside the hero date: "11 AM" / "7 PM". */
+  function heroHoursLines(timePrimary) {
+    const match = String(timePrimary || "")
+      .trim()
+      .match(/^(.+?)\s*[–-]\s*(.+)$/);
+    if (!match) return null;
+    return [match[1], match[2]];
+  }
+
+  function renderHeroWhen(dates) {
+    const hours = heroHoursLines(dates.timePrimary);
+    const hoursHtml = hours
+      ? `<span class="festival-hero-facts-hours"><span>${escapeHtml(hours[0])}</span><span>${escapeHtml(hours[1])}</span></span>`
+      : "";
+    return `<p class="festival-hero-facts-when"><span class="festival-hero-facts-date">${escapeHtml(dates.datePrimary)}</span>${hoursHtml}</p>`;
+  }
+
   /* Text-free hero art: tight 6:7 crop for phones, 16:10 crop from 720px up. */
   const HERO_GOLDEN_GOAT_TALL_SRC = "/assets/hero/golden-goat-tall.jpg";
   const HERO_GOLDEN_GOAT_TALL_SRCSET =
@@ -770,6 +787,7 @@
       String(s)
         .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
         .replace(/Elk Grove/g, "Elk\u00A0Grove");
+    const visit = renderHomeTileLinks(site.homeVisit?.links);
 
     return `
       <section class="festival-hero" aria-label="Festival highlight">
@@ -792,10 +810,11 @@
         </div>
         <div class="festival-hero-inner">
           <div class="festival-hero-facts" role="group" aria-label="Event details">
-            <p>${escapeHtml(dates.datePrimary)}</p>
+            ${renderHeroWhen(dates)}
             <p>${escapeHtml(keepElkGrove(String(venue)))}</p>
             <p>Free Admission</p>
           </div>
+          ${visit ? `<div class="festival-hero-visit">${visit}</div>` : ""}
         </div>
       </section>
     `;
@@ -2330,9 +2349,12 @@
     const eyebrow = tile.eyebrow
       ? `<p class="home-tile-eyebrow"${homeRevealAttrs(i++)}>${escapeHtml(tile.eyebrow)}</p>`
       : "";
-    const title = `<h2 class="home-tile-title" id="home-tile-${escapeHtml(tile.id)}-title"${homeRevealAttrs(i++)}>${escapeHtml(tile.headline ?? "")}</h2>`;
+    const title = tile.headline
+      ? `<h2 class="home-tile-title" id="home-tile-${escapeHtml(tile.id)}-title"${homeRevealAttrs(i++)}>${escapeHtml(tile.headline)}</h2>`
+      : "";
     const lead = tile.lead ? `<p class="home-tile-lead"${homeRevealAttrs(i++)}>${escapeHtml(tile.lead)}</p>` : "";
     const links = renderHomeTileLinks(tile.links, i);
+    if (!eyebrow && !title && !lead && !links) return "";
     return `<div class="home-tile-copy">${eyebrow}${title}${lead}${links}</div>`;
   }
 
@@ -2345,29 +2367,27 @@
     return raw.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? raw;
   }
 
-  function collectHomeActivityCards(site) {
-    const summaries = new Map((site?.activities?.programs ?? []).map((program) => [program.id, program]));
-    const seen = new Set();
-    const cards = [];
-    const add = (item) => {
-      if (!item?.id || seen.has(item.id) || !item.flier?.src || !item.ctaHref) return;
-      seen.add(item.id);
-      const program = summaries.get(item.id);
-      const src = homeAssetSrc(item.flier.src);
-      cards.push({
-        image: { src, alt: item.flier.alt || item.title },
-        lightbox: { group: "home-activity-cards", caption: item.title },
-        title: item.title,
-        body: program?.summary || firstSentence(item.body),
-        link: { label: item.ctaLabel || "Sign up", href: item.ctaHref },
+  function collectHomeHighlightCards(items, group) {
+    return (items ?? [])
+      .filter((item) => item?.title)
+      .map((item) => {
+        const src = item.image?.src || item.photo || item.src;
+        return {
+          image: src
+            ? {
+                src: homeAssetSrc(src),
+                alt: item.image?.alt || item.photoAlt || item.alt || item.title,
+                fit: item.image?.fit || item.photoFit,
+                full: Boolean(item.image?.full || item.photoFull),
+              }
+            : null,
+          lightbox: src ? { group, caption: item.title } : null,
+          eyebrow: item.eyebrow,
+          title: item.title,
+          body: item.body,
+          link: item.href ? { label: item.linkLabel || "Learn more", href: item.href } : null,
+        };
       });
-    };
-    for (const program of site?.activitySignups?.programs ?? []) {
-      add(program);
-      (program.subsections ?? []).forEach(add);
-    }
-    (site?.activities?.programs ?? []).forEach(add);
-    return cards;
   }
 
   function collectHomeVendorCards(vendorsDirectory) {
@@ -2382,7 +2402,15 @@
     return (lineup?.acts ?? [])
       .filter((act) => act?.name)
       .map((act) => ({
-        image: act.photo ? { src: homeAssetSrc(act.photo), alt: act.photoAlt || act.name } : null,
+        image: act.photo
+          ? {
+              src: homeAssetSrc(act.photo),
+              alt: act.photoAlt || act.name,
+              fit: act.photoFit,
+              full: /\/lion-dance\//.test(act.photo),
+            }
+          : null,
+        lightbox: act.photo ? { group: "home-culture-cards", caption: act.name } : null,
         eyebrow: [act.day, act.time, act.stage].filter(Boolean).join(" · "),
         title: act.name,
         body: act.blurb,
@@ -2393,10 +2421,12 @@
   function renderHomeHighlightCard(card, index) {
     let media = "";
     if (card.image?.src) {
-      const img = `<img src="${escapeHtml(thumbSrc(card.image.src))}"${responsiveImgAttrs(
+      const imgSrc = card.image.full ? card.image.src : thumbSrc(card.image.src);
+      const fit = card.image.fit === "contain" ? ' class="home-highlight-img--contain"' : "";
+      const img = `<img src="${escapeHtml(imgSrc)}"${card.image.full ? "" : responsiveImgAttrs(
         card.image.src,
         "(min-width: 720px) 20rem, 76vw",
-      )} data-full-src="${escapeHtml(card.image.src)}" alt="${card.lightbox ? "" : escapeHtml(card.image.alt || "")}" width="640" height="800" loading="lazy" decoding="async" />`;
+      )}${fit} data-full-src="${escapeHtml(card.image.src)}" alt="${card.lightbox ? "" : escapeHtml(card.image.alt || "")}" width="640" height="800" loading="lazy" decoding="async" />`;
       media = card.lightbox
         ? `<button type="button" class="home-highlight-media" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
             card.image.src,
@@ -2462,24 +2492,123 @@
           </div>`;
   }
 
-  /** Image pinned under the sticky nav while short lines take turns over it. */
-  function renderHomePinned(tile, lineup) {
-    const lines = (lineup?.highlights?.length ? lineup.highlights : tile.lines ?? []).filter(Boolean);
-    const media = renderHomePicture(tile.image, { className: "home-tile-media home-pinned-media" });
-    if (!media && !lines.length) return "";
-    const last = lines.length - 1;
-    const items = lines
+  function renderHomeLionPair(alt) {
+    const src = homeAssetSrc("/assets/home/right-facing-lion.svg");
+    const greenSrc = homeAssetSrc("/assets/home/right-facing-lion-green.svg");
+    return `<div class="home-tile-media home-pinned-media home-pinned-lions" role="img" aria-label="${escapeHtml(alt)}">
+                <div class="home-pinned-lion-slot home-pinned-lion-slot--left">
+                  <img class="home-pinned-lion home-pinned-lion--left" src="${escapeHtml(src)}" alt="" />
+                </div>
+                <div class="home-pinned-lion-slot home-pinned-lion-slot--right">
+                  <img class="home-pinned-lion home-pinned-lion--right" src="${escapeHtml(greenSrc)}" alt="" />
+                </div>
+              </div>`;
+  }
+
+  function karaokeNote(kind) {
+    if (kind === "pair") {
+      return `<svg viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" d="M14 4.2v16.1a5.2 5.2 0 1 1-2.2-4.2V8.1L28 4.8v13.4a5.2 5.2 0 1 1-2.2-4.2V7.4L14 10.2V4.2Z"/></svg>`;
+    }
+    return `<svg viewBox="0 0 22 32" aria-hidden="true"><path fill="currentColor" d="M9.2 3.4v17.2a5.4 5.4 0 1 1-2.3-4.4V7.2c3.8-.4 7.4-1.8 9.6-4.1v4.2c-2.2 1.8-5 3-7.3 3.5V3.4Z"/></svg>`;
+  }
+
+  function renderHomeKaraoke(alt) {
+    const lionSrc = homeAssetSrc("/assets/home/standing-lion.svg");
+    const micSrc = homeAssetSrc("/assets/home/microphone-stand.svg");
+    const notes = [
+      ["pair", "gold", "n1"],
+      ["single", "cream", "n2"],
+      ["single", "coral", "n3"],
+      ["pair", "amber", "n4"],
+      ["single", "gold", "n5"],
+      ["pair", "cream", "n6"],
+      ["single", "amber", "n7"],
+    ]
       .map(
-        (line, i) =>
-          `<li class="home-pinned-line${i === last ? " home-pinned-line--last" : ""}" style="--i:${i}">${escapeHtml(line)}</li>`,
+        ([kind, color, slot]) =>
+          `<span class="home-pinned-karaoke-note home-pinned-karaoke-note--${slot} home-pinned-karaoke-note--${color}">${karaokeNote(kind)}</span>`,
       )
       .join("");
+    return `<div class="home-tile-media home-pinned-media home-pinned-karaoke" role="img" aria-label="${escapeHtml(alt)}">
+                <div class="home-pinned-karaoke-pair">
+                  ${notes}
+                  <img class="home-pinned-karaoke-mic" src="${escapeHtml(micSrc)}" alt="" />
+                  <img class="home-pinned-karaoke-lion" src="${escapeHtml(lionSrc)}" alt="" />
+                </div>
+              </div>`;
+  }
+
+  /** Full-page pinned slides: each slide brings its own photo, section name and title on top. */
+  function renderHomePinned(tile, lineup) {
+    const slides = Array.isArray(tile.slides)
+      ? tile.slides.filter((slide) => slide?.name)
+      : (lineup?.acts ?? []).filter((act) => act?.name);
+    if (!slides.length && tile.image) {
+      slides.push({ name: tile.headline || "", image: tile.image, photo: tile.image.mobile, photoAlt: tile.image.alt });
+    }
+    if (!slides.length) return "";
+    const kicker = tile.headline || tile.eyebrow || "Culture";
+    const items = slides
+      .map((act, i) => {
+        const image = act.image?.mobile || act.image?.desktop
+          ? act.image
+          : act.photo
+            ? { mobile: act.photo, desktop: act.photo, alt: act.photoAlt || act.name }
+            : tile.image;
+        const media =
+          act.art === "lion-pair"
+            ? renderHomeLionPair(act.photoAlt || act.image?.alt || act.name)
+            : act.art === "karaoke"
+              ? renderHomeKaraoke(act.photoAlt || act.image?.alt || act.name)
+              : image
+                ? renderHomePicture(image, { className: "home-tile-media home-pinned-media" })
+                : "";
+        return `
+              <figure class="home-pinned-slide" style="--i:${i}">
+                <div class="home-pinned-slide-inner">
+                  ${media}
+                  <figcaption class="home-pinned-caption">
+                    <p class="home-pinned-kicker">${escapeHtml(kicker)}</p>
+                    ${act.nameLead ? `<p class="home-pinned-name-lead">${escapeHtml(act.nameLead)}</p>` : ""}
+                    <p class="home-pinned-name">${escapeHtml(act.name)}</p>
+                    ${act.nameSub ? `<p class="home-pinned-name-sub">${escapeHtml(act.nameSub)}</p>` : ""}
+                    ${
+                      act.cta
+                        ? ""
+                        : (act.captionDetails ?? (act.captionDetail ? [act.captionDetail] : []))
+                            .map((detail) => `<p class="home-pinned-detail">${escapeHtml(detail)}</p>`)
+                            .join("")
+                    }
+                  </figcaption>
+                  ${
+                    act.cta && act.href && act.linkLabel
+                      ? `<div class="home-pinned-cta">${
+                          Array.isArray(act.brackets) && act.brackets.length
+                            ? `<div class="home-pinned-brackets">${act.brackets
+                                .map(
+                                  (bracket) => `<div class="home-pinned-bracket">
+                              <p class="home-pinned-bracket-title">${escapeHtml(bracket.title)}</p>
+                              <p class="home-pinned-bracket-ages">${escapeHtml(bracket.ages)}</p>
+                            </div>`
+                                )
+                                .join("")}</div>`
+                            : ""
+                        }${
+                          act.ctaDetail ? `<p class="home-pinned-cta-detail">${escapeHtml(act.ctaDetail)}</p>` : ""
+                        }<a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(act.href)}"${
+                          /^https?:/i.test(act.href) ? ' target="_blank" rel="noopener"' : ""
+                        }>${escapeHtml(act.linkLabel)}</a></div>`
+                      : ""
+                  }
+                </div>
+              </figure>`;
+      })
+      .join("");
     return `
-          <div class="home-pinned" style="--pinned-steps:${Math.max(lines.length, 1)}">
+          <div class="home-pinned" style="--pinned-steps:${slides.length}">
             <div class="home-pinned-stage">
-              ${media}
-              <div class="home-pinned-shade" aria-hidden="true"></div>
-              ${items ? `<ol class="home-pinned-lines">${items}</ol>` : ""}
+              <div class="home-pinned-track">${items}
+              </div>
             </div>
           </div>`;
   }
@@ -2540,7 +2669,7 @@
     if (tile.lineup) {
       body += renderHomeHighlights({
         id: `home-${tile.id}-acts`,
-        label: "Lineup",
+        label: "Culture",
         cards: collectHomeLineupCards(ctx.lineup),
       });
     }
@@ -2551,19 +2680,19 @@
         label: "Vendor photos",
         cards: collectHomeVendorCards(ctx.vendorsDirectory),
       });
-    } else if (tile.cards === "activities") {
+    } else if (Array.isArray(tile.highlights)) {
       body += renderHomeHighlights({
         id: `home-${tile.id}-cards`,
-        label: "Activities to sign up for",
-        cards: collectHomeActivityCards(ctx.site),
+        label: tile.eyebrow || "Highlights",
+        cards: collectHomeHighlightCards(tile.highlights, `home-${tile.id}-cards`),
       });
     }
     const id = escapeHtml(tile.id);
     return `
         <section class="content-section home-tile home-tile--${tone} home-scene-${scene}" id="${id}"${homeToneAttrs(
           tone,
-        )} aria-labelledby="home-tile-${id}-title">
-          ${renderHomeTileCopy(tile)}
+        )} ${scene === "pinned" ? `aria-label="${escapeHtml(tile.headline || "Culture")}"` : `aria-labelledby="home-tile-${id}-title"`}>
+          ${scene === "pinned" ? "" : renderHomeTileCopy(tile)}
           ${body}
         </section>`;
   }

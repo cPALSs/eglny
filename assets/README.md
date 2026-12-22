@@ -10,7 +10,7 @@
 | `eglny-logotype.svg` | Nav wordmark (tight viewBox). Dark fill `#fcf6de`; light theme solid brand red (`--accent`) through the letters |
 | `eglny-logo-square.png` | Earlier square lockup |
 | `eglny-logo.png` | Full lockup (optional) |
-| `amber-lua-wash.jpg` | Fill for the home date/place/admission type, and the red Visit tile (Amber Lua; ~927×1200 JPEG ≈62 KB) |
+| `amber-lua-wash.jpg` | Fill for the home date/place/admission type (Amber Lua; ~927×1200 JPEG ≈62 KB) |
 
 Logotype art uses **Colo Pro** + **Hemgjord Lettering** baked into the PNG. Do **not** ship those as webfonts. Live UI copy uses Metropolis only.
 
@@ -47,15 +47,23 @@ Each homepage tile in `data/site.json` → `homeTiles` points at a mobile and a 
 
 | File | Size | Tile |
 |------|------|------|
-| `lineup-mobile.jpg` / `lineup-desktop.jpg` | 1080×1350 / 1920×1080 | Main stage (pinned scene) |
+| `teng-fei-mobile.jpg` / `teng-fei-desktop.jpg` | 1440×1800 | Culture (pinned scene) |
+| `star-of-spring-mobile.jpg` / `star-of-spring-desktop.jpg` | 1440×1800 / 1920×1080 | Culture Star of Spring slide |
+| `right-facing-lion.svg` / `right-facing-lion-green.svg` | 1080×1350 | Culture competition slide; mirrored pair on `amber-lua-wash.jpg`. The green copy keeps the original eye and recolors the red body. |
+| `amber-lua-wash.jpg` | 1080×1398 | Amber Lua fill behind the competition lions |
+| `lineup-mobile.jpg` / `lineup-desktop.jpg` | 1080×1350 / 1920×1080 | Unused on the homepage for now; earlier Culture pinned scene |
 | `food-mobile.jpg` / `food-desktop.jpg` | 1080×1350 / 1920×1080 | Food (shrink scene) |
 | `shop-mobile.jpg` / `shop-desktop.jpg` | 1080×1350 / 1920×1080 | Shop |
-| `activities-mobile.jpg` / `activities-desktop.jpg` | 1080×1350 / 1920×1080 | Activities |
-| *(optional)* `involved-*.jpg` | 1440×960 | Get involved half tiles (`tiles[].image`) |
+| `kids-village-mobile.jpg` / `kids-village-desktop.jpg` | 1080×1350 / 1920×1080 | Activities Kids Village slide; feed-the-lion game lion with treats |
+| `carnival-rides-mobile.jpg` / `carnival-rides-desktop.jpg` | 1080×1350 / 1920×1080 | Activities carnival rides slide; Wrecking Ball photo |
+| `standing-lion.svg` | 482×830 | Activities karaoke slide; standing lion on `amber-lua-wash.jpg`, cropped to the figure |
+| `microphone-stand.svg` | 220×665 | Activities karaoke slide; microphone stand beside the lion, cream matched to the lion highlights |
+| `activities-mobile.jpg` / `activities-desktop.jpg` | 1080×1350 / 1920×1080 | Unused on the homepage for now; earlier Activities tile art |
+| *(optional)* `involved-*.jpg` | 1440×960 | Build half tiles (`tiles[].image`) |
 
 - **Mobile (4:5)** shows below 720px wide; **desktop (16:9)** above.
 - **Safe zone:** keep faces and key text inside the middle 80%. Images zoom in up to about 18% and drift a few percent as you scroll, and the pinned Lineup image fills the whole screen (cropped to the phone's shape), so edges get cut.
-- **Pinned Lineup image:** the highlight lines in `data/lineup-2027.json` are drawn over the center on a dark shade. Avoid busy text in the middle of the art.
+- **Pinned Culture image:** the performer names in `data/lineup-2027.json` highlights are drawn over the center on a dark shade. Avoid busy text in the middle of the art.
 - Don't bake headlines into the art. Tile text is live HTML from `site.json`.
 
 Current files are placeholders composed from 2026 festival, food menu, vendor directory, and flier photos.

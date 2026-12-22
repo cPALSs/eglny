@@ -135,75 +135,59 @@
         </div>
         <div class="festival-hero-inner">
           <div class="festival-hero-facts" role="group" aria-label="Event details">
-            <p>FEB 13–14, 2027</p>
+            <p class="festival-hero-facts-when"><span class="festival-hero-facts-date">FEB 13–14, 2027</span><span class="festival-hero-facts-hours"><span>11 AM</span><span>7 PM</span></span></p>
             <p>Elk Grove Park</p>
             <p>Free Admission</p>
           </div>
+          <div class="festival-hero-visit"><p class="home-tile-links"><a class="btn btn-secondary" href="/arrival-parking/#parking">$5 parking presale</a> <a class="btn btn-secondary" href="/map/">Festival map</a></p></div>
         </div>
       </section>
-      <aside class="home-banner" aria-label="Announcement">
-        <p class="home-banner-text">Round 2 vendor applications are open through January 15.</p> <a class="btn btn-secondary" href="/vendor-booths/">Register as vendor</a>
-      </aside>
       <div class="home-below">
-        <section class="content-section home-tile" id="lineup">
-          <p class="home-tile-eyebrow">Main stage</p>
-          <h2>Two days of live entertainment.</h2>
-          <p>Music, lion dance, and performances from our community, all weekend long.</p>
-          <p class="home-tile-links"><a class="btn btn-secondary" href="/activities/">Shows &amp; activities</a></p>
-        </section>
-        <section class="content-section home-statement" id="statement">
-          <p class="home-wordfill">Free for every family. Two days. One park.</p>
+        <section class="content-section home-tile" id="culture">
+          <p>Culture</p>
+          <p>Teng Fei Lion Dance</p>
+          <p>High School Lion Dance Competition</p>
+          <p>Star of Spring Mini-Pageant</p>
         </section>
         <section class="content-section home-tile" id="food">
           <p class="home-tile-eyebrow">Food</p>
           <h2>Come hungry.</h2>
-          <p>Garlic noodles, lumpia, tanghulu, sugarcane juice, and plenty more from local food vendors.</p>
           <p class="home-tile-links"><a class="btn btn-secondary" href="/food/">See the food menu</a></p>
+        </section>
+        <section class="content-section home-tile" id="activities">
+          <p>Activities</p>
+          <p>Kids Village</p>
+          <p>30 stations of games, crafts, toys</p>
+          <p>Carnival rides</p>
+          <p>Karaoke</p>
         </section>
         <section class="content-section home-tile" id="shop">
           <p class="home-tile-eyebrow">Shop</p>
           <h2>Handmade finds and Tết gifts.</h2>
-          <p>Crochet dolls, jewelry, 3D-printed dragons, bilingual books, and more from local makers.</p>
           <p class="home-tile-links"><a class="btn btn-secondary" href="/vendors/">Meet the vendors</a></p>
         </section>
-        <section class="content-section home-tile" id="activities">
-          <p class="home-tile-eyebrow">Activities</p>
-          <h2>Sign up to take part.</h2>
-          <p>Compete, perform, or cheer from the crowd. Register early, since spots are limited.</p>
-          <p class="home-tile-links"><a class="btn btn-secondary" href="/activity-signups/">Activity sign-ups</a> <a class="btn btn-tertiary" href="/activities/">Shows &amp; activities</a></p>
-        </section>
-        <section class="content-section home-tile" id="visit">
-          <p class="home-tile-eyebrow">Plan your visit</p>
-          <h2>Park once. Stay all day.</h2>
-          <p>Admission is free both days. Reserve parking ahead and check the map before you go.</p>
-          <p class="home-tile-links"><a class="btn btn-primary" href="/arrival-parking/#parking">Buy parking passes</a> <a class="btn btn-secondary" href="/map/">Festival map</a></p>
-        </section>
-        <section class="content-section home-tile-group" id="get-involved">
-          <h2>Help build the 2027 festival</h2>
+        <section class="content-section home-tile-group" id="build">
+          <h2>Build</h2>
           <div class="home-tile-grid">
           <article class="home-half-tile">
-            <p class="home-tile-eyebrow">Vendor booths</p>
-            <h3>Sell at the festival.</h3>
-            <p>Food, merchandise, and nonprofit booths. See fees, dates, and what you need.</p>
+            <h3>Get a vendor booth</h3>
+            <p>Booths are 89% filled. Applications are open through January 15.</p>
             <p class="home-tile-links"><a class="btn btn-secondary" href="/vendor-booths/">Register as vendor</a></p>
           </article>
           <article class="home-half-tile">
-            <p class="home-tile-eyebrow">Sponsorship</p>
             <h3>Keep the festival free.</h3>
             <p>Partner with us to bring a free celebration to every family in Elk Grove.</p>
             <p class="home-tile-links"><a class="btn btn-secondary" href="/sponsorship/">Sponsor</a></p>
           </article>
           <article class="home-half-tile">
-            <p class="home-tile-eyebrow">Team</p>
-            <h3>Help plan the weekend.</h3>
-            <p>Join weekly production calls and take on a seat that fits your skills.</p>
-            <p class="home-tile-links"><a class="btn btn-secondary" href="/team/">Join the team</a></p>
-          </article>
-          <article class="home-half-tile">
-            <p class="home-tile-eyebrow">Volunteering</p>
             <h3>Lend a hand.</h3>
             <p>Help out on festival weekend or take on a small skills project.</p>
             <p class="home-tile-links"><a class="btn btn-secondary" href="/volunteer/">Volunteer</a></p>
+          </article>
+          <article class="home-half-tile">
+            <h3>Help plan the weekend.</h3>
+            <p>Join weekly production calls and take on a seat that fits your skills.</p>
+            <p class="home-tile-links"><a class="btn btn-secondary" href="/team/">Join the team</a></p>
           </article>
           </div>
         </section>
@@ -223,7 +207,6 @@
       loadJsonData,
       mountFooter,
       renderFestivalHero,
-      renderHomeBanner,
       renderHomeTiles,
       renderHomeHosts,
       renderHomeSponsors2027,
@@ -247,7 +230,6 @@
       const main = document.getElementById("main");
       main.innerHTML = `
         ${renderFestivalHero(site)}
-        ${renderHomeBanner(site.homeBanner)}
         <div class="home-below">
           ${renderHomeTiles({ site, lineup, foodMenu, vendorsDirectory })}
           ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data)}

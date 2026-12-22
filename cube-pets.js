@@ -133,9 +133,9 @@ function fitPet(root, targetHeight) {
   return new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
 }
 
-function createStage(section) {
+function createStage(section, className = "home-rule-pets") {
   const layer = document.createElement("div");
-  layer.className = "home-rule-pets";
+  layer.className = className;
   layer.setAttribute("aria-hidden", "true");
   const canvas = document.createElement("canvas");
   layer.appendChild(canvas);
@@ -896,22 +896,28 @@ export async function initHomeRulePets() {
   const footer = document.querySelector(".page-wrap--festival-home ~ #site-footer .ls-footer, #site-footer .ls-footer");
   const hosts = sections.filter((section) => getComputedStyle(section).borderTopWidth !== "0px");
   if (footer && getComputedStyle(footer).borderTopWidth !== "0px") hosts.push(footer);
-  if (!hosts.length) return;
+  const hero = document.querySelector(".festival-hero");
+  if (!hosts.length && !hero) return;
   if (!window.WebGLRenderingContext) return;
 
   readBag();
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const stages = [];
 
-  for (const host of hosts) {
+  const startStage = async (host, className) => {
     try {
-      const stage = createStage(host);
+      const stage = createStage(host, className);
       resizeStage(stage);
       await addPets(stage, reduceMotion);
       stages.push(stage);
     } catch (err) {
       console.warn("Cube pets could not start", err);
     }
+  };
+
+  if (hero) await startStage(hero, "home-hero-pets");
+  for (const host of hosts) {
+    await startStage(host);
   }
 
   if (!stages.length) return;

@@ -1,10 +1,64 @@
 {
   "year": 2027,
-  "status": "comingSoon",
+  "status": "partial",
   "highlights": [
-    "Lucky Wav brings live music to the main stage.",
-    "High school lion dance teams compete on Sunday.",
-    "Full lineup coming soon."
+    "Teng Fei Lion Dance",
+    "High School Lion Dance Competition",
+    "Star of Spring Mini-Pageant"
   ],
-  "acts": []
+  "acts": [
+    {
+      "name": "Teng Fei Lion Dance",
+      "captionDetail": "22 years of tradition",
+      "blurb": "Lion dance from Teng Fei, a Sacramento troupe.",
+      "photo": "/assets/home/teng-fei-mobile.jpg",
+      "photoAlt": "Teng Fei lion dancers in orange and yellow lion heads",
+      "image": {
+        "mobile": "/assets/home/teng-fei-mobile.jpg",
+        "desktop": "/assets/home/teng-fei-desktop.jpg",
+        "alt": "Teng Fei lion dancers in orange and yellow lion heads"
+      },
+      "href": "https://www.instagram.com/tengfeisacramento/",
+      "linkLabel": "Teng Fei on Instagram"
+    },
+    {
+      "name": "Lion Dance Competition",
+      "nameLead": "Inaugural High School",
+      "day": "Sunday",
+      "time": "11:30 AM–1 PM",
+      "stage": "Main Stage",
+      "blurb": "High school lion dance clubs compete for a top prize of $1,000.",
+      "art": "lion-pair",
+      "photo": "/assets/home/right-facing-lion.svg",
+      "photoAlt": "Two illustrated lions facing each other",
+      "image": {
+        "mobile": "/assets/home/right-facing-lion.svg",
+        "desktop": "/assets/home/right-facing-lion.svg",
+        "alt": "Two illustrated lions facing each other"
+      },
+      "href": "https://portal.cpalss.com/register/lion-dance",
+      "linkLabel": "Sign up your team",
+      "cta": true,
+      "ctaDetail": "$1,000 top prize ❀ Sunday"
+    },
+    {
+      "name": "Star of Spring",
+      "nameSub": "Multicultural Mini-Pageant",
+      "brackets": [
+        { "title": "Princess", "ages": "Ages 6–9" },
+        { "title": "Junior Princess", "ages": "Ages 10–13" }
+      ],
+      "blurb": "A mini-pageant for girls ages 6–13, hosted by Miss & Miss Teen Vietnam Northern California.",
+      "photo": "/assets/home/star-of-spring-mobile.jpg",
+      "photoAlt": "A woman and a girl in pink áo dài standing by a sunlit window",
+      "image": {
+        "mobile": "/assets/home/star-of-spring-mobile.jpg",
+        "desktop": "/assets/home/star-of-spring-desktop.jpg",
+        "alt": "A woman and a girl in pink áo dài standing by a sunlit window"
+      },
+      "href": "https://tally.so/r/dbb7po",
+      "linkLabel": "Sign up",
+      "cta": true
+    }
+  ]
 }

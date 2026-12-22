@@ -398,11 +398,31 @@
     "thumb": 512,
     "view": 1080
   },
+  "assets/home/amber-lua-wash.jpg": {
+    "thumb": 494,
+    "view": 1080
+  },
+  "assets/home/carnival-rides-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/carnival-rides-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
   "assets/home/food-desktop.jpg": {
     "thumb": 640,
     "view": 1600
   },
   "assets/home/food-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/kids-village-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/kids-village-mobile.jpg": {
     "thumb": 512,
     "view": 1080
   },
@@ -421,6 +441,22 @@
   "assets/home/shop-mobile.jpg": {
     "thumb": 512,
     "view": 1080
+  },
+  "assets/home/star-of-spring-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/star-of-spring-mobile.jpg": {
+    "thumb": 512,
+    "view": 1280
+  },
+  "assets/home/teng-fei-desktop.jpg": {
+    "thumb": 512,
+    "view": 1280
+  },
+  "assets/home/teng-fei-mobile.jpg": {
+    "thumb": 512,
+    "view": 1280
   },
   "assets/hosts/cpalss.png": {
     "display": 240

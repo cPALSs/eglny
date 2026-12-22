@@ -790,18 +790,27 @@ body.ls-nav-open {
   position: relative;
 }
 
-.home-rule-pets {
+.home-rule-pets,
+.home-hero-pets {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
   height: 3.35rem;
-  transform: translateY(-100%);
   pointer-events: none;
   z-index: 3;
 }
 
-.home-rule-pets canvas {
+.home-rule-pets {
+  top: 0;
+  transform: translateY(-100%);
+}
+
+.home-hero-pets {
+  bottom: 0;
+}
+
+.home-rule-pets canvas,
+.home-hero-pets canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -3114,7 +3123,7 @@ a.co-chair-name {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 0 0 2rem;
+  padding: 0;
   background: var(--bg);
   color: var(--text);
 }
@@ -3122,6 +3131,7 @@ a.co-chair-name {
 /* Hero art is text-free: a tight 6:7 crop for phones, a 16:10 crop from 720px up. */
 .festival-hero-art {
   position: relative;
+  overflow: hidden;
   container-type: inline-size;
 }
 
@@ -3161,11 +3171,11 @@ a.co-chair-name {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.15rem;
   width: 100%;
   max-width: min(960px, 100%);
   margin: 0 auto;
-  padding: 0.75rem 1.25rem 0;
+  padding: 0.75rem 1.25rem 4.7rem;
   text-align: center;
 }
 
@@ -3283,8 +3293,8 @@ a.co-chair-name {
   color: var(--accent);
 }
 
-/* Sizes are each line's natural width fitted to the block; justify absorbs the last few pixels.
-   Re-measure if the wording changes. */
+/* Place and admission sizes are each line's natural width fitted to the block; justify absorbs the last few pixels.
+   The date fills the space up to the hours; the hours sit on the block's right edge. Re-measure if the wording changes. */
 .festival-hero-facts p {
   margin: 0;
   font-size: calc(var(--facts-width) * 0.1164);
@@ -3293,8 +3303,39 @@ a.co-chair-name {
   text-align-last: justify;
 }
 
-.festival-hero-facts p:first-child {
-  font-size: calc(var(--facts-width) * 0.129);
+.festival-hero-facts-date {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(var(--facts-width) * 0.110);
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.festival-hero-facts-when {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.22em;
+  width: 100%;
+  text-align: left;
+  text-align-last: auto;
+}
+
+.festival-hero-facts-hours {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: calc(var(--facts-width) * 0.044);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-align: right;
+  text-align-last: auto;
+  text-transform: none;
+  white-space: nowrap;
+  margin-top: 0.1em;
 }
 
 .festival-hero-facts p:last-child {
@@ -3311,6 +3352,26 @@ a.co-chair-name {
       color: transparent;
     }
   }
+}
+
+.festival-hero-visit .home-tile-links {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0;
+}
+
+.festival-hero-visit .ls-btn {
+  flex: 0 1 auto;
+  padding-inline: 0.85rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  --ls-btn-bg: transparent;
+  --ls-btn-fg: var(--ls-secondary);
+  --ls-btn-border: var(--ls-secondary);
+  --ls-btn-hover-bg: color-mix(in srgb, var(--ls-secondary) 12%, transparent);
+  --ls-btn-hover-fg: var(--ls-secondary);
+  --ls-btn-hover-border: var(--ls-secondary);
 }
 
 /* —— Homepage tiles (apple.com-style stack) —— */
@@ -3374,6 +3435,10 @@ a.co-chair-name {
   background: var(--home-tile-bg, var(--bg));
   color: var(--text);
   text-align: center;
+}
+
+#shop.home-tile {
+  padding-bottom: calc(var(--home-block) + 1.25rem);
 }
 
 .home-tile--light {
@@ -3489,18 +3554,34 @@ a.co-chair-name {
   }
 }
 
-/* Pinned scene — static fallback: lines stacked over the bottom of the image. */
+/* Pinned scene — static fallback: bright slides stacked, Culture and the name at the top. */
 .home-pinned-stage {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--home-media-radius);
   background: #120403;
 }
 
+.home-pinned-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-pinned-slide {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  background: #120403;
+}
+
+.home-pinned-slide-inner {
+  position: absolute;
+  inset: 0;
+}
+
 @media (min-width: 720px) {
-  .home-pinned-stage {
+  .home-pinned-slide {
     aspect-ratio: 16 / 9;
   }
 }
@@ -3510,35 +3591,293 @@ a.co-chair-name {
   inset: 0;
   aspect-ratio: auto;
   border-radius: 0;
+  overflow: hidden;
 }
 
-.home-pinned-shade {
+.home-pinned-lions,
+.home-pinned-karaoke {
+  overflow: hidden;
+  background: #d8200c url("/assets/home/amber-lua-wash.jpg") center / cover no-repeat;
+}
+
+.home-pinned-karaoke-pair {
+  --karaoke-gap: 0.7rem;
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10, 3, 2, 0.85), rgba(10, 3, 2, 0.25) 55%, transparent);
+  left: 50%;
+  bottom: 7%;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--karaoke-gap);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.home-pinned-lines {
+.home-pinned-karaoke .home-pinned-karaoke-lion,
+.home-pinned-karaoke .home-pinned-karaoke-mic {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.home-pinned-karaoke .home-pinned-karaoke-lion {
+  height: min(46vh, 21.75rem);
+}
+
+.home-pinned-karaoke .home-pinned-karaoke-mic {
+  height: min(32vh, 14.75rem);
+  margin-bottom: 0.35rem;
+}
+
+.home-pinned-karaoke-note {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.home-pinned-karaoke-note svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-pinned-karaoke-note--gold { color: #f3c14b; }
+.home-pinned-karaoke-note--cream { color: #ddd0c0; }
+.home-pinned-karaoke-note--coral { color: #ff8f6b; }
+.home-pinned-karaoke-note--amber { color: #ffb347; }
+
+.home-pinned-karaoke-note--n1 { width: 1.7rem; left: -0.4rem; top: -1.6rem; transform: rotate(-18deg); }
+.home-pinned-karaoke-note--n2 { width: 1.15rem; left: 18%; top: -2.4rem; transform: rotate(12deg); }
+.home-pinned-karaoke-note--n3 { width: 1.05rem; left: 42%; top: -1.1rem; transform: rotate(-8deg); }
+.home-pinned-karaoke-note--n4 { width: 1.85rem; right: -0.2rem; top: -2.1rem; transform: rotate(16deg); }
+.home-pinned-karaoke-note--n5 { width: 1.1rem; left: -1.3rem; top: 28%; transform: rotate(22deg); }
+.home-pinned-karaoke-note--n6 { width: 1.55rem; right: -1.1rem; top: 34%; transform: rotate(-14deg); }
+.home-pinned-karaoke-note--n7 { width: 1rem; right: 18%; bottom: -0.2rem; transform: rotate(10deg); }
+
+@media (min-width: 720px) {
+  .home-pinned-karaoke .home-pinned-karaoke-lion {
+    height: min(62vh, 28rem);
+  }
+
+  .home-pinned-karaoke .home-pinned-karaoke-mic {
+    height: min(42vh, 18.5rem);
+  }
+
+  .home-pinned-karaoke-note--n1 { width: 2rem; }
+  .home-pinned-karaoke-note--n2 { width: 1.35rem; }
+  .home-pinned-karaoke-note--n3 { width: 1.2rem; }
+  .home-pinned-karaoke-note--n4 { width: 2.15rem; }
+  .home-pinned-karaoke-note--n5 { width: 1.25rem; }
+  .home-pinned-karaoke-note--n6 { width: 1.8rem; }
+  .home-pinned-karaoke-note--n7 { width: 1.15rem; }
+}
+
+.home-pinned-lion-slot {
+  position: absolute;
+  top: 27%;
+  bottom: 0;
+  width: 48%;
+  overflow: hidden;
+}
+
+.home-pinned-lion-slot--left {
+  left: 0;
+}
+
+.home-pinned-lion-slot--right {
+  right: 0;
+}
+
+.home-pinned-lions .home-pinned-lion {
+  position: absolute;
+  display: block;
+  width: 188%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  top: 2%;
+  pointer-events: none;
+}
+
+.home-pinned-lion--left {
+  right: 2%;
+}
+
+.home-pinned-lion--right {
+  left: 2%;
+  transform: scaleX(-1);
+}
+
+@media (min-width: 720px) {
+  .home-pinned-lion-slot {
+    top: 16%;
+    width: 46%;
+  }
+
+  .home-pinned-lions .home-pinned-lion {
+    width: 150%;
+  }
+}
+
+.home-pinned-slide,
+.home-pinned-slide-inner {
+  pointer-events: none;
+}
+
+.home-pinned-slide-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 3, 2, 0.5) 0%,
+    rgba(10, 3, 2, 0.22) 46%,
+    rgba(10, 3, 2, 0) 100%
+  );
+}
+
+.home-pinned-caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 1.15rem var(--home-gutter) 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.home-pinned-cta {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  display: grid;
-  gap: 0.5rem;
+  bottom: 1.35rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  pointer-events: none;
+}
+
+.home-pinned-cta-detail {
   margin: 0;
-  padding: 1.5rem var(--home-gutter);
-  list-style: none;
+  font-family: var(--font-display);
+  font-size: calc(0.95rem * var(--font-display-scale));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
+}
+
+.home-pinned-brackets {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  width: min(100%, 22rem);
+  padding: 0 var(--home-gutter);
+}
+
+.home-pinned-bracket {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.55rem 0.45rem 0.5rem;
+  border: 1px solid rgba(252, 246, 222, 0.72);
+  border-radius: 0.7rem;
+  background: rgba(252, 246, 222, 0.16);
+  box-shadow: 0 1px 10px rgba(10, 3, 2, 0.18);
+}
+
+.home-pinned-bracket-title,
+.home-pinned-bracket-ages {
+  margin: 0;
+  font-family: var(--font-display);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(10, 3, 2, 0.7);
+}
+
+.home-pinned-bracket-title {
+  font-size: calc(0.68rem * var(--font-display-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-pinned-bracket-ages {
+  margin-top: 0.12rem;
+  font-size: calc(0.95rem * var(--font-display-scale));
+  font-weight: 700;
+}
+
+.home-pinned-cta .ls-btn {
+  pointer-events: auto;
+  --ls-btn-bg: #fcf6de;
+  --ls-btn-fg: #8b1a12;
+  --ls-btn-border: #fcf6de;
+  --ls-btn-hover-bg: #ffffff;
+  --ls-btn-hover-fg: #8b1a12;
+  --ls-btn-hover-border: #ffffff;
+}
+
+.home-pinned-kicker,
+.home-pinned-name,
+.home-pinned-name-lead,
+.home-pinned-name-sub {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.15rem, 3.4vw, 2rem);
-  line-height: 1.2;
-  color: #fcf6de;
-  text-shadow: 0 2px 12px rgba(10, 3, 2, 0.6);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
   text-wrap: balance;
 }
 
-.home-pinned-line {
+.home-pinned-kicker {
+  font-size: calc(0.8rem * var(--font-display-scale));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-pinned-name {
+  max-width: 16ch;
+  font-size: clamp(1.7rem, 6vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.home-pinned-name-lead,
+.home-pinned-name-sub {
+  font-size: calc(0.92rem * var(--font-display-scale));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.home-pinned-detail {
   margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(0.95rem * var(--font-display-scale));
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
+}
+
+#activities .home-pinned-slide:first-child .home-pinned-detail {
+  margin-top: 1.2rem;
+  max-width: 18rem;
 }
 
 /* Wordfill statement */
@@ -3644,6 +3983,12 @@ button.home-highlight-media:focus-visible {
   height: 100%;
   object-fit: cover;
   transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.home-highlight-media img.home-highlight-img--contain {
+  object-fit: contain;
+  padding: 1.25rem;
+  background: #120403;
 }
 
 @media (hover: hover) {
@@ -3924,10 +4269,21 @@ button.home-highlight-media:focus-visible {
    every scene keeps the static layout above. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .festival-hero {
+      view-timeline: --festival-hero block;
+    }
+
     .festival-hero-art {
       animation: home-hero-banner linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
+    }
+
+    .festival-hero-banner {
+      animation: home-hero-expand linear both;
+      animation-timeline: --festival-hero;
+      animation-range: contain 0% exit 35%;
+      transform-origin: center 62%;
     }
 
     .festival-hero-inner {
@@ -3989,9 +4345,14 @@ button.home-highlight-media:focus-visible {
       }
     }
 
-    /* Pinned: the stage sticks under the nav while each line takes a turn. */
+    /* Pinned: the stage sticks under the nav while the next photo fades in. */
+    .home-scene-pinned {
+      padding: 0;
+    }
+
     .home-pinned {
       max-width: none;
+      margin: 0;
       height: calc(100svh - var(--nav-height) + var(--pinned-steps) * 75svh);
       padding: 0;
       view-timeline: --home-pinned block;
@@ -4005,39 +4366,58 @@ button.home-highlight-media:focus-visible {
       border-radius: 0;
     }
 
-    .home-pinned-media img {
-      animation: home-pinned-zoom linear both;
-      animation-timeline: --home-pinned;
-      animation-range: contain 0% contain 100%;
+    .home-pinned-track {
+      position: relative;
+      display: block;
+      height: 100%;
     }
 
-    .home-pinned-shade {
-      background:
-        radial-gradient(ellipse at center, rgba(10, 3, 2, 0.55), rgba(10, 3, 2, 0.75)),
-        linear-gradient(to top, rgba(10, 3, 2, 0.5), transparent 60%);
+    .home-pinned-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      z-index: calc(var(--i) + 1);
     }
 
-    .home-pinned-lines {
-      top: 0;
-      place-items: center;
-      padding: 2rem var(--home-gutter);
-      font-size: clamp(1.9rem, 6.5vw, 4rem);
-      line-height: 1.1;
-    }
-
-    .home-pinned-line {
-      grid-area: 1 / 1;
-      max-width: 16ch;
-      text-align: center;
-      animation: home-pinned-line linear both;
+    .home-pinned-slide:not(:first-child) {
+      opacity: 0;
+      animation: home-pinned-in linear both;
       animation-timeline: --home-pinned;
       animation-range:
-        contain calc(var(--i) * 100% / var(--pinned-steps))
+        contain calc((var(--i) / var(--pinned-steps) - 0.09) * 100%)
+        contain calc(var(--i) * 100% / var(--pinned-steps));
+    }
+
+    .home-pinned-slide:not(:last-child) .home-pinned-slide-inner {
+      animation: home-pinned-out linear both;
+      animation-timeline: --home-pinned;
+      animation-range:
+        contain calc(((var(--i) + 1) / var(--pinned-steps) - 0.09) * 100%)
         contain calc((var(--i) + 1) * 100% / var(--pinned-steps));
     }
 
-    .home-pinned-line--last {
-      animation-name: home-pinned-line-last;
+    .home-pinned-media {
+      animation: home-pinned-zoom linear both;
+      animation-timeline: --home-pinned;
+      animation-range:
+        contain calc(var(--i) * 100% / var(--pinned-steps))
+        contain calc(((var(--i) + 1) / var(--pinned-steps) - 0.09) * 100%);
+      transform-origin: center center;
+    }
+
+    .home-pinned-lions {
+      animation-name: home-pinned-lions-zoom;
+      transform-origin: center 58%;
+    }
+
+    .home-pinned-caption {
+      padding-top: 1.35rem;
+    }
+
+    .home-pinned-name {
+      font-size: clamp(1.9rem, 6.5vw, 3.4rem);
     }
 
     /* Wordfill: each word lights up in turn as the line crosses the screen. */
@@ -4054,7 +4434,33 @@ button.home-highlight-media:focus-visible {
 @keyframes home-hero-banner {
   to {
     opacity: 0.35;
-    transform: scale(1.08);
+  }
+}
+
+@keyframes home-hero-expand {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes home-pinned-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes home-pinned-lions-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.16);
   }
 }
 
@@ -4101,40 +4507,21 @@ button.home-highlight-media:focus-visible {
   }
 }
 
-@keyframes home-pinned-zoom {
+@keyframes home-pinned-in {
   from {
-    scale: 1.12;
+    opacity: 0;
   }
   to {
-    scale: 1;
+    opacity: 1;
   }
 }
 
-@keyframes home-pinned-line {
-  0% {
-    opacity: 0;
-    transform: translateY(2.5rem);
-  }
-  30%,
-  70% {
+@keyframes home-pinned-out {
+  from {
     opacity: 1;
-    transform: none;
   }
-  100% {
+  to {
     opacity: 0;
-    transform: translateY(-2.5rem);
-  }
-}
-
-@keyframes home-pinned-line-last {
-  0% {
-    opacity: 0;
-    transform: translateY(2.5rem);
-  }
-  45%,
-  100% {
-    opacity: 1;
-    transform: none;
   }
 }
 
