@@ -785,7 +785,6 @@
       event.name ||
       site.meta?.siteName ||
       "Elk Grove Lunar New Year Tết";
-    const display = hero.display || event.zodiacYear || "Year of the Goat";
     const keepElkGrove = (s) =>
       String(s)
         .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
@@ -810,7 +809,7 @@
             />
           </picture>
           <div class="festival-hero-stage">
-            <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}: ${escapeHtml(display)}</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+            <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}</span><img src="/assets/brand/eglny-tet-long-wordmark-white.svg" alt="" width="3084" height="244" decoding="async" /></h1>
             <picture class="festival-hero-foreground">
               <img src="${HERO_GOLDEN_GOAT_FG_SRC}" srcset="${HERO_GOLDEN_GOAT_FG_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" alt="" width="1100" height="616" decoding="async" />
             </picture>

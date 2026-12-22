@@ -3152,7 +3152,7 @@ a.co-chair-name {
    (left lion's tail) or the available height. The background is a separate full-bleed wash. */
 .festival-hero-art {
   /* Width / height of the group plus its breathing room. */
-  --hero-group-aspect: 1.40374;
+  --hero-group-aspect: 1.5703;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -3177,7 +3177,7 @@ a.co-chair-name {
   inset: 0;
   z-index: 1;
   width: min(100cqw, calc(100cqh * var(--hero-group-aspect)));
-  height: min(calc(100cqw / 1.64021), calc(100cqh * var(--hero-group-aspect) / 1.64021));
+  height: min(calc(100cqw / 1.8345), calc(100cqh * var(--hero-group-aspect) / 1.8345));
   margin: auto;
   container-type: size;
 }
@@ -3186,7 +3186,7 @@ a.co-chair-name {
    50cqw is the lettering's center line; the lion art sits left of it by its own asymmetry. */
 .festival-hero-foreground {
   position: absolute;
-  top: 10.461cqw;
+  top: 4cqw;
   left: -1.008cqw;
   z-index: 2;
   display: block;
@@ -3215,7 +3215,7 @@ a.co-chair-name {
     right: auto;
     left: calc(50% - 67.75cqmin);
     width: 135.499cqmin;
-    height: 82.611cqmin;
+    height: 73.86cqmin;
     margin: auto 0;
   }
 }
@@ -3234,10 +3234,9 @@ a.co-chair-name {
   text-align: center;
 }
 
-/* Hand-lettered "Year of the Goat" sits behind the lions. */
+/* The long wordmark sits behind the lions; their ears only just touch it, so it stays readable. */
 .festival-hero-display {
   position: absolute;
-  /* Baseline: Y lines up with the left lion's left ear, T with the right lion's right ear. */
   top: 0;
   left: 16.051cqw;
   z-index: 1;
