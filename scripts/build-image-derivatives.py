@@ -37,6 +37,7 @@ THUMB_RULES = (
     ("assets/lion-dance/", 96),
     ("assets/programming/", 480),
     ("assets/season/", 480),
+    ("assets/home/", 640),
     ("posters/", 800),
 )
 
@@ -51,6 +52,7 @@ VIEW_RULES = (
     ("assets/vendors-directory/2027/photos/", 1600),
     ("assets/programming/", 1600),
     ("assets/season/", 1600),
+    ("assets/home/", 1600),
     ("posters/", 1600),
 )
 

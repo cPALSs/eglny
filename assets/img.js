@@ -390,6 +390,38 @@
     "thumb": 128,
     "view": 800
   },
+  "assets/home/activities-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/activities-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/food-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/food-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/lineup-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/lineup-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/shop-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/shop-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
   "assets/hosts/cpalss.png": {
     "display": 240
   },

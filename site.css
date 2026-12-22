@@ -49,7 +49,10 @@
   font-display: swap;
 }
 
-:root {
+/* Re-declared on nested [data-ls-theme] (e.g. dark homepage tiles) so the bridge
+   resolves against that subtree's LSDS tokens instead of inheriting :root's. */
+:root,
+[data-ls-theme] {
   /* Bridged to LSDS tokens (/vendor/lsds/themes/vermillion.css) — light/dark handled via [data-ls-theme="vermillion"][data-ls-scheme] */
   --bg: var(--ls-background);
   --surface: var(--ls-card);
@@ -125,6 +128,13 @@ img {
   background: var(--ls-card);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* Desktop hides the menu toggle, but its empty slot still takes a flex gap on the right. */
+@media (min-width: 880px) {
+  #site-nav .ls-nav-end {
+    display: none;
+  }
 }
 
 .icon-btn {
@@ -776,16 +786,8 @@ body.ls-nav-open {
   color: var(--muted);
 }
 
-.home-build-cta {
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-
-/* Homepage section rules: twice as much air above the line as below it. */
 .home-below > .content-section {
   position: relative;
-  padding-top: 1.75rem;
-  padding-bottom: 3.5rem;
 }
 
 .home-rule-pets {
@@ -805,41 +807,17 @@ body.ls-nav-open {
   height: 100%;
 }
 
-/* Visual gaps, not just padding: buttons sit on the padding edge, preview
-   titles sit above track padding, and heading ink starts below the rule. */
-.home-below > .home-build-cta:not(.home-sneak-preview) {
-  padding-bottom: 3.95rem;
-}
-
-.home-below > .home-sneak-preview {
-  padding-bottom: 3.15rem;
-}
-
-.home-below > .content-section:last-child {
-  padding-bottom: 3.5rem;
-}
-
 #main:has(.home-below) + #site-footer .ls-footer {
   position: relative;
   margin-top: 0;
 }
 
-.home-build-cta > .cta-row:last-child {
-  margin-bottom: 0;
-}
-
-.home-sneak-preview .cta-row {
-  margin-bottom: 1.15rem;
-}
-
 .home-preview-trains {
   display: grid;
-  /* Match the visual gap under the sneak preview buttons. */
   gap: 0.6rem;
   min-width: 0;
-  width: 100vw;
-  max-width: 100vw;
-  margin: 0 calc(50% - 50vw);
+  width: 100%;
+  margin: 2.25rem 0 0;
   text-align: center;
 }
 
@@ -960,12 +938,6 @@ body.ls-nav-open {
   visibility: hidden;
 }
 
-/* Vendor preview cards keep a hidden caption for food-card alignment,
-   but the last homepage train should not leave that empty slot above the next rule. */
-.home-sneak-preview .home-preview-train:last-child .home-preview-train-caption[aria-hidden="true"] {
-  display: none;
-}
-
 @media (min-width: 720px) {
   .home-preview-train-item {
     width: 7.75rem;
@@ -1056,94 +1028,6 @@ body.ls-nav-open {
 .home-sponsors-2027 .ls-sponsor-supercard .ls-sponsor-card {
   width: 100%;
   height: auto;
-}
-
-.home-build-cta > p:first-of-type {
-  text-wrap: balance;
-}
-
-/* Home build CTAs: stacked ≤479px, equal 2×2 mid, intrinsic flex ≥720px.
-   Desktop wraps stay line-balanced: help-build is five across or 3 + 2;
-   sneak preview is four across or 2 + 2. */
-.home-build-cta:not(.home-sneak-preview),
-.home-sneak-preview {
-  container-type: inline-size;
-}
-.home-build-cta .cta-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  max-width: 36rem;
-  margin-inline: auto;
-}
-
-.home-build-cta .cta-row .btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  /* Match the one-line LSDS button height even when the label wraps. */
-  height: 3.45rem;
-  min-height: 3.45rem;
-  max-height: 3.45rem;
-  padding-block: 0.35rem;
-  padding-inline: 0.7rem;
-  line-height: 1.12;
-  box-sizing: border-box;
-  text-wrap: balance;
-}
-
-@media (max-width: 479px) {
-  .home-build-cta .cta-row {
-    grid-template-columns: 1fr;
-  }
-
-  .home-sneak-preview .cta-row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Phones: keep Register as vendor full width; last 4 help-build buttons in 2×2. */
-@media (max-width: 719px) {
-  .home-build-cta:not(.home-sneak-preview) .cta-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .home-build-cta:not(.home-sneak-preview) .cta-row .btn-primary {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 720px) {
-  .home-build-cta .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    max-width: none;
-  }
-
-  .home-build-cta .cta-row .btn {
-    width: auto;
-    padding-inline: 1.55rem;
-  }
-
-  /* Five help-build buttons need ~892px. Below that, cap the row so the
-     wrap is 3 + 2 instead of 4 + 1. Root type is 18px, so 49.6rem ≈ 893px. */
-  @container (max-width: 49.6rem) {
-    .home-build-cta:not(.home-sneak-preview) .cta-row {
-      max-width: 34rem;
-    }
-  }
-
-  /* Four sneak-preview buttons need ~713px. Below that, cap the row so the
-     wrap is 2 + 2 instead of 3 + 1. 26rem fits the two long labels, not three. */
-  @container (max-width: 39.6rem) {
-    .home-sneak-preview .cta-row {
-      max-width: 26rem;
-    }
-  }
 }
 
 .home-vendor-note {
@@ -3213,6 +3097,15 @@ a.co-chair-name {
 .page-wrap--festival-home {
   max-width: none;
   padding: 0;
+  /* Motion intensity: tune these after checking on a phone. */
+  --reveal-distance: 24px;
+  --reveal-duration: 760ms;
+  --reveal-stagger: 80ms;
+  --parallax-shift: 4%;
+  --image-zoom-start: 1.18;
+  /* Must stay >= 1 + 2 × --parallax-shift so the drift never shows an edge. */
+  --image-zoom-end: 1.08;
+  --shrink-to: 0.88;
 }
 
 .festival-hero {
@@ -3221,22 +3114,45 @@ a.co-chair-name {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 0 0 3.5rem;
+  padding: 0 0 2rem;
   background: var(--bg);
   color: var(--text);
+}
+
+/* Hero art is text-free: a tight 6:7 crop for phones, a 16:10 crop from 720px up. */
+.festival-hero-art {
+  position: relative;
+  container-type: inline-size;
+}
+
+.festival-hero-art picture {
+  display: block;
 }
 
 .festival-hero-banner {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1280 / 670;
-  /* Wide viewports: cap so AR height never exceeds the screen below the sticky nav */
+  aspect-ratio: 6 / 7;
+  /* Cap so the art never grows taller than the screen below the sticky nav */
   max-height: calc(100vh - var(--nav-height));
   max-height: calc(100dvh - var(--nav-height));
-  min-height: clamp(12.5rem, 36vw, 22rem);
   object-fit: cover;
   object-position: center;
+}
+
+@media (min-width: 720px) {
+  /* No height cap here: cropping would slide the lions under the lettering. */
+  .festival-hero-art {
+    width: 100%;
+    max-width: 1800px;
+    margin-inline: auto;
+  }
+
+  .festival-hero-banner {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
 }
 
 .festival-hero-inner {
@@ -3249,31 +3165,34 @@ a.co-chair-name {
   width: 100%;
   max-width: min(960px, 100%);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 0;
+  padding: 0.75rem 1.25rem 0;
   text-align: center;
 }
 
-.festival-hero-title {
+/* Hand-lettered "Year of the Goat" (white SVG) sits on the art's open sky; the facts below carry the details. */
+.festival-hero-display {
+  position: absolute;
+  top: 7cqw;
+  left: 4cqw;
+  z-index: 1;
+  width: 92cqw;
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(
-    calc(1.65rem * var(--font-display-scale)),
-    calc(4.2vw * var(--font-display-scale)),
-    calc(2.35rem * var(--font-display-scale))
-  );
-  line-height: var(--heading-line-height);
-  color: var(--heading);
-  max-width: 22ch;
-  text-wrap: balance;
+  pointer-events: none;
 }
 
-.festival-hero-lead {
-  margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: var(--lead);
-  max-width: 40rem;
+.festival-hero-display img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 18px rgba(110, 15, 0, 0.3));
+}
+
+@media (min-width: 720px) {
+  .festival-hero-display {
+    top: 3cqw;
+    left: 25cqw;
+    width: 50cqw;
+  }
 }
 
 .festival-hosts {
@@ -3350,108 +3269,890 @@ a.co-chair-name {
   color: var(--text);
 }
 
-.festival-hero-meta {
-  --festival-meta-ink: #fcf6de;
-  --festival-meta-ink-soft: color-mix(in srgb, #fcf6de 82%, #ffffff);
-  --festival-meta-rule: color-mix(in srgb, #fcf6de 42%, transparent);
-  position: static;
-  left: auto;
-  bottom: auto;
-  transform: none;
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  padding: 0.85rem;
-  border: none;
-  border-radius: 0.35rem;
-  color: var(--festival-meta-ink);
-  background-color: #c4120a;
-  background-image: url("/assets/brand/amber-lua-wash.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  /* Bias toward the saturated red field (avoid pale pink/mint strip on the right). */
-  background-position: 32% 42%;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
-}
-
-.festival-meta-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.45rem;
-  padding: 0.65rem 0.45rem;
-  min-width: 0;
-}
-
-.festival-meta-item + .festival-meta-item {
-  border-top: 1px solid var(--festival-meta-rule);
-}
-
-@media (min-width: 720px) {
-  .festival-hero-meta {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 1rem 0.2rem;
-  }
-
-  .festival-meta-item {
-    padding: 0 0.85rem;
-  }
-
-  .festival-meta-item + .festival-meta-item {
-    border-top: none;
-    border-left: 1px solid var(--festival-meta-rule);
-  }
-}
-
-.festival-meta-icon,
-.festival-meta-icon--pin,
-.festival-meta-icon--people {
-  width: 1.65rem;
-  height: 1.65rem;
-  margin-top: 0;
-  color: var(--festival-meta-ink);
-}
-
-.festival-meta-label {
-  margin: 0;
+/* Date, place, and admission as poster type, filled with one sweep of the Amber Lua wash. */
+.festival-hero-facts {
+  /* Full-justified block, same width as the lettering on the art. */
+  --facts-width: min(92vw, 57rem);
+  width: var(--facts-width);
   font-family: var(--font-display);
-  font-size: calc(0.78rem * var(--font-display-scale));
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  line-height: 1;
   text-transform: uppercase;
-  color: var(--festival-meta-ink);
-  line-height: 1.2;
-  text-shadow: 0 1px 2px rgba(26, 8, 6, 0.35);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+  color: var(--accent);
 }
 
-.festival-meta-label--tabular {
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "lnum" 1, "tnum" 1;
+/* Sizes are each line's natural width fitted to the block; justify absorbs the last few pixels.
+   Re-measure if the wording changes. */
+.festival-hero-facts p {
+  margin: 0;
+  font-size: calc(var(--facts-width) * 0.1164);
+  letter-spacing: -0.02em;
+  text-align: justify;
+  text-align-last: justify;
 }
 
-.festival-meta-detail {
-  margin: 0.25rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--festival-meta-ink-soft);
-  text-shadow: 0 1px 2px rgba(26, 8, 6, 0.3);
+.festival-hero-facts p:first-child {
+  font-size: calc(var(--facts-width) * 0.129);
 }
+
+.festival-hero-facts p:last-child {
+  font-size: calc(var(--facts-width) * 0.1185);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (forced-colors: none) {
+    .festival-hero-facts {
+      /* Bottom band of the art: orange, red, coral, pink, amber, out to pale mint. */
+      background: #d8200c url("/assets/brand/amber-lua-wash.jpg") 100% 88% / 100% auto no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+/* —— Homepage tiles (apple.com-style stack) —— */
 
 .home-below {
   --home-below-max: min(1180px, var(--max-width-wide, 1180px));
   --home-gutter: 1.25rem;
-  max-width: var(--home-below-max);
-  margin: 0 auto;
-  padding: 0 var(--home-gutter) 0;
+  --home-media-inset: 1rem;
+  --home-media-radius: 1.25rem;
+  --home-block: clamp(3.5rem, 9vw, 6.5rem);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
 }
 
 @media (min-width: 900px) {
   .home-below {
     --home-gutter: 2rem;
+    --home-media-inset: 2rem;
+    --home-media-radius: 1.75rem;
+  }
+}
+
+.home-banner {
+  --home-gutter: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  margin: 0;
+  padding: 0.85rem var(--home-gutter);
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg));
+  border-block: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  text-align: center;
+}
+
+.home-banner-text {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.home-banner-link {
+  --ls-btn-py: 0.35rem;
+  --ls-btn-min-h: 2.4rem;
+  --ls-btn-px: 1.1rem;
+}
+
+/* Colored tiles meet edge to edge. Only the contained sections below keep a rule
+   (and with it a cube-pets stage). */
+.home-below > .home-tile,
+.home-below > .home-statement {
+  border-top: 0;
+}
+
+.home-tile {
+  padding: var(--home-block) 0;
+  background: var(--home-tile-bg, var(--bg));
+  color: var(--text);
+  text-align: center;
+}
+
+.home-tile--light {
+  --home-tile-bg: color-mix(in srgb, var(--surface-raised) 60%, var(--bg));
+}
+
+.home-tile--dark {
+  --home-tile-bg: #120403;
+}
+
+.home-tile--red {
+  --heading: #fcf6de;
+  --lead: #fcf6de;
+  --text: #fcf6de;
+  --muted: color-mix(in srgb, #fcf6de 86%, transparent);
+  background: #c4120a url("/assets/brand/amber-lua-wash.jpg") 32% 42% / cover no-repeat;
+  text-shadow: 0 1px 2px rgba(26, 8, 6, 0.35);
+}
+
+.home-tile--red .ls-btn--primary {
+  --ls-btn-bg: #fcf6de;
+  --ls-btn-fg: #8b1a12;
+  --ls-btn-border: #fcf6de;
+  --ls-btn-hover-bg: #ffffff;
+  --ls-btn-hover-fg: #8b1a12;
+  --ls-btn-hover-border: #ffffff;
+}
+
+.home-tile--red .ls-btn {
+  text-shadow: none;
+}
+
+.home-tile-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 var(--home-gutter);
+}
+
+.home-tile-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(0.8rem * var(--font-display-scale));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-below h2.home-tile-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(
+    calc(2rem * var(--font-display-scale)),
+    calc(6.5vw * var(--font-display-scale)),
+    calc(3.5rem * var(--font-display-scale))
+  );
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+.home-tile-lead {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--lead);
+  text-wrap: pretty;
+}
+
+.home-tile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.home-tile-figure,
+.home-shrink,
+.home-pinned {
+  max-width: var(--home-below-max);
+  margin: clamp(2rem, 5vw, 3rem) auto 0;
+  padding: 0 var(--home-media-inset);
+}
+
+.home-tile-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--home-media-radius);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.home-tile-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 720px) {
+  .home-tile-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Pinned scene — static fallback: lines stacked over the bottom of the image. */
+.home-pinned-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--home-media-radius);
+  background: #120403;
+}
+
+@media (min-width: 720px) {
+  .home-pinned-stage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.home-pinned-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.home-pinned-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 3, 2, 0.85), rgba(10, 3, 2, 0.25) 55%, transparent);
+}
+
+.home-pinned-lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1.5rem var(--home-gutter);
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 3.4vw, 2rem);
+  line-height: 1.2;
+  color: #fcf6de;
+  text-shadow: 0 2px 12px rgba(10, 3, 2, 0.6);
+  text-wrap: balance;
+}
+
+.home-pinned-line {
+  margin: 0;
+}
+
+/* Wordfill statement */
+.home-statement {
+  padding: clamp(4.5rem, 13vw, 9rem) var(--home-gutter);
+  background: var(--bg);
+  text-align: center;
+}
+
+.home-wordfill {
+  max-width: 18ch;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(
+    calc(2.1rem * var(--font-display-scale)),
+    calc(7.5vw * var(--font-display-scale)),
+    calc(4.5rem * var(--font-display-scale))
+  );
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+  text-wrap: balance;
+  view-timeline: --home-wordfill block;
+}
+
+/* Highlights row */
+.home-highlights {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.home-highlights-track {
+  --home-track-pad: max(var(--home-gutter), calc((100% - var(--home-below-max)) / 2 + var(--home-gutter)));
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem var(--home-track-pad) 1rem;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--home-track-pad);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-highlights-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-highlights-track:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.home-highlights.is-static .home-highlights-track {
+  justify-content: center;
+}
+
+.home-highlight {
+  flex: 0 0 min(76vw, 19rem);
+  scroll-snap-align: start;
+}
+
+.home-highlight-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent), var(--ls-shadow-md);
+  text-align: left;
+}
+
+.home-highlight-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  font: inherit;
+  color: inherit;
+}
+
+button.home-highlight-media {
+  cursor: zoom-in;
+}
+
+button.home-highlight-media:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.home-highlight-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .home-highlight-card:hover .home-highlight-media img {
+    transform: scale(1.04);
+  }
+}
+
+.home-highlight-body {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.home-highlight-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-below h3.home-highlight-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(1.02rem * var(--font-display-scale));
+  line-height: 1.25;
+  color: var(--heading);
+}
+
+.home-highlight-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.home-highlight-link {
+  justify-self: start;
+  margin-top: 0.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home-highlights-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0 var(--home-gutter);
+}
+
+.home-highlights.is-static .home-highlights-controls {
+  display: none;
+}
+
+.home-highlights-arrow {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 200ms, opacity 200ms;
+}
+
+.home-highlights-arrow:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 20%, transparent);
+}
+
+.home-highlights-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.home-highlights-arrow:focus-visible,
+.home-highlights-dot:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.home-highlights-arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (min-width: 720px) and (hover: hover) {
+  .home-highlights-arrow {
+    display: grid;
+  }
+}
+
+.home-highlights-dots {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.home-highlights-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 35%, transparent);
+  cursor: pointer;
+  transition: width 300ms cubic-bezier(0.2, 0.7, 0.2, 1), background 300ms;
+}
+
+.home-highlights-dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.3rem;
+}
+
+.home-highlights-dot[aria-current="true"] {
+  width: 1.5rem;
+  background: var(--text);
+}
+
+.home-highlights-progress {
+  width: min(12rem, 50vw);
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+.home-highlights-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text);
+  transform: scaleX(max(0.08, var(--progress, 0)));
+  transform-origin: left;
+}
+
+/* Get involved: 2-up half tiles */
+.home-tile-group,
+.home-sponsors-2027,
+.home-hosts {
+  max-width: var(--home-below-max);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.home-tile-group {
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--home-gutter) clamp(3rem, 7vw, 5rem);
+}
+
+.home-sponsors-2027 {
+  padding: 1.75rem var(--home-gutter) 3.5rem;
+}
+
+.home-hosts {
+  padding: 2rem var(--home-gutter) 3.5rem;
+}
+
+.home-below h2.home-group-title {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(
+    calc(1.7rem * var(--font-display-scale)),
+    calc(4.6vw * var(--font-display-scale)),
+    calc(2.6rem * var(--font-display-scale))
+  );
+  line-height: 1.12;
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+.home-tile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .home-tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.home-half-tile {
+  --home-half-pad: clamp(2rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  padding: var(--home-half-pad) 1.5rem;
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--surface-raised) 70%, var(--bg));
+}
+
+.home-half-tile-figure {
+  align-self: stretch;
+  margin: calc(-1 * var(--home-half-pad)) -1.5rem 0.75rem;
+}
+
+.home-half-tile-figure .home-tile-media {
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+}
+
+.home-below h3.home-half-tile-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(
+    calc(1.4rem * var(--font-display-scale)),
+    calc(3.2vw * var(--font-display-scale)),
+    calc(1.9rem * var(--font-display-scale))
+  );
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+.home-half-tile-lead {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.home-half-tile .home-tile-links {
+  margin-top: 0.5rem;
+}
+
+/* —— Homepage motion ——
+   Content is visible by default. initHomeReveal() adds .home-motion to #main only
+   when JS runs and reduced motion is off, so no-JS visitors and crawlers see everything. */
+
+.home-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform var(--reveal-duration) cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-i, 0) * var(--reveal-stagger));
+}
+
+.home-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-banner {
+    animation: home-banner-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+  }
+}
+
+@keyframes home-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+/* Scroll-linked scenes need scroll timelines. Without them (or with reduced motion)
+   every scene keeps the static layout above. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .festival-hero-art {
+      animation: home-hero-banner linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .festival-hero-inner {
+      animation: home-hero-inner linear both;
+      animation-timeline: view();
+      animation-range: exit 55% exit 100%;
+    }
+
+    .home-tile-figure .home-tile-media,
+    .home-shrink-frame .home-tile-media,
+    .home-half-tile-figure .home-tile-media {
+      view-timeline: --home-media block;
+    }
+
+    .home-tile-figure .home-tile-media img,
+    .home-shrink-frame .home-tile-media img,
+    .home-half-tile-figure .home-tile-media img {
+      animation:
+        home-media-settle linear both,
+        home-media-drift linear both;
+      animation-timeline: --home-media, --home-media;
+      animation-range:
+        entry 0% cover 50%,
+        cover 0% cover 100%;
+    }
+
+    .home-tile-figure .home-tile-media::after,
+    .home-shrink-frame .home-tile-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #000;
+      pointer-events: none;
+      animation: home-media-dim linear both;
+      animation-timeline: --home-media;
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* Shrink: full-bleed image eases into a rounded card. */
+    .home-shrink {
+      max-width: none;
+      padding: 0;
+    }
+
+    .home-shrink-frame {
+      animation: home-shrink linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 55%;
+    }
+
+    .home-shrink-frame .home-tile-media {
+      border-radius: calc(var(--home-media-radius) / var(--shrink-to));
+    }
+
+    @media (min-width: 1440px) {
+      .home-shrink-frame {
+        max-width: calc(var(--home-below-max) / var(--shrink-to));
+        margin-inline: auto;
+      }
+    }
+
+    /* Pinned: the stage sticks under the nav while each line takes a turn. */
+    .home-pinned {
+      max-width: none;
+      height: calc(100svh - var(--nav-height) + var(--pinned-steps) * 75svh);
+      padding: 0;
+      view-timeline: --home-pinned block;
+    }
+
+    .home-pinned-stage {
+      position: sticky;
+      top: var(--nav-height);
+      height: calc(100svh - var(--nav-height));
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+
+    .home-pinned-media img {
+      animation: home-pinned-zoom linear both;
+      animation-timeline: --home-pinned;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .home-pinned-shade {
+      background:
+        radial-gradient(ellipse at center, rgba(10, 3, 2, 0.55), rgba(10, 3, 2, 0.75)),
+        linear-gradient(to top, rgba(10, 3, 2, 0.5), transparent 60%);
+    }
+
+    .home-pinned-lines {
+      top: 0;
+      place-items: center;
+      padding: 2rem var(--home-gutter);
+      font-size: clamp(1.9rem, 6.5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    .home-pinned-line {
+      grid-area: 1 / 1;
+      max-width: 16ch;
+      text-align: center;
+      animation: home-pinned-line linear both;
+      animation-timeline: --home-pinned;
+      animation-range:
+        contain calc(var(--i) * 100% / var(--pinned-steps))
+        contain calc((var(--i) + 1) * 100% / var(--pinned-steps));
+    }
+
+    .home-pinned-line--last {
+      animation-name: home-pinned-line-last;
+    }
+
+    /* Wordfill: each word lights up in turn as the line crosses the screen. */
+    .home-wordfill-word {
+      animation: home-word-fill linear both;
+      animation-timeline: --home-wordfill;
+      animation-range:
+        cover calc(20% + var(--i) * 40% / var(--words))
+        cover calc(20% + (var(--i) + 1) * 40% / var(--words));
+    }
+  }
+}
+
+@keyframes home-hero-banner {
+  to {
+    opacity: 0.35;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes home-hero-inner {
+  to {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
+@keyframes home-media-settle {
+  from {
+    scale: var(--image-zoom-start);
+  }
+  to {
+    scale: var(--image-zoom-end);
+  }
+}
+
+@keyframes home-media-drift {
+  from {
+    translate: 0 calc(-1 * var(--parallax-shift));
+  }
+  to {
+    translate: 0 var(--parallax-shift);
+  }
+}
+
+@keyframes home-media-dim {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes home-shrink {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--shrink-to));
+  }
+}
+
+@keyframes home-pinned-zoom {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes home-pinned-line {
+  0% {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
+@keyframes home-pinned-line-last {
+  0% {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  45%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes home-word-fill {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-banner,
+  .home-highlight-media img,
+  .home-highlights-dot {
+    animation: none;
+    transition: none;
   }
 }
 
@@ -4928,18 +5629,6 @@ a.co-chair-name {
   margin: 0.5rem 0 0;
 }
 
-
-/* Homepage weather status line under the hours (links to /weather/). */
-.festival-meta-status a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-.festival-meta-status a:hover,
-.festival-meta-status a:focus-visible {
-  color: var(--festival-meta-ink);
-}
 
 /* Weather policy: current-status widget (state from site.json event.weatherStatus). */
 .weather-status { margin: 0 0 1rem; }

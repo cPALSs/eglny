@@ -56,40 +56,138 @@
         "logo": "/assets/hosts/nvcc.png"
       }
     ],
-    "headline": "Help build the 2027 festival",
-    "homeLead": "Join the team shaping this year’s celebration. Round 2 vendor applications are open through January 15.",
     "intro": "Elk Grove Lunar New Year Tết returns to Elk Grove Park this February — welcoming the Year of the Goat with a free, family-centered festival weekend: carnival, lion dance, kids programming, and live music on the main stage. Vendor fees fund the essentials. Sponsors unlock the magic.",
     "subhead": "Join weekly production calls, Discord, own a Program or Outreach lane, or step into the Site & Ops Supercommittee — we organize as a network of owners, not a stiff org chart.",
     "body": "Start by showing up to production meetings. Prefer a gift DRI, outreach Director seat, or committee Coordinator role? Browse open roles. Bringing a celebration vision? We’ll help you find a crew and a path to ship it. Steering Committee: Bao Thien Ngo (cPALSs), Thuy Pham (VACOS), and Kevin P. Nguyen (NVCC)."
   },
-  "cta": {
-    "primaryLabel": "Register as vendor",
-    "primaryHref": "/vendor-booths/",
-    "teamLabel": "Join the team",
-    "teamHref": "/team/",
-    "volunteerWeekendLabel": "Volunteer",
-    "volunteerWeekendHref": "/volunteer/",
-    "sponsorLabel": "Sponsor",
-    "sponsorHref": "/sponsorship/",
-    "programsLabel": "Sign up for activities",
-    "programsHref": "/activity-signups/",
-    "sponsorsLabel": "2026 sponsors",
-    "sponsorsHref": "/sponsorship/#past-sponsors",
-    "archiveLabel": "2026 archive",
-    "archiveHref": "https://sites.google.com/elkgrovelunarnewyear.com/www/home"
+  "homeBanner": {
+    "text": "Round 2 vendor applications are open through January 15.",
+    "label": "Register as vendor",
+    "href": "/vendor-booths/",
+    "hideAfter": "2027-01-16"
   },
-  "sneakPreview": {
-    "headline": "Sneak preview",
-    "lead": "See what's in store for the Year of the Goat!",
-    "activitiesLabel": "Shows & activities",
-    "activitiesHref": "/activities/",
-    "foodLabel": "Food menu",
-    "foodHref": "/food/",
-    "vendorsLabel": "Vendors",
-    "vendorsHref": "/vendors/",
-    "parkingLabel": "Buy parking passes",
-    "parkingHref": "/arrival-parking/#parking"
-  },
+  "homeTiles": [
+    {
+      "id": "lineup",
+      "scene": "pinned",
+      "tone": "dark",
+      "eyebrow": "Main stage",
+      "headline": "Two days of live entertainment.",
+      "lead": "Music, lion dance, and performances from our community, all weekend long.",
+      "links": [
+        { "label": "Shows & activities", "href": "/activities/", "style": "secondary" }
+      ],
+      "image": {
+        "mobile": "/assets/home/lineup-mobile.jpg",
+        "desktop": "/assets/home/lineup-desktop.jpg",
+        "alt": "Lion dancers on the main stage at Elk Grove Lunar New Year Tết 2026"
+      },
+      "lineup": true
+    },
+    {
+      "id": "statement",
+      "scene": "wordfill",
+      "text": "Free for every family. Two days. One park."
+    },
+    {
+      "id": "food",
+      "scene": "shrink",
+      "tone": "light",
+      "eyebrow": "Food",
+      "headline": "Come hungry.",
+      "lead": "Garlic noodles, lumpia, tanghulu, sugarcane juice, and plenty more from local food vendors.",
+      "links": [
+        { "label": "See the food menu", "href": "/food/", "style": "secondary" }
+      ],
+      "image": {
+        "mobile": "/assets/home/food-mobile.jpg",
+        "desktop": "/assets/home/food-desktop.jpg",
+        "alt": "Festival food: mango sticky rice, macarons, garlic noodles with shrimp, and boba tea"
+      },
+      "strip": "food"
+    },
+    {
+      "id": "shop",
+      "scene": "highlights",
+      "tone": "dark",
+      "eyebrow": "Shop",
+      "headline": "Handmade finds and Tết gifts.",
+      "lead": "Crochet dolls, jewelry, 3D-printed dragons, bilingual books, and more from local makers.",
+      "links": [
+        { "label": "Meet the vendors", "href": "/vendors/", "style": "secondary" }
+      ],
+      "image": {
+        "mobile": "/assets/home/shop-mobile.jpg",
+        "desktop": "/assets/home/shop-desktop.jpg",
+        "alt": "Vendor goods: a festival craft booth, crochet dolls, a beaded bracelet, and a crochet rose bouquet"
+      },
+      "cards": "vendors"
+    },
+    {
+      "id": "activities",
+      "scene": "highlights",
+      "tone": "light",
+      "eyebrow": "Activities",
+      "headline": "Sign up to take part.",
+      "lead": "Compete, perform, or cheer from the crowd. Register early, since spots are limited.",
+      "links": [
+        { "label": "Activity sign-ups", "href": "/activity-signups/", "style": "secondary" },
+        { "label": "Shows & activities", "href": "/activities/", "style": "tertiary" }
+      ],
+      "image": {
+        "mobile": "/assets/home/activities-mobile.jpg",
+        "desktop": "/assets/home/activities-desktop.jpg",
+        "alt": "Festival activity fliers: High School Lion Dance Competition and Star of Spring Mini-Pageant"
+      },
+      "cards": "activities"
+    },
+    {
+      "id": "visit",
+      "tone": "red",
+      "eyebrow": "Plan your visit",
+      "headline": "Park once. Stay all day.",
+      "lead": "Admission is free both days. Reserve parking ahead and check the map before you go.",
+      "links": [
+        { "label": "Buy parking passes", "href": "/arrival-parking/#parking", "style": "primary" },
+        { "label": "Festival map", "href": "/map/", "style": "secondary" }
+      ]
+    },
+    {
+      "id": "get-involved",
+      "type": "group",
+      "headline": "Help build the 2027 festival",
+      "tiles": [
+        {
+          "id": "involved-vendors",
+          "eyebrow": "Vendor booths",
+          "headline": "Sell at the festival.",
+          "lead": "Food, merchandise, and nonprofit booths. See fees, dates, and what you need.",
+          "links": [{ "label": "Register as vendor", "href": "/vendor-booths/", "style": "secondary" }]
+        },
+        {
+          "id": "involved-sponsor",
+          "eyebrow": "Sponsorship",
+          "headline": "Keep the festival free.",
+          "lead": "Partner with us to bring a free celebration to every family in Elk Grove.",
+          "links": [{ "label": "Sponsor", "href": "/sponsorship/", "style": "secondary" }]
+        },
+        {
+          "id": "involved-team",
+          "eyebrow": "Team",
+          "headline": "Help plan the weekend.",
+          "lead": "Join weekly production calls and take on a seat that fits your skills.",
+          "links": [{ "label": "Join the team", "href": "/team/", "style": "secondary" }]
+        },
+        {
+          "id": "involved-volunteer",
+          "eyebrow": "Volunteering",
+          "headline": "Lend a hand.",
+          "lead": "Help out on festival weekend or take on a small skills project.",
+          "links": [{ "label": "Volunteer", "href": "/volunteer/", "style": "secondary" }]
+        }
+      ]
+    }
+  ],
   "apply": {
     "email": "contact@eglny.com",
     "emailSubject": "LNY 2027 team interest",

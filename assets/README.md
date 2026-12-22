@@ -10,7 +10,7 @@
 | `eglny-logotype.svg` | Nav wordmark (tight viewBox). Dark fill `#fcf6de`; light theme solid brand red (`--accent`) through the letters |
 | `eglny-logo-square.png` | Earlier square lockup |
 | `eglny-logo.png` | Full lockup (optional) |
-| `amber-lua-wash.jpg` | Home festival meta info box wash (Amber Lua; ~927×1200 JPEG ≈62 KB) |
+| `amber-lua-wash.jpg` | Fill for the home date/place/admission type, and the red Visit tile (Amber Lua; ~927×1200 JPEG ≈62 KB) |
 
 Logotype art uses **Colo Pro** + **Hemgjord Lettering** baked into the PNG. Do **not** ship those as webfonts. Live UI copy uses Metropolis only.
 
@@ -32,11 +32,33 @@ Cached Instagram profile pictures (legacy EGLNY copies). Canonical roster + avat
 
 | File | Use |
 |------|-----|
-| `golden-goat-01.jpg` | Home hero banner (1280×670) |
-| `golden-goat-01-2x.jpg` | Home hero srcset 2× (1920×1005) |
+| `golden-goat-wide.jpg` / `-wide-2x.jpg` | Home hero, 720px and up (16:10, 1280×800 / 1920×1200) |
+| `golden-goat-tall.jpg` / `-tall-2x.jpg` | Home hero on phones (6:7, 840×980 / 1260×1470; left lion body cropped, head kept) |
+| `golden-goat-01.jpg` / `-01-2x.jpg` | Old hero with the logo and date baked in (no longer used) |
 | `save-the-date-2027.jpg` | Legacy save-the-date flier (kept) |
 
+The hero art has no text. The facts lines under the art carry the date and place. Both crops come from the 3000×3000 master `Golden Goat 01.svg` (Marketing Assets/Graphics): render it in Chrome (ImageMagick drops the goat's glow), cut 3000×1875 at y=400 for wide and 1760×2053 at x=770, y=390 for tall. The tall crop uses a copy of the master with the background layer slid 415px left, so the crop shows the background's far-right edge while the lions stay put.
+
 Crane Child site exports retired — masters in Marketing Assets `Deprecated/`.
+
+## Homepage tile art (`home/`)
+
+Each homepage tile in `data/site.json` → `homeTiles` points at a mobile and a desktop image. Swap a file under the same name and rerun the derivative build to replace a graphic. No code change needed. Alt text lives in `site.json` (`image.alt`), so update it when the picture changes.
+
+| File | Size | Tile |
+|------|------|------|
+| `lineup-mobile.jpg` / `lineup-desktop.jpg` | 1080×1350 / 1920×1080 | Main stage (pinned scene) |
+| `food-mobile.jpg` / `food-desktop.jpg` | 1080×1350 / 1920×1080 | Food (shrink scene) |
+| `shop-mobile.jpg` / `shop-desktop.jpg` | 1080×1350 / 1920×1080 | Shop |
+| `activities-mobile.jpg` / `activities-desktop.jpg` | 1080×1350 / 1920×1080 | Activities |
+| *(optional)* `involved-*.jpg` | 1440×960 | Get involved half tiles (`tiles[].image`) |
+
+- **Mobile (4:5)** shows below 720px wide; **desktop (16:9)** above.
+- **Safe zone:** keep faces and key text inside the middle 80%. Images zoom in up to about 18% and drift a few percent as you scroll, and the pinned Lineup image fills the whole screen (cropped to the phone's shape), so edges get cut.
+- **Pinned Lineup image:** the highlight lines in `data/lineup-2027.json` are drawn over the center on a dark shade. Avoid busy text in the middle of the art.
+- Don't bake headlines into the art. Tile text is live HTML from `site.json`.
+
+Current files are placeholders composed from 2026 festival, food menu, vendor directory, and flier photos.
 
 ## Display derivatives
 
@@ -44,7 +66,7 @@ Page views load WebP derivatives. The lightbox uses a view-size file at 100% and
 
 | Suffix | Use |
 |---|---|
-| `*-thumb.webp` | Small page images (food photos/logos, vendor marks, roster, posters, fliers) |
+| `*-thumb.webp` | Small page images (food photos/logos, vendor marks, roster, posters, fliers); 640px homepage tile art for phones |
 | `*-display.webp` | Sponsor and host logos sized for cards |
 | `*-view.webp` | Lightbox at 100%, longest side 1600px. Also a `srcset` candidate for large page images |
 

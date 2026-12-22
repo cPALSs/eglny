@@ -711,29 +711,12 @@
     };
   }
 
-  /** Homepage status line: one status if both days match, else "Sat: … · Sun: …". */
-  function weatherStatusLine(event) {
-    const byDay = event?.weatherStatusByDay ?? {};
-    const sat = byDay.sat ?? event?.weatherStatus;
-    const sun = byDay.sun ?? event?.weatherStatus;
-    if (!sat && !sun) return "";
-    const text = sat === sun ? `Status: ${sat}` : `Sat: ${sat} · Sun: ${sun}`;
-    const href = event?.weatherStatusHref || "/arrival-parking/#weather-watch";
-    return `<p class="festival-meta-detail festival-meta-status"><a href="${escapeHtml(href)}" data-weather-status>${escapeHtml(text)}</a></p>`;
-  }
-
-  function festivalMetaIcon(kind) {
-    const icons = {
-      calendar: `<svg class="festival-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`,
-      pin: `<svg class="festival-meta-icon festival-meta-icon--pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>`,
-      people: `<svg class="festival-meta-icon festival-meta-icon--people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-    };
-    return icons[kind] ?? "";
-  }
-
-  const HERO_GOLDEN_GOAT_SRC = "/assets/hero/golden-goat-01.jpg";
-  const HERO_GOLDEN_GOAT_SRCSET =
-    "/assets/hero/golden-goat-01.jpg 1280w, /assets/hero/golden-goat-01-2x.jpg 1920w";
+  /* Text-free hero art: tight 6:7 crop for phones, 16:10 crop from 720px up. */
+  const HERO_GOLDEN_GOAT_TALL_SRC = "/assets/hero/golden-goat-tall.jpg";
+  const HERO_GOLDEN_GOAT_TALL_SRCSET =
+    "/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w";
+  const HERO_GOLDEN_GOAT_WIDE_SRCSET =
+    "/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w";
   const HERO_GOLDEN_GOAT_SIZES = "100vw";
 
   function renderFestivalHosts(site) {
@@ -778,67 +761,41 @@
     const hero = site.hero ?? {};
     const dates = splitEventDates(event);
     const venue = event.venueShort || event.venue || "Elk\u00A0Grove Park";
-    const address = event.address || "";
-    const freeLine = event.admissionLabel || "Free community celebration";
     const title =
       event.name ||
       site.meta?.siteName ||
       "Elk Grove Lunar New Year Tết";
-    const lead =
-      hero.festivalLead ||
-      "A free family weekend of heritage, food, entertainment, and community — honoring where we come from and celebrating where we’re headed.";
+    const display = hero.display || event.zodiacYear || "Year of the Goat";
     const keepElkGrove = (s) =>
       String(s)
         .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
         .replace(/Elk Grove/g, "Elk\u00A0Grove");
-    const leadHtml = escapeHtml(lead);
 
     return `
       <section class="festival-hero" aria-label="Festival highlight">
-        <img
-          class="festival-hero-banner"
-          src="${HERO_GOLDEN_GOAT_SRC}"
-          srcset="${HERO_GOLDEN_GOAT_SRCSET}"
-          sizes="${HERO_GOLDEN_GOAT_SIZES}"
-          alt="EGLNY Tết — February 13–14 at Elk Grove Park. Golden goat with lion dancers."
-          width="1280"
-          height="670"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <div class="festival-hero-art">
+          <picture>
+            <source media="(min-width: 720px)" srcset="${HERO_GOLDEN_GOAT_WIDE_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" width="1280" height="800" />
+            <img
+              class="festival-hero-banner"
+              src="${HERO_GOLDEN_GOAT_TALL_SRC}"
+              srcset="${HERO_GOLDEN_GOAT_TALL_SRCSET}"
+              sizes="${HERO_GOLDEN_GOAT_SIZES}"
+              alt="Three lion dancers leap around a golden goat."
+              width="840"
+              height="980"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}: ${escapeHtml(display)}</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+        </div>
         <div class="festival-hero-inner">
-          <h1 class="festival-hero-title">${escapeHtml(keepElkGrove(title))}</h1>
-          <p class="festival-hero-lead">${leadHtml}</p>
-          <div class="festival-hero-meta" role="group" aria-label="Event details">
-            <div class="festival-meta-item">
-              ${festivalMetaIcon("calendar")}
-              <div>
-                <p class="festival-meta-label festival-meta-label--tabular">${escapeHtml(dates.datePrimary)}</p>
-                <p class="festival-meta-detail">${escapeHtml(
-                  [dates.weekdayHint, dates.timePrimary].filter(Boolean).join(" · "),
-                )}</p>
-                ${weatherStatusLine(event)}
-              </div>
-            </div>
-            <div class="festival-meta-item">
-              ${festivalMetaIcon("pin")}
-              <div>
-                <p class="festival-meta-label">${escapeHtml(keepElkGrove(String(venue)).toUpperCase())}</p>
-                ${address ? `<p class="festival-meta-detail">${escapeHtml(keepElkGrove(address))}</p>` : ""}
-              </div>
-            </div>
-            <div class="festival-meta-item">
-              ${festivalMetaIcon("people")}
-              <div>
-                <p class="festival-meta-label">Free Admission</p>
-                <p class="festival-meta-detail">${escapeHtml(
-                  String(freeLine).replace(/^free(\s+admission)?\s+/i, "").toUpperCase() ||
-                    "COMMUNITY CELEBRATION",
-                )}</p>
-              </div>
-            </div>
+          <div class="festival-hero-facts" role="group" aria-label="Event details">
+            <p>${escapeHtml(dates.datePrimary)}</p>
+            <p>${escapeHtml(keepElkGrove(String(venue)))}</p>
+            <p>Free Admission</p>
           </div>
-          ${renderFestivalHosts(site)}
         </div>
       </section>
     `;
@@ -2061,26 +2018,16 @@
           </div>`;
   }
 
-  /** Random food + vendor photo trains for the homepage sneak preview. */
-  function renderHomePreviewTrains(foodMenu, vendorsDirectory, sneak = {}) {
-    const foodItems = shuffleCopy(collectHomeFoodTrainItems(foodMenu)).slice(0, 20);
-    const vendorItems = shuffleCopy(collectHomeVendorTrainItems(vendorsDirectory));
-    const foodHtml = renderHomePreviewTrain({
+  /** Random food photo train under the homepage Food tile. */
+  function renderHomeFoodStrip(foodMenu) {
+    const html = renderHomePreviewTrain({
       id: "home-food-train",
-      label: sneak.foodTrainLabel ?? "Food photos",
-      items: foodItems,
+      label: "Food photos",
+      items: shuffleCopy(collectHomeFoodTrainItems(foodMenu)).slice(0, 20),
       group: "home-food-train",
       scrollDir: 1,
     });
-    const vendorHtml = renderHomePreviewTrain({
-      id: "home-vendor-train",
-      label: sneak.vendorsTrainLabel ?? "Vendor photos",
-      items: vendorItems,
-      group: "home-vendor-train",
-      scrollDir: -1,
-    });
-    if (!foodHtml && !vendorHtml) return "";
-    return `<div class="home-preview-trains">${foodHtml}${vendorHtml}</div>`;
+    return html ? `<div class="home-preview-trains" data-reveal style="--reveal-i:1">${html}</div>` : "";
   }
 
   function initHomePreviewTrains(root = document) {
@@ -2337,6 +2284,391 @@
     });
   }
 
+  /* —— Homepage tiles (apple.com-style stack; copy lives in site.json homeTiles) —— */
+
+  const HOME_TONES = new Set(["dark", "light", "red"]);
+  const HOME_BUTTON_STYLES = new Set(["primary", "secondary", "tertiary"]);
+  const HOME_HIGHLIGHT_DOTS_MAX = 8;
+
+  function homeRevealAttrs(index) {
+    return ` data-reveal style="--reveal-i:${index}"`;
+  }
+
+  function homeImageSrcset(src, fullWidth) {
+    const derived = window.EglnyImg?.srcset ? window.EglnyImg.srcset(src) : "";
+    return [derived, `${src} ${fullWidth}w`].filter(Boolean).join(", ");
+  }
+
+  /** Mobile 4:5 art below 720px, desktop art above. */
+  function renderHomePicture(image, { className = "home-tile-media", sizes = "100vw", desktopWidth = 1920 } = {}) {
+    if (!image?.mobile && !image?.desktop) return "";
+    const mobile = homeAssetSrc(image.mobile || image.desktop);
+    const desktop = homeAssetSrc(image.desktop || image.mobile);
+    return `<picture class="${className}">
+          <source media="(min-width: 720px)" srcset="${escapeHtml(homeImageSrcset(desktop, desktopWidth))}" sizes="${escapeHtml(sizes)}" />
+          <img src="${escapeHtml(mobile)}" srcset="${escapeHtml(homeImageSrcset(mobile, 1080))}" sizes="${escapeHtml(sizes)}" data-full-src="${escapeHtml(mobile)}" alt="${escapeHtml(image.alt || "")}" width="1080" height="1350" loading="lazy" decoding="async" />
+        </picture>`;
+  }
+
+  function renderHomeTileLinks(links, revealIndex) {
+    const buttons = (links ?? [])
+      .filter((link) => link?.label && link?.href)
+      .slice(0, 2)
+      .map((link) => {
+        const style = HOME_BUTTON_STYLES.has(link.style) ? link.style : "secondary";
+        const external = /^https?:/i.test(link.href) ? ' target="_blank" rel="noopener"' : "";
+        return `<a class="ls-btn ls-btn--${style} btn btn-${style}" href="${escapeHtml(link.href)}"${external}>${escapeHtml(link.label)}</a>`;
+      })
+      .join("");
+    if (!buttons) return "";
+    const reveal = revealIndex == null ? "" : homeRevealAttrs(revealIndex);
+    return `<div class="home-tile-links"${reveal}>${buttons}</div>`;
+  }
+
+  function renderHomeTileCopy(tile) {
+    let i = 0;
+    const eyebrow = tile.eyebrow
+      ? `<p class="home-tile-eyebrow"${homeRevealAttrs(i++)}>${escapeHtml(tile.eyebrow)}</p>`
+      : "";
+    const title = `<h2 class="home-tile-title" id="home-tile-${escapeHtml(tile.id)}-title"${homeRevealAttrs(i++)}>${escapeHtml(tile.headline ?? "")}</h2>`;
+    const lead = tile.lead ? `<p class="home-tile-lead"${homeRevealAttrs(i++)}>${escapeHtml(tile.lead)}</p>` : "";
+    const links = renderHomeTileLinks(tile.links, i);
+    return `<div class="home-tile-copy">${eyebrow}${title}${lead}${links}</div>`;
+  }
+
+  function homeToneAttrs(tone) {
+    return tone === "light" ? "" : ' data-ls-theme="vermillion" data-ls-scheme="dark"';
+  }
+
+  function firstSentence(text) {
+    const raw = String(text ?? "").trim();
+    return raw.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? raw;
+  }
+
+  function collectHomeActivityCards(site) {
+    const summaries = new Map((site?.activities?.programs ?? []).map((program) => [program.id, program]));
+    const seen = new Set();
+    const cards = [];
+    const add = (item) => {
+      if (!item?.id || seen.has(item.id) || !item.flier?.src || !item.ctaHref) return;
+      seen.add(item.id);
+      const program = summaries.get(item.id);
+      const src = homeAssetSrc(item.flier.src);
+      cards.push({
+        image: { src, alt: item.flier.alt || item.title },
+        lightbox: { group: "home-activity-cards", caption: item.title },
+        title: item.title,
+        body: program?.summary || firstSentence(item.body),
+        link: { label: item.ctaLabel || "Sign up", href: item.ctaHref },
+      });
+    };
+    for (const program of site?.activitySignups?.programs ?? []) {
+      add(program);
+      (program.subsections ?? []).forEach(add);
+    }
+    (site?.activities?.programs ?? []).forEach(add);
+    return cards;
+  }
+
+  function collectHomeVendorCards(vendorsDirectory) {
+    return shuffleCopy(collectHomeVendorTrainItems(vendorsDirectory)).map((item) => ({
+      image: { src: item.src, alt: item.alt },
+      lightbox: { group: "home-vendor-cards", caption: item.title, video: item.video },
+      title: item.title,
+    }));
+  }
+
+  function collectHomeLineupCards(lineup) {
+    return (lineup?.acts ?? [])
+      .filter((act) => act?.name)
+      .map((act) => ({
+        image: act.photo ? { src: homeAssetSrc(act.photo), alt: act.photoAlt || act.name } : null,
+        eyebrow: [act.day, act.time, act.stage].filter(Boolean).join(" · "),
+        title: act.name,
+        body: act.blurb,
+        link: act.href ? { label: act.linkLabel || "Learn more", href: act.href } : null,
+      }));
+  }
+
+  function renderHomeHighlightCard(card, index) {
+    let media = "";
+    if (card.image?.src) {
+      const img = `<img src="${escapeHtml(thumbSrc(card.image.src))}"${responsiveImgAttrs(
+        card.image.src,
+        "(min-width: 720px) 20rem, 76vw",
+      )} data-full-src="${escapeHtml(card.image.src)}" alt="${card.lightbox ? "" : escapeHtml(card.image.alt || "")}" width="640" height="800" loading="lazy" decoding="async" />`;
+      media = card.lightbox
+        ? `<button type="button" class="home-highlight-media" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
+            card.image.src,
+          )}"${
+            card.lightbox.video
+              ? ` data-ls-lightbox-video="${escapeHtml(card.lightbox.video)}" data-ls-lightbox-poster="${escapeHtml(card.image.src)}"`
+              : ""
+          } data-ls-lightbox-alt="${escapeHtml(card.image.alt || "")}" data-ls-lightbox-caption="${escapeHtml(
+            card.lightbox.caption || card.title || "",
+          )}" data-ls-lightbox-group="${escapeHtml(card.lightbox.group)}" aria-label="${escapeHtml(
+            `View photo: ${card.image.alt || card.title || ""}`,
+          )}">${img}</button>`
+        : `<div class="home-highlight-media">${img}</div>`;
+    }
+    const external = card.link && /^https?:/i.test(card.link.href) ? ' target="_blank" rel="noopener"' : "";
+    return `
+            <li class="home-highlight"${homeRevealAttrs(Math.min(index, 3))}>
+              <article class="home-highlight-card">
+                ${media}
+                <div class="home-highlight-body">
+                  ${card.eyebrow ? `<p class="home-highlight-eyebrow">${escapeHtml(card.eyebrow)}</p>` : ""}
+                  <h3 class="home-highlight-title">${escapeHtml(card.title ?? "")}</h3>
+                  ${card.body ? `<p class="home-highlight-text">${escapeHtml(card.body)}</p>` : ""}
+                  ${
+                    card.link
+                      ? `<a class="home-highlight-link" href="${escapeHtml(card.link.href)}"${external}>${escapeHtml(card.link.label)}</a>`
+                      : ""
+                  }
+                </div>
+              </article>
+            </li>`;
+  }
+
+  /** Swipeable "Get the highlights" row: snap cards, dots (or a progress bar), arrows on desktop. */
+  function renderHomeHighlights({ id, label, cards }) {
+    if (!cards?.length) return "";
+    const items = cards.map(renderHomeHighlightCard).join("");
+    const indicator =
+      cards.length <= HOME_HIGHLIGHT_DOTS_MAX
+        ? `<div class="home-highlights-dots">${cards
+            .map(
+              (card, i) =>
+                `<button type="button" class="home-highlights-dot" aria-label="${escapeHtml(
+                  `Show ${card.title || `card ${i + 1}`}`,
+                )}" aria-controls="${escapeHtml(id)}" aria-current="${i === 0 ? "true" : "false"}"></button>`,
+            )
+            .join("")}</div>`
+        : `<div class="home-highlights-progress" aria-hidden="true"><span></span></div>`;
+    return `
+          <div class="home-highlights" data-home-highlights>
+            <ul class="home-highlights-track" id="${escapeHtml(id)}" tabindex="0" aria-label="${escapeHtml(label)}">
+              ${items}
+            </ul>
+            <div class="home-highlights-controls">
+              <button type="button" class="home-highlights-arrow" data-dir="-1" aria-label="Previous" aria-controls="${escapeHtml(id)}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              ${indicator}
+              <button type="button" class="home-highlights-arrow" data-dir="1" aria-label="Next" aria-controls="${escapeHtml(id)}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>`;
+  }
+
+  /** Image pinned under the sticky nav while short lines take turns over it. */
+  function renderHomePinned(tile, lineup) {
+    const lines = (lineup?.highlights?.length ? lineup.highlights : tile.lines ?? []).filter(Boolean);
+    const media = renderHomePicture(tile.image, { className: "home-tile-media home-pinned-media" });
+    if (!media && !lines.length) return "";
+    const last = lines.length - 1;
+    const items = lines
+      .map(
+        (line, i) =>
+          `<li class="home-pinned-line${i === last ? " home-pinned-line--last" : ""}" style="--i:${i}">${escapeHtml(line)}</li>`,
+      )
+      .join("");
+    return `
+          <div class="home-pinned" style="--pinned-steps:${Math.max(lines.length, 1)}">
+            <div class="home-pinned-stage">
+              ${media}
+              <div class="home-pinned-shade" aria-hidden="true"></div>
+              ${items ? `<ol class="home-pinned-lines">${items}</ol>` : ""}
+            </div>
+          </div>`;
+  }
+
+  function renderHomeWordfill(tile) {
+    const words = String(tile.text ?? "").split(/\s+/).filter(Boolean);
+    if (!words.length) return "";
+    const spans = words
+      .map((word, i) => `<span class="home-wordfill-word" style="--i:${i}">${escapeHtml(word)}</span>`)
+      .join(" ");
+    return `
+        <section class="content-section home-statement" id="${escapeHtml(tile.id ?? "statement")}">
+          <p class="home-wordfill" style="--words:${words.length}">${spans}</p>
+        </section>`;
+  }
+
+  function renderHomeTileGroup(group) {
+    const id = escapeHtml(group.id ?? "get-involved");
+    const tiles = (group.tiles ?? [])
+      .map((tile, index) => {
+        const figure = tile.image
+          ? `<div class="home-half-tile-figure">${renderHomePicture(tile.image, {
+              sizes: "(min-width: 720px) 50vw, 100vw",
+              desktopWidth: 1440,
+            })}</div>`
+          : "";
+        return `
+            <article class="home-half-tile"${homeRevealAttrs(index % 2)}>
+              ${figure}
+              ${tile.eyebrow ? `<p class="home-tile-eyebrow">${escapeHtml(tile.eyebrow)}</p>` : ""}
+              <h3 class="home-half-tile-title">${escapeHtml(tile.headline ?? "")}</h3>
+              ${tile.lead ? `<p class="home-half-tile-lead">${escapeHtml(tile.lead)}</p>` : ""}
+              ${renderHomeTileLinks(tile.links)}
+            </article>`;
+      })
+      .join("");
+    return `
+        <section class="content-section home-tile-group" id="${id}" aria-labelledby="home-${id}-title">
+          ${group.headline ? `<h2 class="home-group-title" id="home-${id}-title"${homeRevealAttrs(0)}>${escapeHtml(group.headline)}</h2>` : ""}
+          <div class="home-tile-grid">${tiles}</div>
+        </section>`;
+  }
+
+  function renderHomeTile(tile, ctx) {
+    if (!tile) return "";
+    if (tile.type === "group") return renderHomeTileGroup(tile);
+    if (tile.scene === "wordfill") return renderHomeWordfill(tile);
+    const tone = HOME_TONES.has(tile.tone) ? tile.tone : "light";
+    const scene = ["pinned", "shrink", "highlights"].includes(tile.scene) ? tile.scene : "plain";
+    let body = "";
+    if (scene === "pinned") {
+      body = renderHomePinned(tile, ctx.lineup);
+    } else if (scene === "shrink" && tile.image) {
+      body = `<div class="home-shrink"><div class="home-shrink-frame">${renderHomePicture(tile.image)}</div></div>`;
+    } else if (tile.image) {
+      body = `<div class="home-tile-figure"${homeRevealAttrs(1)}>${renderHomePicture(tile.image)}</div>`;
+    }
+    if (tile.lineup) {
+      body += renderHomeHighlights({
+        id: `home-${tile.id}-acts`,
+        label: "Lineup",
+        cards: collectHomeLineupCards(ctx.lineup),
+      });
+    }
+    if (tile.strip === "food") body += renderHomeFoodStrip(ctx.foodMenu);
+    if (tile.cards === "vendors") {
+      body += renderHomeHighlights({
+        id: `home-${tile.id}-cards`,
+        label: "Vendor photos",
+        cards: collectHomeVendorCards(ctx.vendorsDirectory),
+      });
+    } else if (tile.cards === "activities") {
+      body += renderHomeHighlights({
+        id: `home-${tile.id}-cards`,
+        label: "Activities to sign up for",
+        cards: collectHomeActivityCards(ctx.site),
+      });
+    }
+    const id = escapeHtml(tile.id);
+    return `
+        <section class="content-section home-tile home-tile--${tone} home-scene-${scene}" id="${id}"${homeToneAttrs(
+          tone,
+        )} aria-labelledby="home-tile-${id}-title">
+          ${renderHomeTileCopy(tile)}
+          ${body}
+        </section>`;
+  }
+
+  /** ctx: { site, lineup, foodMenu, vendorsDirectory } */
+  function renderHomeTiles(ctx) {
+    return (ctx.site?.homeTiles ?? []).map((tile) => renderHomeTile(tile, ctx)).join("");
+  }
+
+  /** Slim announcement under the hero; gone from local midnight on hideAfter. */
+  function renderHomeBanner(banner, now = new Date()) {
+    if (!banner?.text) return "";
+    if (banner.hideAfter) {
+      const cutoff = new Date(`${banner.hideAfter}T00:00:00`);
+      if (!Number.isNaN(cutoff.getTime()) && now >= cutoff) return "";
+    }
+    const link =
+      banner.href && banner.label
+        ? `<a class="ls-btn ls-btn--secondary btn btn-secondary home-banner-link" href="${escapeHtml(banner.href)}">${escapeHtml(
+            banner.label,
+          )}</a>`
+        : "";
+    return `
+      <aside class="home-banner" aria-label="Announcement">
+        <p class="home-banner-text">${escapeHtml(banner.text)}</p>
+        ${link}
+      </aside>`;
+  }
+
+  function renderHomeHosts(site) {
+    const hosts = renderFestivalHosts(site);
+    return hosts ? `<section class="content-section home-hosts">${hosts}</section>` : "";
+  }
+
+  /** Fade [data-reveal] elements up once as they enter the screen. Skipped under reduced motion. */
+  function initHomeReveal(root = document.getElementById("main")) {
+    if (!root) return;
+    const targets = [...root.querySelectorAll("[data-reveal]")];
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!targets.length || reduceMotion || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.1 },
+    );
+    root.classList.add("home-motion");
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  function initHomeHighlights(root = document) {
+    const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    root.querySelectorAll("[data-home-highlights]").forEach((wrap) => {
+      const track = wrap.querySelector(".home-highlights-track");
+      if (!track || track.dataset.bound === "1") return;
+      track.dataset.bound = "1";
+      const items = [...track.children];
+      const dots = [...wrap.querySelectorAll(".home-highlights-dot")];
+      const arrows = [...wrap.querySelectorAll(".home-highlights-arrow")];
+      const progress = wrap.querySelector(".home-highlights-progress");
+      const step = () => {
+        const first = items[0];
+        if (!first) return 0;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return first.getBoundingClientRect().width + gap;
+      };
+      const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const max = maxScroll();
+        const left = track.scrollLeft;
+        const span = step();
+        const active = left >= max - 2 ? items.length - 1 : Math.min(items.length - 1, span ? Math.round(left / span) : 0);
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
+        arrows.forEach((arrow) => {
+          arrow.disabled = arrow.dataset.dir === "-1" ? left <= 2 : left >= max - 2;
+        });
+        if (progress) progress.style.setProperty("--progress", max ? String(left / max) : "1");
+        wrap.classList.toggle("is-static", max <= 2);
+      };
+      const queue = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+      track.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      dots.forEach((dot, i) =>
+        dot.addEventListener("click", () => {
+          const item = items[i];
+          if (item) track.scrollTo({ left: item.offsetLeft - items[0].offsetLeft, behavior });
+        }),
+      );
+      arrows.forEach((arrow) =>
+        arrow.addEventListener("click", () => track.scrollBy({ left: Number(arrow.dataset.dir) * step(), behavior })),
+      );
+      update();
+    });
+  }
+
   /** Homepage thank-you block — same 2027 copy + tiers as /sponsorship/. */
   function renderHomeSponsors2027(sponsorship, sponsors2027Data) {
     const tiersHtml = renderSponsorTierHtml(sponsors2027Data, {
@@ -2348,7 +2680,7 @@
     if (!tiersHtml) return "";
     const title = "Thank you to our partners and sponsors!";
     return `
-          <section class="content-section home-build-cta home-sponsors-2027">
+          <section class="content-section home-sponsors-2027">
             <h2>${escapeHtml(title)}</h2>
             ${tiersHtml}
           </section>`;
@@ -4294,8 +4626,12 @@
     renderSponsorshipPage,
     renderSponsorTierHtml,
     renderHomeSponsors2027,
-    renderHomePreviewTrains,
+    renderHomeBanner,
+    renderHomeTiles,
+    renderHomeHosts,
     initHomePreviewTrains,
+    initHomeHighlights,
+    initHomeReveal,
     loadSkuCatalog,
     renderHostActivations,
     initHostPageToc,

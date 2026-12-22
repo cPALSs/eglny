@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="/assets/hero/golden-goat-01.jpg" imagesrcset="/assets/hero/golden-goat-01.jpg 1280w, /assets/hero/golden-goat-01-2x.jpg 1920w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-tall.jpg" imagesrcset="/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w" imagesizes="100vw" media="(max-width: 719px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-wide.jpg" imagesrcset="/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w" imagesizes="100vw" media="(min-width: 720px)" fetchpriority="high" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -115,76 +116,97 @@
   <main class="page-wrap page-wrap--festival-home" id="main">
     <div id="seo-prerender" class="seo-prerender">
       <section class="festival-hero" aria-label="Festival highlight">
-        <img
-          class="festival-hero-banner"
-          src="/assets/hero/golden-goat-01.jpg"
-          srcset="/assets/hero/golden-goat-01.jpg 1280w, /assets/hero/golden-goat-01-2x.jpg 1920w"
-          sizes="100vw"
-          alt="EGLNY Tết — February 13–14 at Elk Grove Park. Golden goat with lion dancers."
-          width="1280"
-          height="670"
-          decoding="async"
-          fetchpriority="high"
-        />
+        <div class="festival-hero-art">
+          <picture>
+            <source media="(min-width: 720px)" srcset="/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w" sizes="100vw" width="1280" height="800" />
+            <img
+              class="festival-hero-banner"
+              src="/assets/hero/golden-goat-tall.jpg"
+              srcset="/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w"
+              sizes="100vw"
+              alt="Three lion dancers leap around a golden goat."
+              width="840"
+              height="980"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <h1 class="festival-hero-display"><span class="ls-sr-only">Elk Grove Lunar New Year Tết: Year of the Goat</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+        </div>
         <div class="festival-hero-inner">
-          <h1 class="festival-hero-title">Elk Grove Lunar New Year Tết</h1>
-          <p class="festival-hero-lead">A free family weekend of heritage, food, entertainment, and community — honoring where we come from and celebrating where we’re headed.</p>
-          <div class="festival-hero-meta" role="group" aria-label="Event details">
-            <div class="festival-meta-item">
-              <svg class="festival-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-              <div>
-                <p class="festival-meta-label festival-meta-label--tabular">FEB 13–14, 2027</p>
-                <p class="festival-meta-detail">SAT &amp; SUN · 11 AM–7 PM</p>
-                <p class="festival-meta-detail festival-meta-status"><a href="/weather/" data-weather-status>Status: Planning</a></p>
-              </div>
-            </div>
-            <div class="festival-meta-item">
-              <svg class="festival-meta-icon festival-meta-icon--pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <div>
-                <p class="festival-meta-label">ELK GROVE PARK</p>
-                <p class="festival-meta-detail">9950 Elk Grove Florin Rd, Elk Grove, CA</p>
-              </div>
-            </div>
-            <div class="festival-meta-item">
-              <svg class="festival-meta-icon festival-meta-icon--people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <div>
-                <p class="festival-meta-label">Free Admission</p>
-                <p class="festival-meta-detail">COMMUNITY CELEBRATION</p>
-              </div>
-            </div>
-          </div>
-          <div class="festival-hosts" aria-label="Hosted by">
-            <p class="festival-hosts-label">Hosted by</p>
-            <div class="festival-hosts-row">
-              <a class="festival-host" href="https://www.cpalss.com/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/cpalss-display.webp" data-full-src="/assets/hosts/cpalss.png" alt="Community Partners Advocate of Little Saigon Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
-                <span class="festival-host-label">cPALSs</span>
-              </a>
-              <a class="festival-host" href="https://vacos.org/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/vacos-display.webp" data-full-src="/assets/hosts/vacos.png" alt="Vietnamese American Community of Sacramento" width="120" height="120" loading="lazy" decoding="async" /></span>
-                <span class="festival-host-label">VACOS</span>
-              </a>
-              <a class="festival-host" href="https://www.facebook.com/norcalvietnamesechamber/" target="_blank" rel="noopener noreferrer">
-                <span class="festival-host-mark"><img src="/assets/hosts/nvcc-display.webp" data-full-src="/assets/hosts/nvcc.png" alt="NorCal Vietnamese Chamber of Commerce" width="120" height="120" loading="lazy" decoding="async" /></span>
-                <span class="festival-host-label">NVCC</span>
-              </a>
-            </div>
+          <div class="festival-hero-facts" role="group" aria-label="Event details">
+            <p>FEB 13–14, 2027</p>
+            <p>Elk Grove Park</p>
+            <p>Free Admission</p>
           </div>
         </div>
       </section>
+      <aside class="home-banner" aria-label="Announcement">
+        <p class="home-banner-text">Round 2 vendor applications are open through January 15.</p> <a class="btn btn-secondary" href="/vendor-booths/">Register as vendor</a>
+      </aside>
       <div class="home-below">
-        <div class="home-cta-columns">
-          <section class="content-section">
-            <h2>Help build the 2027 festival</h2>
-            <p>Join the team shaping this year’s celebration. Round 2 vendor applications are open through January 15.</p>
-            <p><a class="ls-btn ls-btn--primary btn btn-primary" href="/vendor-booths/">Register as vendor</a> <a class="ls-btn ls-btn--secondary btn btn-secondary" href="/vendor-booths/">Register as vendor</a></p>
-          </section>
-          <section class="content-section">
-            <h2>Fund the experience</h2>
-            <p></p>
-            <p><a class="ls-btn ls-btn--secondary btn btn-secondary" href="undefined">undefined</a> <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="https://drive.google.com/file/d/1rrwG0v8IZRp4qqH6nlx_c8PQZM2kynkT/view" target="_blank" rel="noopener">Sponsorship packet</a></p>
-          </section>
-        </div>
+        <section class="content-section home-tile" id="lineup">
+          <p class="home-tile-eyebrow">Main stage</p>
+          <h2>Two days of live entertainment.</h2>
+          <p>Music, lion dance, and performances from our community, all weekend long.</p>
+          <p class="home-tile-links"><a class="btn btn-secondary" href="/activities/">Shows &amp; activities</a></p>
+        </section>
+        <section class="content-section home-statement" id="statement">
+          <p class="home-wordfill">Free for every family. Two days. One park.</p>
+        </section>
+        <section class="content-section home-tile" id="food">
+          <p class="home-tile-eyebrow">Food</p>
+          <h2>Come hungry.</h2>
+          <p>Garlic noodles, lumpia, tanghulu, sugarcane juice, and plenty more from local food vendors.</p>
+          <p class="home-tile-links"><a class="btn btn-secondary" href="/food/">See the food menu</a></p>
+        </section>
+        <section class="content-section home-tile" id="shop">
+          <p class="home-tile-eyebrow">Shop</p>
+          <h2>Handmade finds and Tết gifts.</h2>
+          <p>Crochet dolls, jewelry, 3D-printed dragons, bilingual books, and more from local makers.</p>
+          <p class="home-tile-links"><a class="btn btn-secondary" href="/vendors/">Meet the vendors</a></p>
+        </section>
+        <section class="content-section home-tile" id="activities">
+          <p class="home-tile-eyebrow">Activities</p>
+          <h2>Sign up to take part.</h2>
+          <p>Compete, perform, or cheer from the crowd. Register early, since spots are limited.</p>
+          <p class="home-tile-links"><a class="btn btn-secondary" href="/activity-signups/">Activity sign-ups</a> <a class="btn btn-tertiary" href="/activities/">Shows &amp; activities</a></p>
+        </section>
+        <section class="content-section home-tile" id="visit">
+          <p class="home-tile-eyebrow">Plan your visit</p>
+          <h2>Park once. Stay all day.</h2>
+          <p>Admission is free both days. Reserve parking ahead and check the map before you go.</p>
+          <p class="home-tile-links"><a class="btn btn-primary" href="/arrival-parking/#parking">Buy parking passes</a> <a class="btn btn-secondary" href="/map/">Festival map</a></p>
+        </section>
+        <section class="content-section home-tile-group" id="get-involved">
+          <h2>Help build the 2027 festival</h2>
+          <div class="home-tile-grid">
+          <article class="home-half-tile">
+            <p class="home-tile-eyebrow">Vendor booths</p>
+            <h3>Sell at the festival.</h3>
+            <p>Food, merchandise, and nonprofit booths. See fees, dates, and what you need.</p>
+            <p class="home-tile-links"><a class="btn btn-secondary" href="/vendor-booths/">Register as vendor</a></p>
+          </article>
+          <article class="home-half-tile">
+            <p class="home-tile-eyebrow">Sponsorship</p>
+            <h3>Keep the festival free.</h3>
+            <p>Partner with us to bring a free celebration to every family in Elk Grove.</p>
+            <p class="home-tile-links"><a class="btn btn-secondary" href="/sponsorship/">Sponsor</a></p>
+          </article>
+          <article class="home-half-tile">
+            <p class="home-tile-eyebrow">Team</p>
+            <h3>Help plan the weekend.</h3>
+            <p>Join weekly production calls and take on a seat that fits your skills.</p>
+            <p class="home-tile-links"><a class="btn btn-secondary" href="/team/">Join the team</a></p>
+          </article>
+          <article class="home-half-tile">
+            <p class="home-tile-eyebrow">Volunteering</p>
+            <h3>Lend a hand.</h3>
+            <p>Help out on festival weekend or take on a small skills project.</p>
+            <p class="home-tile-links"><a class="btn btn-secondary" href="/volunteer/">Volunteer</a></p>
+          </article>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -201,55 +223,41 @@
       loadJsonData,
       mountFooter,
       renderFestivalHero,
+      renderHomeBanner,
+      renderHomeTiles,
+      renderHomeHosts,
       renderHomeSponsors2027,
-      renderHomePreviewTrains,
       initHomePreviewTrains,
+      initHomeHighlights,
+      initHomeReveal,
       setPageTitle,
       escapeHtml,
       revealPage,
     } = window.EglnySite;
     initPageShell("home");
     try {
-      const [site, sponsors2027Data, foodMenu, vendorsDirectory] = await Promise.all([
+      const [site, sponsors2027Data, foodMenu, vendorsDirectory, lineup] = await Promise.all([
         loadSiteData(),
         loadJsonData("data/lny-2027-sponsors-display.json"),
         loadJsonData("data/food-menu-2027.json").catch(() => null),
         loadJsonData("data/vendors-directory-2027.json").catch(() => null),
+        loadJsonData("data/lineup-2027.json").catch(() => null),
       ]);
       setPageTitle(site);
-      const h = site.hero;
-      const c = site.cta;
-      const sneak = site.sneakPreview ?? {};
-      document.getElementById("main").innerHTML = `
+      const main = document.getElementById("main");
+      main.innerHTML = `
         ${renderFestivalHero(site)}
+        ${renderHomeBanner(site.homeBanner)}
         <div class="home-below">
-          <section class="content-section home-build-cta">
-            <h2>${escapeHtml(h.headline)}</h2>
-            <p>${escapeHtml(h.homeLead ?? "Join the team shaping this year’s celebration.")}</p>
-            <div class="cta-row">
-              <a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(c.primaryHref)}">${escapeHtml(c.primaryLabel)}</a>
-              <a class="ls-btn ls-btn--secondary btn btn-secondary" href="${escapeHtml(c.sponsorHref ?? "/sponsorship/")}">${escapeHtml(c.sponsorLabel ?? "Sponsor")}</a>
-              <a class="ls-btn ls-btn--secondary btn btn-secondary" href="${escapeHtml(c.teamHref ?? "/team/")}">${escapeHtml(c.teamLabel ?? "Join the team")}</a>
-              <a class="ls-btn ls-btn--secondary btn btn-secondary" href="${escapeHtml(c.volunteerWeekendHref ?? "/volunteer/")}">${escapeHtml(c.volunteerWeekendLabel ?? "Volunteer")}</a>
-              <a class="ls-btn ls-btn--secondary btn btn-secondary" href="${escapeHtml(c.programsHref ?? "/activity-signups/")}">${escapeHtml(c.programsLabel ?? "Sign up for activities")}</a>
-            </div>
-          </section>
-          <section class="content-section home-build-cta home-sneak-preview">
-            <h2>${escapeHtml(sneak.headline ?? "Sneak preview")}</h2>
-            <p>${escapeHtml(sneak.lead ?? "See what’s in store for the Year of the Goat!")}</p>
-            <div class="cta-row">
-              <a class="ls-btn ls-btn--primary btn btn-primary" href="${escapeHtml(sneak.parkingHref ?? "/arrival-parking/#parking")}">${escapeHtml(sneak.parkingLabel ?? "Buy parking passes")}</a>
-              <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.activitiesHref ?? "/activities/")}">${escapeHtml(sneak.activitiesLabel ?? "Activities")}</a>
-              <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.foodHref ?? "/food/")}">${escapeHtml(sneak.foodLabel ?? "Food menu")}</a>
-              <a class="ls-btn ls-btn--tertiary btn btn-tertiary" href="${escapeHtml(sneak.vendorsHref ?? "/vendors/")}">${escapeHtml(sneak.vendorsLabel ?? "Vendors")}</a>
-            </div>
-            ${renderHomePreviewTrains(foodMenu, vendorsDirectory, sneak)}
-          </section>
+          ${renderHomeTiles({ site, lineup, foodMenu, vendorsDirectory })}
           ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data)}
+          ${renderHomeHosts(site)}
         </div>
       `;
       mountFooter(site);
-      initHomePreviewTrains(document.getElementById("main"));
+      initHomePreviewTrains(main);
+      initHomeHighlights(main);
+      initHomeReveal(main);
       initHomeRulePets();
       revealPage();
     } catch (err) {
