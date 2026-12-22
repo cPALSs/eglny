@@ -399,8 +399,8 @@
     "view": 1080
   },
   "assets/home/amber-lua-wash.jpg": {
-    "thumb": 494,
-    "view": 1080
+    "thumb": 640,
+    "view": 1398
   },
   "assets/home/carnival-rides-desktop.jpg": {
     "thumb": 640,
@@ -422,7 +422,15 @@
     "thumb": 640,
     "view": 1600
   },
+  "assets/home/kids-village-desktop.webp": {
+    "thumb": 640,
+    "view": 1600
+  },
   "assets/home/kids-village-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/kids-village-mobile.webp": {
     "thumb": 512,
     "view": 1080
   },
@@ -433,6 +441,14 @@
   "assets/home/lineup-mobile.jpg": {
     "thumb": 512,
     "view": 1080
+  },
+  "assets/home/right-facing-lion-green.webp": {
+    "thumb": 640,
+    "view": 1087
+  },
+  "assets/home/right-facing-lion.webp": {
+    "thumb": 640,
+    "view": 1087
   },
   "assets/home/shop-desktop.jpg": {
     "thumb": 640,
@@ -451,8 +467,8 @@
     "view": 1280
   },
   "assets/home/teng-fei-desktop.jpg": {
-    "thumb": 512,
-    "view": 1280
+    "thumb": 640,
+    "view": 1440
   },
   "assets/home/teng-fei-mobile.jpg": {
     "thumb": 512,

@@ -99,13 +99,14 @@
           "name": "Kids Village",
           "captionDetail": "30 stations of games, crafts, toys",
           "image": {
-            "mobile": "/assets/home/kids-village-mobile.jpg",
-            "desktop": "/assets/home/kids-village-desktop.jpg",
-            "alt": "Feed-the-lion game lion with a red envelope and lettuce"
+            "mobile": "/assets/home/kids-village-mobile.webp",
+            "desktop": "/assets/home/kids-village-desktop.webp",
+            "alt": "Gold feed-the-lion game lion with a red envelope and lettuce"
           }
         },
         {
           "name": "Carnival rides",
+          "captionDetail": "Ferris wheel, bounce houses, carnival games",
           "image": {
             "mobile": "/assets/home/carnival-rides-mobile.jpg",
             "desktop": "/assets/home/carnival-rides-desktop.jpg",

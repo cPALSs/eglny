@@ -728,12 +728,15 @@
     return `<p class="festival-hero-facts-when"><span class="festival-hero-facts-date">${escapeHtml(dates.datePrimary)}</span>${hoursHtml}</p>`;
   }
 
-  /* Text-free hero art: tight 6:7 crop for phones, 16:10 crop from 720px up. */
-  const HERO_GOLDEN_GOAT_TALL_SRC = "/assets/hero/golden-goat-tall.jpg";
-  const HERO_GOLDEN_GOAT_TALL_SRCSET =
-    "/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w";
-  const HERO_GOLDEN_GOAT_WIDE_SRCSET =
-    "/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w";
+  /* Text-free hero art: square wash for phones, 16:10 crop from 720px up. */
+  const HERO_GOLDEN_GOAT_SQUARE_SRC = "/assets/hero/golden-goat-square-bg.jpg";
+  const HERO_GOLDEN_GOAT_SQUARE_SRCSET =
+    "/assets/hero/golden-goat-square-bg.jpg 840w, /assets/hero/golden-goat-square-bg-2x.jpg 1260w";
+  const HERO_GOLDEN_GOAT_FG_SRC = "/assets/hero/golden-goat-fg.webp";
+  const HERO_GOLDEN_GOAT_FG_SRCSET =
+    "/assets/hero/golden-goat-fg.webp 1100w, /assets/hero/golden-goat-fg-2x.webp 1600w";
+  const HERO_GOLDEN_GOAT_WIDE_BG_SRCSET =
+    "/assets/hero/golden-goat-wide-bg.jpg 1280w, /assets/hero/golden-goat-wide-bg-2x.jpg 1920w";
   const HERO_GOLDEN_GOAT_SIZES = "100vw";
 
   function renderFestivalHosts(site) {
@@ -793,20 +796,25 @@
       <section class="festival-hero" aria-label="Festival highlight">
         <div class="festival-hero-art">
           <picture>
-            <source media="(min-width: 720px)" srcset="${HERO_GOLDEN_GOAT_WIDE_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" width="1280" height="800" />
+            <source media="(min-width: 720px), (orientation: landscape) and (max-height: 500px)" srcset="${HERO_GOLDEN_GOAT_WIDE_BG_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" width="1280" height="800" />
             <img
               class="festival-hero-banner"
-              src="${HERO_GOLDEN_GOAT_TALL_SRC}"
-              srcset="${HERO_GOLDEN_GOAT_TALL_SRCSET}"
+              src="${HERO_GOLDEN_GOAT_SQUARE_SRC}"
+              srcset="${HERO_GOLDEN_GOAT_SQUARE_SRCSET}"
               sizes="${HERO_GOLDEN_GOAT_SIZES}"
               alt="Three lion dancers leap around a golden goat."
               width="840"
-              height="980"
+              height="840"
               decoding="async"
               fetchpriority="high"
             />
           </picture>
-          <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}: ${escapeHtml(display)}</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+          <div class="festival-hero-stage">
+            <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}: ${escapeHtml(display)}</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+            <picture class="festival-hero-foreground">
+              <img src="${HERO_GOLDEN_GOAT_FG_SRC}" srcset="${HERO_GOLDEN_GOAT_FG_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" alt="" width="1100" height="616" decoding="async" />
+            </picture>
+          </div>
         </div>
         <div class="festival-hero-inner">
           <div class="festival-hero-facts" role="group" aria-label="Event details">
@@ -1874,8 +1882,9 @@
 
     const renderTierSection = (tier) => {
       const tierId = `${idPrefix}${slugifyHeading(tier)}`;
-      const cards = byTier.get(tier).map(renderCard).join("");
-      return `<section class="${sectionClass}" id="${escapeHtml(tierId)}"${dataAttr}><h2 class="ls-sponsor-tier-heading">${escapeHtml(tier)}</h2><div class="${gridClass}">${cards}</div></section>`;
+      const tierSponsors = byTier.get(tier);
+      const cards = tierSponsors.map(renderCard).join("");
+      return `<section class="${sectionClass}" id="${escapeHtml(tierId)}"${dataAttr}><h2 class="ls-sponsor-tier-heading">${escapeHtml(tier)}</h2><div class="${gridClass}" data-count="${tierSponsors.length}">${cards}</div></section>`;
     };
 
     if (!options.groupSingleTiers) {
@@ -2492,16 +2501,21 @@
           </div>`;
   }
 
+  function formatHomePinnedDetail(detail) {
+    const text = String(detail ?? "");
+    const escaped = escapeHtml(text);
+    if (text !== "Ferris wheel, bounce houses, carnival games") return escaped;
+    return escaped
+      .replace("bounce houses", '<span class="home-pinned-nowrap">bounce houses</span>')
+      .replace("carnival games", '<span class="home-pinned-nowrap">carnival games</span>');
+  }
+
   function renderHomeLionPair(alt) {
-    const src = homeAssetSrc("/assets/home/right-facing-lion.svg");
-    const greenSrc = homeAssetSrc("/assets/home/right-facing-lion-green.svg");
+    const src = homeAssetSrc("/assets/home/right-facing-lion.webp");
+    const greenSrc = homeAssetSrc("/assets/home/right-facing-lion-green.webp");
     return `<div class="home-tile-media home-pinned-media home-pinned-lions" role="img" aria-label="${escapeHtml(alt)}">
-                <div class="home-pinned-lion-slot home-pinned-lion-slot--left">
-                  <img class="home-pinned-lion home-pinned-lion--left" src="${escapeHtml(src)}" alt="" />
-                </div>
-                <div class="home-pinned-lion-slot home-pinned-lion-slot--right">
-                  <img class="home-pinned-lion home-pinned-lion--right" src="${escapeHtml(greenSrc)}" alt="" />
-                </div>
+                <img class="home-pinned-lion home-pinned-lion--left" src="${escapeHtml(src)}" alt="" />
+                <img class="home-pinned-lion home-pinned-lion--right" src="${escapeHtml(greenSrc)}" alt="" />
               </div>`;
   }
 
@@ -2570,13 +2584,14 @@
                   <figcaption class="home-pinned-caption">
                     <p class="home-pinned-kicker">${escapeHtml(kicker)}</p>
                     ${act.nameLead ? `<p class="home-pinned-name-lead">${escapeHtml(act.nameLead)}</p>` : ""}
-                    <p class="home-pinned-name">${escapeHtml(act.name)}</p>
-                    ${act.nameSub ? `<p class="home-pinned-name-sub">${escapeHtml(act.nameSub)}</p>` : ""}
+                    <p class="home-pinned-name">${escapeHtml(act.name)}${
+                      act.nameSub ? ` <span class="home-pinned-name-sub">${escapeHtml(act.nameSub)}</span>` : ""
+                    }</p>
                     ${
                       act.cta
                         ? ""
                         : (act.captionDetails ?? (act.captionDetail ? [act.captionDetail] : []))
-                            .map((detail) => `<p class="home-pinned-detail">${escapeHtml(detail)}</p>`)
+                            .map((detail) => `<p class="home-pinned-detail">${formatHomePinnedDetail(detail)}</p>`)
                             .join("")
                     }
                   </figcaption>

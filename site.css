@@ -791,7 +791,8 @@ body.ls-nav-open {
 }
 
 .home-rule-pets,
-.home-hero-pets {
+.home-hero-pets,
+.home-food-pets {
   position: absolute;
   left: 0;
   right: 0;
@@ -805,12 +806,14 @@ body.ls-nav-open {
   transform: translateY(-100%);
 }
 
-.home-hero-pets {
+.home-hero-pets,
+.home-food-pets {
   bottom: 0;
 }
 
 .home-rule-pets canvas,
-.home-hero-pets canvas {
+.home-hero-pets canvas,
+.home-food-pets canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -1004,6 +1007,22 @@ body.ls-nav-open {
 
 .home-sponsors-2027 .ls-sponsor-tier-heading {
   margin-bottom: 0.75rem;
+}
+
+/* Nine In-Kind cards: three full rows, matching the other centered sponsor groups. */
+.ls-sponsor-grid[data-count="9"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ls-sponsor-grid--center[data-count="9"] {
+  max-width: min(100%, calc(3 * var(--ls-sponsor-min) + 2 * var(--ls-sponsor-grid-gap)));
+  margin-inline: auto;
+}
+
+.ls-sponsor-grid--center[data-count="9"] .ls-sponsor-card {
+  flex: 0 1 calc((100% - 2 * var(--ls-sponsor-grid-gap)) / 3);
+  width: calc((100% - 2 * var(--ls-sponsor-grid-gap)) / 3);
+  max-width: var(--ls-sponsor-min);
 }
 
 /* One-off tiers share one centered row (same pattern as elkgrovetoydrive.com). */
@@ -3128,40 +3147,76 @@ a.co-chair-name {
   color: var(--text);
 }
 
-/* Hero art is text-free: a tight 6:7 crop for phones, a 16:10 crop from 720px up. */
+/* Lettering + whole-lion art are one group, locked to the mobile portrait composition.
+   The group is symmetric about the lettering's center line and grows until it hits the sides
+   (left lion's tail) or the available height. The background is a separate full-bleed wash. */
 .festival-hero-art {
+  /* Width / height of the group plus its breathing room. */
+  --hero-group-aspect: 1.40374;
   position: relative;
   overflow: hidden;
-  container-type: inline-size;
+  width: 100%;
+  height: min(calc(100vh - var(--nav-height)), calc(100vw / var(--hero-group-aspect)));
+  height: min(calc(100dvh - var(--nav-height)), calc(100vw / var(--hero-group-aspect)));
+  container-type: size;
 }
 
-.festival-hero-art picture {
-  display: block;
-}
-
+.festival-hero-art > picture,
 .festival-hero-banner {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 6 / 7;
-  /* Cap so the art never grows taller than the screen below the sticky nav */
-  max-height: calc(100vh - var(--nav-height));
-  max-height: calc(100dvh - var(--nav-height));
+  height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
-@media (min-width: 720px) {
-  /* No height cap here: cropping would slide the lions under the lettering. */
+/* The stage is exactly the visible group (top of the lettering to the lowest lion art), centered
+   in the hero. It is never taller than 86% of the hero, so the lettering cannot clip the top. */
+.festival-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: min(100cqw, calc(100cqh * var(--hero-group-aspect)));
+  height: min(calc(100cqw / 1.64021), calc(100cqh * var(--hero-group-aspect) / 1.64021));
+  margin: auto;
+  container-type: size;
+}
+
+/* Every offset below is in cqw of the group, so the two layers can only scale together.
+   50cqw is the lettering's center line; the lion art sits left of it by its own asymmetry. */
+.festival-hero-foreground {
+  position: absolute;
+  top: 10.461cqw;
+  left: -1.008cqw;
+  z-index: 2;
+  display: block;
+  width: 92.441cqw;
+  pointer-events: none;
+}
+
+.festival-hero-foreground img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Portrait phones: square hero, and the same group grown until the lettering meets the
+   facts block's width (92%). The lions may run off the sides. */
+@media (max-width: 719px) and (orientation: portrait) {
   .festival-hero-art {
-    width: 100%;
-    max-width: 1800px;
-    margin-inline: auto;
+    height: auto;
+    max-height: calc(100vh - var(--nav-height));
+    max-height: calc(100dvh - var(--nav-height));
+    aspect-ratio: 1;
   }
 
-  .festival-hero-banner {
-    aspect-ratio: 16 / 10;
-    max-height: none;
+  .festival-hero-stage {
+    /* 135.499cqmin makes the lettering 92cqmin wide. */
+    right: auto;
+    left: calc(50% - 67.75cqmin);
+    width: 135.499cqmin;
+    height: 82.611cqmin;
+    margin: auto 0;
   }
 }
 
@@ -3179,13 +3234,14 @@ a.co-chair-name {
   text-align: center;
 }
 
-/* Hand-lettered "Year of the Goat" (white SVG) sits on the art's open sky; the facts below carry the details. */
+/* Hand-lettered "Year of the Goat" sits behind the lions. */
 .festival-hero-display {
   position: absolute;
-  top: 7cqw;
-  left: 4cqw;
+  /* Baseline: Y lines up with the left lion's left ear, T with the right lion's right ear. */
+  top: 0;
+  left: 16.051cqw;
   z-index: 1;
-  width: 92cqw;
+  width: 67.897cqw;
   margin: 0;
   pointer-events: none;
 }
@@ -3195,14 +3251,6 @@ a.co-chair-name {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 2px 18px rgba(110, 15, 0, 0.3));
-}
-
-@media (min-width: 720px) {
-  .festival-hero-display {
-    top: 3cqw;
-    left: 25cqw;
-    width: 50cqw;
-  }
 }
 
 .festival-hosts {
@@ -3441,6 +3489,10 @@ a.co-chair-name {
   padding-bottom: calc(var(--home-block) + 1.25rem);
 }
 
+#food.home-tile {
+  padding-bottom: calc(var(--home-block) + 1.75rem);
+}
+
 .home-tile--light {
   --home-tile-bg: color-mix(in srgb, var(--surface-raised) 60%, var(--bg));
 }
@@ -3604,7 +3656,7 @@ a.co-chair-name {
   --karaoke-gap: 0.7rem;
   position: absolute;
   left: 50%;
-  bottom: 7%;
+  bottom: 24%;
   display: flex;
   align-items: flex-end;
   gap: var(--karaoke-gap);
@@ -3624,12 +3676,12 @@ a.co-chair-name {
 }
 
 .home-pinned-karaoke .home-pinned-karaoke-lion {
-  height: min(46vh, 21.75rem);
+  height: min(52vh, 25rem);
 }
 
 .home-pinned-karaoke .home-pinned-karaoke-mic {
-  height: min(32vh, 14.75rem);
-  margin-bottom: 0.35rem;
+  height: min(36vh, 17rem);
+  margin-bottom: 0.4rem;
 }
 
 .home-pinned-karaoke-note {
@@ -3658,12 +3710,16 @@ a.co-chair-name {
 .home-pinned-karaoke-note--n7 { width: 1rem; right: 18%; bottom: -0.2rem; transform: rotate(10deg); }
 
 @media (min-width: 720px) {
+  .home-pinned-karaoke-pair {
+    bottom: 6%;
+  }
+
   .home-pinned-karaoke .home-pinned-karaoke-lion {
-    height: min(62vh, 28rem);
+    height: min(70vh, 34rem);
   }
 
   .home-pinned-karaoke .home-pinned-karaoke-mic {
-    height: min(42vh, 18.5rem);
+    height: min(48vh, 23rem);
   }
 
   .home-pinned-karaoke-note--n1 { width: 2rem; }
@@ -3675,50 +3731,32 @@ a.co-chair-name {
   .home-pinned-karaoke-note--n7 { width: 1.15rem; }
 }
 
-.home-pinned-lion-slot {
-  position: absolute;
-  top: 27%;
-  bottom: 0;
-  width: 48%;
-  overflow: hidden;
-}
-
-.home-pinned-lion-slot--left {
-  left: 0;
-}
-
-.home-pinned-lion-slot--right {
-  right: 0;
-}
-
 .home-pinned-lions .home-pinned-lion {
   position: absolute;
   display: block;
-  width: 188%;
-  height: auto;
+  width: auto;
+  height: 42%;
   max-width: none;
   object-fit: contain;
-  top: 2%;
+  top: 26%;
   pointer-events: none;
 }
 
 .home-pinned-lion--left {
-  right: 2%;
+  right: calc(50% + 0.35rem);
+  left: auto;
 }
 
 .home-pinned-lion--right {
-  left: 2%;
+  left: calc(50% + 0.35rem);
+  right: auto;
   transform: scaleX(-1);
 }
 
 @media (min-width: 720px) {
-  .home-pinned-lion-slot {
-    top: 16%;
-    width: 46%;
-  }
-
   .home-pinned-lions .home-pinned-lion {
-    width: 150%;
+    height: 78%;
+    top: 20%;
   }
 }
 
@@ -3778,7 +3816,7 @@ a.co-chair-name {
   font-size: calc(0.95rem * var(--font-display-scale));
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #fff;
+  color: var(--text);
   text-align: center;
   text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
 }
@@ -3794,7 +3832,11 @@ a.co-chair-name {
 .home-pinned-bracket {
   flex: 1 1 0;
   min-width: 0;
-  padding: 0.55rem 0.45rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 2.95rem;
+  padding: 0.15rem 0.45rem;
   border: 1px solid rgba(252, 246, 222, 0.72);
   border-radius: 0.7rem;
   background: rgba(252, 246, 222, 0.16);
@@ -3811,15 +3853,16 @@ a.co-chair-name {
 }
 
 .home-pinned-bracket-title {
-  font-size: calc(0.68rem * var(--font-display-scale));
+  font-size: calc(0.58rem * var(--font-display-scale));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .home-pinned-bracket-ages {
-  margin-top: 0.12rem;
-  font-size: calc(0.95rem * var(--font-display-scale));
+  margin-top: 0.04rem;
+  font-size: calc(0.78rem * var(--font-display-scale));
   font-weight: 700;
 }
 
@@ -3840,7 +3883,7 @@ a.co-chair-name {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
   text-wrap: balance;
 }
@@ -3865,19 +3908,129 @@ a.co-chair-name {
   letter-spacing: 0.04em;
 }
 
+.home-pinned-name .home-pinned-name-sub {
+  display: block;
+  margin-top: 0.18rem;
+}
+
+@media (min-width: 720px) {
+  .home-pinned-name {
+    max-width: none;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+
+  #culture .home-pinned-slide:last-child .home-pinned-name {
+    font-size: clamp(1.55rem, 3.15vw, 2.55rem);
+  }
+
+  .home-pinned-name .home-pinned-name-sub {
+    display: inline;
+    margin-top: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+
+  .home-pinned-cta:has(.home-pinned-brackets) {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 var(--home-gutter);
+  }
+
+  .home-pinned-brackets {
+    width: auto;
+    padding: 0;
+    gap: 0.55rem;
+  }
+
+  .home-pinned-bracket {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0.15rem 0.75rem;
+    background: rgba(26, 8, 6, 0.52);
+    border-color: rgba(252, 246, 222, 0.82);
+  }
+}
+
 .home-pinned-detail {
   margin: 0;
   font-family: var(--font-display);
   font-size: calc(0.95rem * var(--font-display-scale));
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #fff;
+  color: var(--text);
   text-shadow: 0 1px 2px rgba(10, 3, 2, 0.85), 0 2px 14px rgba(10, 3, 2, 0.55);
+  text-wrap: balance;
+}
+
+.home-pinned-nowrap {
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .home-pinned-name-lead,
+  .home-pinned-cta-detail,
+  #culture .home-pinned-slide:first-child .home-pinned-detail,
+  #activities .home-pinned-slide:first-child .home-pinned-detail,
+  #activities .home-pinned-slide:nth-child(2) .home-pinned-detail {
+    font-size: calc(1.25rem * var(--font-display-scale));
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+#activities .home-pinned-kicker,
+#activities .home-pinned-detail {
+  font-weight: 600;
+}
+
+#activities .home-pinned-kicker {
+  font-size: calc(1.05rem * var(--font-display-scale));
+  letter-spacing: 0.1em;
+}
+
+#activities .home-pinned-detail {
+  font-size: calc(0.95rem * var(--font-display-scale));
+  letter-spacing: 0.02em;
 }
 
 #activities .home-pinned-slide:first-child .home-pinned-detail {
-  margin-top: 1.2rem;
-  max-width: 18rem;
+  max-width: none;
+}
+
+#activities .home-pinned-slide:nth-child(2) .home-pinned-detail {
+  max-width: none;
+  text-wrap: auto;
+}
+
+#activities .home-pinned-slide:first-child .home-pinned-media {
+  background: #d8200c url("/assets/home/amber-lua-wash.jpg") center / cover no-repeat;
+}
+
+#activities .home-pinned-slide:first-child .home-pinned-media img {
+  object-fit: contain;
+  object-position: center 62%;
+}
+
+@media (max-width: 719px) {
+  #activities .home-pinned-slide:first-child .home-pinned-media img {
+    transform: scale(1.38);
+    transform-origin: center 72%;
+  }
+}
+
+@media (min-width: 720px) {
+  #activities .home-pinned-slide:first-child .home-pinned-media img {
+    transform: scale(0.94);
+    transform-origin: center 58%;
+  }
+
+  #activities .home-pinned-slide:nth-child(2) .home-pinned-detail {
+    max-width: none;
+  }
 }
 
 /* Wordfill statement */
@@ -3915,7 +4068,7 @@ a.co-chair-name {
   display: flex;
   gap: 1rem;
   margin: 0;
-  padding: 0.25rem var(--home-track-pad) 1rem;
+  padding: 1.15rem var(--home-track-pad) 2.75rem;
   list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
@@ -4042,7 +4195,7 @@ button.home-highlight-media:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 0.5rem;
+  margin-top: 0;
   padding: 0 var(--home-gutter);
 }
 
@@ -4227,7 +4380,7 @@ button.home-highlight-media:focus-visible {
   margin: 0;
   max-width: 26rem;
   color: var(--text);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .home-half-tile .home-tile-links {
@@ -4279,11 +4432,20 @@ button.home-highlight-media:focus-visible {
       animation-range: exit 0% exit 100%;
     }
 
-    .festival-hero-banner {
+    .festival-hero-banner,
+    .festival-hero-stage {
       animation: home-hero-expand linear both;
       animation-timeline: --festival-hero;
       animation-range: contain 0% exit 35%;
       transform-origin: center 62%;
+    }
+
+    /* The group zooms as one, and only once scrolling starts, so its resting size is the layout size.
+       It grows from its middle, which stays inside the margin above the lettering. */
+    .festival-hero-stage {
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+      transform-origin: center;
     }
 
     .festival-hero-inner {

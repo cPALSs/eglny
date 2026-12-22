@@ -32,12 +32,15 @@ Cached Instagram profile pictures (legacy EGLNY copies). Canonical roster + avat
 
 | File | Use |
 |------|-----|
-| `golden-goat-wide.jpg` / `-wide-2x.jpg` | Home hero, 720px and up (16:10, 1280×800 / 1920×1200) |
-| `golden-goat-tall.jpg` / `-tall-2x.jpg` | Home hero on phones (6:7, 840×980 / 1260×1470; left lion body cropped, head kept) |
+| `golden-goat-wide-bg.jpg` / `-bg-2x.jpg` | Home hero background, 720px and up (16:10). Lettering sits on this layer. |
+| `golden-goat-wide.jpg` / `-wide-2x.jpg` | Flat composite of the same wide crop (kept). |
+| `golden-goat-square-bg.jpg` / `-bg-2x.jpg` | Home hero background on portrait phones (1:1). |
+| `golden-goat-fg.webp` / `-fg-2x.webp` | Whole lions and goat, transparent, drawn above the lettering at every size. |
+| `golden-goat-tall.jpg` / `-tall-2x.jpg` | Flat composite of the same tall crop (kept). |
 | `golden-goat-01.jpg` / `-01-2x.jpg` | Old hero with the logo and date baked in (no longer used) |
 | `save-the-date-2027.jpg` | Legacy save-the-date flier (kept) |
 
-The hero art has no text. The facts lines under the art carry the date and place. Both crops come from the 3000×3000 master `Golden Goat 01.svg` (Marketing Assets/Graphics): render it in Chrome (ImageMagick drops the goat's glow), cut 3000×1875 at y=400 for wide and 1760×2053 at x=770, y=390 for tall. The tall crop uses a copy of the master with the background layer slid 415px left, so the crop shows the background's far-right edge while the lions stay put.
+The hero art has no text. The facts lines under the art carry the date and place. Both crops come from the 3000×3000 master `Golden Goat 01.svg` (Marketing Assets/Graphics): render it in Chrome (ImageMagick drops the goat's glow), cut 3000×1875 at y=655 for wide and the whole background layer (lions and goat hidden, 4px trimmed from each edge) for square. The lettering and whole lion-and-goat foreground stay one group, centered on the lettering. Portrait phones size it by the lettering (92% of the screen) inside a square hero, and the lions may run off the sides. Elsewhere the whole group scales until it meets the sides or the available height.
 
 Crane Child site exports retired — masters in Marketing Assets `Deprecated/`.
 
@@ -49,12 +52,12 @@ Each homepage tile in `data/site.json` → `homeTiles` points at a mobile and a 
 |------|------|------|
 | `teng-fei-mobile.jpg` / `teng-fei-desktop.jpg` | 1440×1800 | Culture (pinned scene) |
 | `star-of-spring-mobile.jpg` / `star-of-spring-desktop.jpg` | 1440×1800 / 1920×1080 | Culture Star of Spring slide |
-| `right-facing-lion.svg` / `right-facing-lion-green.svg` | 1080×1350 | Culture competition slide; mirrored pair on `amber-lua-wash.jpg`. The green copy keeps the original eye and recolors the red body. |
-| `amber-lua-wash.jpg` | 1080×1398 | Amber Lua fill behind the competition lions |
+| `right-facing-lion.webp` / `right-facing-lion-green.webp` | 1087×1048 | Culture competition slide; mirrored pair on `amber-lua-wash.jpg`. Cut from `Lions.svg` so the ears stay whole. The green copy keeps the original eye and recolors the red body. |
+| `amber-lua-wash.jpg` | 1398×1080 | Amber Lua fill behind the competition lions, karaoke slide, and Kids Village lion, rotated 90° |
 | `lineup-mobile.jpg` / `lineup-desktop.jpg` | 1080×1350 / 1920×1080 | Unused on the homepage for now; earlier Culture pinned scene |
 | `food-mobile.jpg` / `food-desktop.jpg` | 1080×1350 / 1920×1080 | Food (shrink scene) |
 | `shop-mobile.jpg` / `shop-desktop.jpg` | 1080×1350 / 1920×1080 | Shop |
-| `kids-village-mobile.jpg` / `kids-village-desktop.jpg` | 1080×1350 / 1920×1080 | Activities Kids Village slide; feed-the-lion game lion with treats |
+| `kids-village-mobile.webp` / `kids-village-desktop.webp` | 1080×1350 / 1920×1080 | Activities Kids Village slide; gold feed-the-lion game lion with treats on a transparent ground, over the Amber Lua wash. The red envelope has a cream outline so it reads on the wash. |
 | `carnival-rides-mobile.jpg` / `carnival-rides-desktop.jpg` | 1080×1350 / 1920×1080 | Activities carnival rides slide; Wrecking Ball photo |
 | `standing-lion.svg` | 482×830 | Activities karaoke slide; standing lion on `amber-lua-wash.jpg`, cropped to the figure |
 | `microphone-stand.svg` | 220×665 | Activities karaoke slide; microphone stand beside the lion, cream matched to the lion highlights |

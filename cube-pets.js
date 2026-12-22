@@ -897,7 +897,8 @@ export async function initHomeRulePets() {
   const hosts = sections.filter((section) => getComputedStyle(section).borderTopWidth !== "0px");
   if (footer && getComputedStyle(footer).borderTopWidth !== "0px") hosts.push(footer);
   const hero = document.querySelector(".festival-hero");
-  if (!hosts.length && !hero) return;
+  const food = document.querySelector("#food");
+  if (!hosts.length && !hero && !food) return;
   if (!window.WebGLRenderingContext) return;
 
   readBag();
@@ -916,6 +917,7 @@ export async function initHomeRulePets() {
   };
 
   if (hero) await startStage(hero, "home-hero-pets");
+  if (food) await startStage(food, "home-food-pets");
   for (const host of hosts) {
     await startStage(host);
   }

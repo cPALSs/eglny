@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="/assets/hero/golden-goat-tall.jpg" imagesrcset="/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w" imagesizes="100vw" media="(max-width: 719px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="/assets/hero/golden-goat-wide.jpg" imagesrcset="/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w" imagesizes="100vw" media="(min-width: 720px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-square-bg.jpg" imagesrcset="/assets/hero/golden-goat-square-bg.jpg 840w, /assets/hero/golden-goat-square-bg-2x.jpg 1260w" imagesizes="100vw" media="(max-width: 719px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-fg.webp" imagesrcset="/assets/hero/golden-goat-fg.webp 1100w, /assets/hero/golden-goat-fg-2x.webp 1600w" imagesizes="100vw" />
+  <link rel="preload" as="image" href="/assets/hero/golden-goat-wide-bg.jpg" imagesrcset="/assets/hero/golden-goat-wide-bg.jpg 1280w, /assets/hero/golden-goat-wide-bg-2x.jpg 1920w" imagesizes="100vw" media="(min-width: 720px), (orientation: landscape) and (max-height: 500px)" fetchpriority="high" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -118,20 +119,25 @@
       <section class="festival-hero" aria-label="Festival highlight">
         <div class="festival-hero-art">
           <picture>
-            <source media="(min-width: 720px)" srcset="/assets/hero/golden-goat-wide.jpg 1280w, /assets/hero/golden-goat-wide-2x.jpg 1920w" sizes="100vw" width="1280" height="800" />
+            <source media="(min-width: 720px), (orientation: landscape) and (max-height: 500px)" srcset="/assets/hero/golden-goat-wide-bg.jpg 1280w, /assets/hero/golden-goat-wide-bg-2x.jpg 1920w" sizes="100vw" width="1280" height="800" />
             <img
               class="festival-hero-banner"
-              src="/assets/hero/golden-goat-tall.jpg"
-              srcset="/assets/hero/golden-goat-tall.jpg 840w, /assets/hero/golden-goat-tall-2x.jpg 1260w"
+              src="/assets/hero/golden-goat-square-bg.jpg"
+              srcset="/assets/hero/golden-goat-square-bg.jpg 840w, /assets/hero/golden-goat-square-bg-2x.jpg 1260w"
               sizes="100vw"
               alt="Three lion dancers leap around a golden goat."
               width="840"
-              height="980"
+              height="840"
               decoding="async"
               fetchpriority="high"
             />
           </picture>
-          <h1 class="festival-hero-display"><span class="ls-sr-only">Elk Grove Lunar New Year Tết: Year of the Goat</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+          <div class="festival-hero-stage">
+            <h1 class="festival-hero-display"><span class="ls-sr-only">Elk Grove Lunar New Year Tết: Year of the Goat</span><img src="/assets/brand/year-of-the-goat-white.svg" alt="" width="917" height="241" decoding="async" /></h1>
+            <picture class="festival-hero-foreground">
+              <img src="/assets/hero/golden-goat-fg.webp" srcset="/assets/hero/golden-goat-fg.webp 1100w, /assets/hero/golden-goat-fg-2x.webp 1600w" sizes="100vw" alt="" width="1100" height="616" decoding="async" />
+            </picture>
+          </div>
         </div>
         <div class="festival-hero-inner">
           <div class="festival-hero-facts" role="group" aria-label="Event details">
@@ -159,6 +165,7 @@
           <p>Kids Village</p>
           <p>30 stations of games, crafts, toys</p>
           <p>Carnival rides</p>
+          <p>Ferris wheel, bounce houses, carnival games</p>
           <p>Karaoke</p>
         </section>
         <section class="content-section home-tile" id="shop">

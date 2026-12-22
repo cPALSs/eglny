@@ -12,11 +12,11 @@
       "captionDetail": "22 years of tradition",
       "blurb": "Lion dance from Teng Fei, a Sacramento troupe.",
       "photo": "/assets/home/teng-fei-mobile.jpg",
-      "photoAlt": "Teng Fei lion dancers in orange and yellow lion heads",
+      "photoAlt": "Teng Fei lion dancers in yellow lion heads and orange costumes",
       "image": {
         "mobile": "/assets/home/teng-fei-mobile.jpg",
         "desktop": "/assets/home/teng-fei-desktop.jpg",
-        "alt": "Teng Fei lion dancers in orange and yellow lion heads"
+        "alt": "Teng Fei lion dancers in yellow lion heads and orange costumes"
       },
       "href": "https://www.instagram.com/tengfeisacramento/",
       "linkLabel": "Teng Fei on Instagram"
@@ -29,11 +29,11 @@
       "stage": "Main Stage",
       "blurb": "High school lion dance clubs compete for a top prize of $1,000.",
       "art": "lion-pair",
-      "photo": "/assets/home/right-facing-lion.svg",
+      "photo": "/assets/home/right-facing-lion.webp",
       "photoAlt": "Two illustrated lions facing each other",
       "image": {
-        "mobile": "/assets/home/right-facing-lion.svg",
-        "desktop": "/assets/home/right-facing-lion.svg",
+        "mobile": "/assets/home/right-facing-lion.webp",
+        "desktop": "/assets/home/right-facing-lion.webp",
         "alt": "Two illustrated lions facing each other"
       },
       "href": "https://portal.cpalss.com/register/lion-dance",
