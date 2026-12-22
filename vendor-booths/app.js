@@ -537,6 +537,37 @@
       .join("")}</dl>`;
   }
 
+  function openCanopyBrands(page) {
+    const info = page.canopyBrands;
+    if (!info?.brands?.length) return false;
+    let dialog = document.getElementById("canopy-brands-modal");
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.id = "canopy-brands-modal";
+      dialog.className = "roster-lane-modal canopy-brands-modal";
+      dialog.setAttribute("aria-labelledby", "canopy-brands-title");
+      dialog.innerHTML = `
+      <div class="roster-lane-modal-inner">
+        <form method="dialog" class="roster-lane-modal-toolbar">
+          <h2 class="roster-lane-modal-title" id="canopy-brands-title">Known fire-certified canopy brands</h2>
+          <button type="submit" class="roster-lane-modal-close" aria-label="Close">&times;</button>
+        </form>
+        <div class="roster-lane-modal-body">
+          <ul class="booth-bullets">${info.brands
+            .map((b) => `<li><a href="${escapeHtml(b.url)}" target="_blank" rel="noopener">${escapeHtml(b.name)}</a></li>`)
+            .join("")}</ul>
+          ${info.intro ? `<p class="muted">${prose(info.intro)}</p>` : ""}
+        </div>
+      </div>`;
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      document.body.appendChild(dialog);
+    }
+    dialog.showModal();
+    return true;
+  }
+
   /**
    * Card body as stacked sections. Items are [label, value] pairs, or strings;
    * a string starting with "**Label:**" becomes a labeled row.
@@ -1022,6 +1053,11 @@
     });
 
     root.addEventListener("click", (e) => {
+      const brands = e.target.closest('a[href$="#canopy-brands"]');
+      if (brands && openCanopyBrands(page)) {
+        e.preventDefault();
+        return;
+      }
       const reset = e.target.closest("[data-booths-reset]");
       const viewLink = e.target.closest("[data-booths-view]");
       if (reset) {
@@ -1038,6 +1074,7 @@
       root.querySelector(state.view ? "#fees" : "#start")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    if (window.location.hash === "#canopy-brands") openCanopyBrands(page);
     openHashTarget(root, page, () => {
       state = pruneState(page, { view: "all" });
       writeState(page, state);

@@ -294,11 +294,20 @@
       "**Moving:** you pull in during load-in and stay put all weekend. Vehicles **can’t move during public hours**, 11 AM–7 PM."
     ]
   },
+  "canopyBrands": {
+    "intro": "These brands sew a CPAI-84 fire-certified label into their canopy tops. Check that yours has the label, and photograph it for your vendor portal; we still review every photo.",
+    "brands": [
+      { "name": "E-Z UP", "url": "https://www.ezup.com/" },
+      { "name": "Eurmax", "url": "https://www.eurmax.com/" },
+      { "name": "Exhibit Supply", "url": "https://exhibitsupply.com/" },
+      { "name": "ABC Canopy", "url": "https://www.abccanopy.com/" }
+    ]
+  },
   "furniture": {
     "standard": "One table and two chairs, set up and taken down by festival volunteers. Need more? Bring your own.",
     "kids": "The festival provides furniture for kids programming. It may not be one table and two chairs.",
-    "canopy": "A canopy is optional; an open pad is fine. If you bring one, it needs straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, and it must fit inside your pad. [E-Z UP](https://www.ezup.com/shelters/shelters-by-size/10-x-10.html) and [ABC Canopy](https://www.abccanopy.com/oszsxn) sell labeled models. Or rent ours for $150.",
-    "canopyCooking": "**Cooking booths:** canopy rental isn’t available, because cooking canopies need **food screens** (a County EMD requirement). Bring your own screened canopy with straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, sized to fit inside your pad."
+    "canopy": "A canopy is optional; an open pad is fine. If you bring one, it needs straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, and it must fit inside your pad. See [known fire-certified brands](/vendor-booths/#canopy-brands). Or rent ours for $150.",
+    "canopyCooking": "**Cooking booths:** canopy rental isn’t available, because cooking canopies need **food screens** (a County EMD requirement). Bring your own screened canopy with straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, sized to fit inside your pad. See [known fire-certified brands](/vendor-booths/#canopy-brands)."
   },
   "power": {
     "general": "Pads have **no outlets**. Bring a quiet generator or battery pack, list it on your application, and keep generators fenced or guarded.",
