@@ -24,7 +24,7 @@ Unified LNY hub — logotype home, **About** (story + media + blog), **Productio
 | `/fund-the-festival/` | Interactive sponsor registry (LNY only) — delisted from nav; linked from Sponsorship |
 | `/sponsorship/` | Sponsorship — partner pathways (FTF + packet) + 2026 sponsor recognition |
 | `/custom-zones/` | Custom Zones — named corners (GLF-style); delisted from nav; linked from Vendor booths |
-| `/vendors/` | **Vendor booths** — apply cards (Eventeny booth or Custom Zones) + inventory + two-round selection |
+| `/vendor-booths/` | **Vendor booths** — asks booth type and stage, then shows only that vendor’s fees, dates, and checklist (`vendor-booths/app.js`, data in `data/vendors-booths.json`). Answers live in the URL (e.g. `?stage=apply&type=cooking&permit=no`); `?view=all` shows everything |
 | `/rfp/` | Redirect → `/team/` (RFP index retired from public hub) |
 | `/rfp/childrens-theater/` | Children’s Theater detail — deep-linked from Team open seat (Village / Maker Spot pages unlisted) |
 | `/food/` | **Food menu** — meals / drinks / snacks listing (under **Visit**); `/food-menu/` redirects here |

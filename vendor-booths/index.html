@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
   <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css" />
   <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="./booths.css" />
   <meta name="description" content="Apply for a vendor booth on Eventeny and learn the two-round application process for Elk Grove Lunar New Year Tết 2027." />
   <link rel="canonical" href="https://eglny.com/vendor-booths/" />
   <meta property="og:title" content="Vendor booths — Elk Grove Lunar New Year Tết" />
@@ -63,6 +64,7 @@
   <script src="../doc-scroll.js"></script>
   <script src="/assets/img.js"></script>
   <script src="../site.js"></script>
+  <script src="./app.js"></script>
   <script>
     (async function () {
       const {
@@ -70,8 +72,6 @@
         loadSiteData,
         loadJsonData,
         mountFooter,
-        renderVendorsBoothsPage,
-        initDocToc,
         setPageTitle,
         escapeHtml,
         revealPage,
@@ -86,8 +86,7 @@
         if (page?.meta?.description) {
           document.querySelector('meta[name="description"]').setAttribute("content", page.meta.description);
         }
-        document.getElementById("main").innerHTML = renderVendorsBoothsPage(page);
-        initDocToc();
+        window.EglnyVendorBooths.mount(document.getElementById("main"), page);
         mountFooter(site);
         if (typeof revealPage === "function") revealPage();
       } catch (err) {

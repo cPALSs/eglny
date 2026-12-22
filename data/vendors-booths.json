@@ -3,459 +3,428 @@
   "lead": "Food trucks, cooking booths, drinks, snacks, crafts, merchant booths, activity booths, nonprofit info tables for Elk Grove Lunar New Year Tết 2027.",
   "meta": {
     "pageTitle": "Vendor booths",
-    "description": "Apply for a vendor booth on Eventeny for Elk Grove Lunar New Year Tết 2027. See fees, spots left, and how selection works."
+    "description": "Apply for a vendor booth on Eventeny for Elk Grove Lunar New Year Tết 2027. Answer a few questions to see your fees, dates, and requirements."
   },
-  "waitlist": {
-    "id": "waitlist",
-    "tocLabel": "Apply",
-    "title": "Apply for single booth or an entire zone",
-    "warning": "Official vendor questions and invitations use **[contact@eglny.com](mailto:contact@eglny.com)** and Eventeny only — don’t treat other Gmail addresses as from the organizing team. We’re a community-based festival, so you may talk with individuals on their personal email. If anyone asks for payment and you’re not sure it’s us, email **[contact@eglny.com](mailto:contact@eglny.com)** to confirm before you pay.",
-    "bodyAfter": "Round 1 closed Nov 5. Round 1 decisions were around Nov 10.",
-    "partnerIntro": "Two ways to join the map: apply for a standard booth on Eventeny, or inquire about a named Custom Zones corner.",
-    "paths": [
-      {
-        "title": "Single booth on Eventeny",
-        "body": "Food, drinks, snacks, crafts, merchant, activity, and nonprofit info booths — apply through Eventeny.",
-        "accent": "Round 2 is open through Jan 15, 2027.",
-        "href": "https://www.eventeny.com/events/eglny-33484/#vendor-section",
-        "external": true
-      },
-      {
-        "title": "Custom Zones",
-        "body": "A named corner on the festival map — decorate it yourself or ask us to help bring your block to life.",
-        "accent": "Custom Zone requests are closed.",
-        "href": "/custom-zones/"
-      }
-    ],
-    "cta": {
-      "label": "Apply on Eventeny",
-      "href": "https://www.eventeny.com/events/eglny-33484/#vendor-section",
-      "note": "Sign in or create a free Eventeny account. Most applicants pay a **$25** application deposit when they apply for a single booth. Nonprofit, community info, and free kids activity tables pay no deposit — and the free kids activity form does not ask for a credit card. Questions: **[contact@eglny.com](mailto:contact@eglny.com)**."
+  "notice": "Official vendor messages and payment requests come only from **[contact@eglny.com](mailto:contact@eglny.com)** and Eventeny. Not sure a request is from us? Email us before you pay.",
+  "contactEmail": "contact@eglny.com",
+  "eventeny": {
+    "href": "https://www.eventeny.com/events/eglny-33484/#vendor-section",
+    "applyLabel": "Apply on Eventeny",
+    "vendorLabel": "Open Eventeny"
+  },
+  "round2": {
+    "closes": "2027-01-15",
+    "open": "Round 2 applications are open through **Fri, Jan 15, 2027**.",
+    "closed": "Round 2 applications closed on **Fri, Jan 15, 2027**. Questions about the waitlist: **[contact@eglny.com](mailto:contact@eglny.com)**."
+  },
+  "customZones": "Want a whole named corner of the map? [Custom Zones](/custom-zones/) requests are closed for 2027.",
+  "dates": {
+    "apply": { "label": "When you apply" },
+    "nov20": { "label": "Fri, Nov 20, 2026", "iso": "2026-11-20" },
+    "jan15": { "label": "Fri, Jan 15", "iso": "2027-01-15" },
+    "jan22": { "label": "Around Fri, Jan 22", "iso": "2027-01-22" },
+    "r1Paperwork": { "label": "Fri, Jan 22", "iso": "2027-01-22" },
+    "jan29": { "label": "Fri, Jan 29", "iso": "2027-01-29" },
+    "feb6": { "label": "Sat, Feb 6", "iso": "2027-02-06" },
+    "feb12": { "label": "Fri, Feb 12", "iso": "2027-02-12" },
+    "feb13": { "label": "Sat, Feb 13, 10 AM", "iso": "2027-02-13" },
+    "festival": { "label": "Sat–Sun, Feb 13–14", "iso": "2027-02-14" },
+    "refunds": { "label": "About 30 days after", "iso": "2027-03-16" }
+  },
+  "round1PaperworkNote": "We count Round 1 paperwork before Round 2 decisions go out. If yours is missing, your booth may be offered to someone on the waitlist.",
+  "dueLaterNote": "Approved after Jan 29? Anything due Jan 29 is due when you’re approved instead.",
+  "weekendNote": "Prices are for the **whole weekend**, Saturday and Sunday, and you staff both days. Same prices as on Eventeny.",
+  "apps": {
+    "food": "Food booths & trucks",
+    "merchants": "Merchants & corporate",
+    "nonprofit": "Nonprofit, community info",
+    "kids": "Free kids activity tables"
+  },
+  "questions": {
+    "stage": {
+      "legend": "Where are you in the process?",
+      "segmented": true,
+      "options": [
+        { "value": "apply", "label": "Applying" },
+        { "value": "approved", "label": "Already approved" }
+      ]
+    },
+    "type": { "legend": "What will your booth offer?" },
+    "prep": {
+      "legend": "How is your food or drink made?",
+      "options": [
+        { "value": "packaged", "label": "Pre-packaged only", "hint": "Sealed, ready to sell" },
+        { "value": "prepared", "label": "Made or poured on site", "hint": "No grill, fryer, or burner" },
+        { "value": "cooked", "label": "Cooked on site", "hint": "Grill, fryer, burner, or other hot cooking" }
+      ]
+    },
+    "setup": {
+      "legend": "Cooking under a canopy or from a vehicle?",
+      "segmented": true,
+      "options": [
+        { "value": "canopy", "label": "Canopy" },
+        { "value": "truck", "label": "Food truck or trailer" }
+      ]
+    },
+    "permit": {
+      "legend": "Already have a County MEV or MFF permit that covers this event?",
+      "segmented": true,
+      "options": [
+        { "value": "no", "label": "No" },
+        { "value": "yes", "label": "Yes" }
+      ]
+    },
+    "power": {
+      "legend": "Using electrical power or a generator?",
+      "segmented": true,
+      "options": [
+        { "value": "no", "label": "No" },
+        { "value": "yes", "label": "Yes" }
+      ]
+    },
+    "round": {
+      "legend": "Approved in which round?",
+      "hint": "Round 1 decisions went out around Nov 10.",
+      "segmented": true,
+      "options": [
+        { "value": "1", "label": "Round 1" },
+        { "value": "2", "label": "Round 2" }
+      ]
+    }
+  },
+  "boothTypes": [
+    {
+      "id": "cooking",
+      "label": "Cooking meals on site",
+      "hint": "Canopy, food truck, or trailer. Drinks and snacks included.",
+      "food": true,
+      "cooks": true,
+      "app": "food",
+      "pick": "**Food truck / trailer** or **Open cooking canopy**",
+      "boothFee": 750,
+      "round1Lock": 375,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "cooking",
+      "inventoryRow": "Onsite cooking (canopy, truck, or trailer). Drinks and snacks included.",
+      "applyNotes": [
+        "Onsite cooking means you cook or prep and **sell food to guests** all weekend — not a staged live demo.",
+        "We limit how many booths sell the same kind of cooked food. Check the [Food menu](/food/) to see what’s taken."
+      ]
+    },
+    {
+      "id": "drinks",
+      "label": "Drinks, with or without snacks",
+      "hint": "Any drink sales put you in this booth type.",
+      "food": true,
+      "app": "food",
+      "pick": "**Beverage anchor**",
+      "boothFee": 500,
+      "round1Lock": 250,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "standard",
+      "inventoryRow": "Drinks and snacks only",
+      "applyNotes": [
+        "We limit how many booths sell the same kind of drink. Check the [Food menu](/food/) to see what’s taken."
+      ]
+    },
+    {
+      "id": "snacks",
+      "label": "Snacks or sealed treats, no drinks",
+      "short": "snacks",
+      "hint": "Pre-packaged snacks, snacks made on site, or sealed take-home food.",
+      "food": true,
+      "app": "food",
+      "pick": "**Snack / treat** or **Sealed food retail**",
+      "boothFee": 150,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "standard",
+      "inventoryRow": "Snacks only, merchants, craft, sealed treats, and paid activities",
+      "applyNotes": [
+        "We cap snack-only booths at our discretion to keep the food varied. Check the [Food menu](/food/) to see what’s taken."
+      ]
+    },
+    {
+      "id": "goods",
+      "label": "Goods or crafts",
+      "hint": "Merchandise, art, clothing, and handmade goods.",
+      "app": "merchants",
+      "pick": "**Merchant / craft**",
+      "boothFee": 150,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "standard",
+      "inventoryRow": "Snacks only, merchants, craft, sealed treats, and paid activities"
+    },
+    {
+      "id": "paid",
+      "label": "Paid guest activity",
+      "hint": "Face painting, balloon art, or games where guests pay.",
+      "app": "merchants",
+      "pick": "**Merchant / craft** (not Corporate / marketing, and not the free kids app)",
+      "boothFee": 150,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "standard",
+      "inventoryRow": "Snacks only, merchants, craft, sealed treats, and paid activities"
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate or marketing",
+      "short": "corporate",
+      "hint": "A company promoting its products or services.",
+      "app": "merchants",
+      "pick": "**Corporate / marketing**",
+      "boothFee": 500,
+      "appDeposit": true,
+      "trash": true,
+      "pad": "standard",
+      "inventoryRow": "Snacks only, merchants, craft, sealed treats, and paid activities"
+    },
+    {
+      "id": "nonprofit",
+      "label": "Nonprofit or community info",
+      "hint": "Groups that mainly give to the community, including small cultural and arts groups.",
+      "app": "nonprofit",
+      "boothFee": 75,
+      "boothFeeNote": "Charged only if you’re approved. No application deposit.",
+      "appDeposit": false,
+      "trash": false,
+      "pad": "standard",
+      "inventoryRow": "Nonprofit / community info"
+    },
+    {
+      "id": "kids",
+      "label": "Free kids activity",
+      "hint": "Guests don’t pay. If guests pay, pick Paid guest activity.",
+      "app": "kids",
+      "pickNote": "The form doesn’t ask for a card.",
+      "boothFee": 0,
+      "appDeposit": false,
+      "trash": false,
+      "skipRound": true,
+      "furniture": "kids",
+      "coiNote": "May be sponsored by the festival.",
+      "pad": "standard",
+      "inventoryRow": "Children’s activities"
+    }
+  ],
+  "fees": {
+    "appDeposit": {
+      "amount": 25,
+      "label": "Application deposit",
+      "note": "The $25 application deposit counts toward this fee and is refunded if you’re not selected."
+    },
+    "boothFee": { "label": "Booth fee" },
+    "trash": {
+      "amount": 100,
+      "label": "Trash deposit",
+      "note": "Back when your pad is left clean."
+    },
+    "cooking": {
+      "amount": 500,
+      "label": "Cooking cleanup deposit",
+      "note": "Back when there’s no grease, oil, or burn damage on your pad."
+    },
+    "permit": {
+      "low": 116,
+      "high": 258,
+      "label": "County food permit (TFF)",
+      "lowNote": "Low-risk rate for pre-packaged food.",
+      "highNote": "High-risk rate for food made on site.",
+      "note": "Sacramento County’s fee, passed through at cost.",
+      "haveNote": "Send us your MEV or MFF permit number instead.",
+      "truckNote": "Your truck or trailer’s County MFF permit covers the event, so there’s no TFF fee. Send us the permit number."
+    },
+    "coi": {
+      "food": 70,
+      "power": 50,
+      "label": "Insurance certificate (COI)",
+      "note": "Rough cost of a 2-day policy. Buy it from any insurer that meets our limits."
+    },
+    "canopy": {
+      "amount": 150,
+      "label": "Canopy rental",
+      "note": "Optional. Labeled 10×10 pop-up with weights, dropped off at load-in. Add it on Eventeny."
     }
   },
   "inventory": {
     "id": "inventory",
-    "tocLabel": "Inventory",
-    "title": "Booth inventory",
-    "editorNote": "Staff/agent only — not rendered on eglny.com. **# of spots** and **Remaining** in inventory.table are author-set literals from Bao. Never derive them from caps, Round 1 fill, applicant counts, or formulas. **Bao 2026-12-11:** sponsor spots 16 → **15** (Remaining ~8); the freed pad moved to merchant/snack pool 48 → **49** (Remaining ~13). **Bao 2026-12-11 progress bar:** reserved segment = kids Remaining + Reserved row + `progress.heldSpots` **9** (Sac State 7 · CAAPS · AABC Foundation). CAIMH, Lạc Hồng, Lạc Việt confirmed by Bao 12/11. Update heldSpots when a hold confirms or drops. Sponsors named holds: AFG 2 · SMUD 10×20 (2 pad-eq.) · Cosumnes CSD 3 → Remaining ~9 of 16; soft holds AABC (CAAPS moved to NP 2026-12-08). Photo/media → ops tent. CERT out. Held cook pad = advertise 15 of 16 food-side. Map ~133 guest pads. Drinks 5 (was 6). UC Davis Health goodwill declined 2026-11-20. Bao 2026-11-21: NP path kids−1→NP+1 (cap **15** · kids **25**); Snacks merged into MER/craft/GEN publish pool (was **55**). **Bao 2026-11-22:** Tết photo booth (Vivien Do) working hold **2** pads (ask: 2×10×10 / 10×20 — pending Vivien confirm) drawn from MER pool → publish MER **53** (later **48** — see 11-22 night); **Reserved** row **3** = guest survey **1** + photo booth **2** (not Eventeny). Cooking: of advertised **15**, **1** reserved for vegetarian-focused cuisine (dietary accessibility; not one veg dish on a meat menu) — reserve is still **open** (unassigned), so public Remaining stays **4** (11 locked + 4 open). Kim Quang cook ask = planned conversation — do not fully comp while they retain sales/profit rights (CCSD §A.VI); COI/TFF stay on vendor; vault Booth Mix + Kim Quang verbal note. **NP named holds (2026-11-21 night):** (1) **Sac State APIDA/APPEX** 1 — Night Lights reciprocal; (2) **Vietnamese Senior Association** 1 **locked** (Thuy-confirmed Yes 2026-11-24) — renew 2026 prayer/program comp; (3) **Miss & Miss Teen Vietnam NorCal / MV NORCAL** **2** — Dai confirmed 2026-11-21 (Miss/Miss Teen + Star of Spring); (4) **Red Envelope for Charity / Lì xì for Charity** **5** — Ellie campaign beneficiary/partner booth block; (5) **Lạc Hồng** 1 Soft; (6) **Liên Đoàn Lạc Việt** 1 Soft (Bao 2026-11-21). **Pending (Bao · Festival Weekly Tue Nov 24):** ask Lạc Hồng / Liên Đoàn Lạc Việt kids-activity vs dedicated NP + participation (free **2 NP** if kids path). Soft until call. Prefer Eventeny; Portal hubs later (none created 2026-11-24). Hold NP seats until confirmed. → was NP Remaining **4** of 15 before AABC Foundation/CAIMH + MER→NP transfer. **Not reserved yet:** UCD VSA · VN CARES (outreach later). **No merchant holds:** Hien/OUAT already on free-kids R1; Sac Hats wait reach-out; TCS already in Eventeny queue (booth swap); Rubi’s Art likely prior-year weather credit — wait. **Risk (Bao → talk Tido/Thuy):** under-radar 2026 comps need seller-permit + insurance training if renewed as legitimate ops. **Bao 2026-11-22 night:** MER publish **53→48** (−5) → Nonprofit **15→20** (+5) for headroom; Remaining NP **7** of 20. Named NP holds now include **AABC Foundation 1** · **CAIMH 1** (strategic) + prior APIDA locked · Viet Seniors 1 · MV NORCAL 2 · Red Envelope 5 · Lạc Hồng 1 · Lạc Việt 1 (=13 named). Soft hold AABC **business club** stays Sponsors (Bronze+ on top of Foundation NP). **Bao 2026-11-22 night (+ARI):** +**ARI 1** NP strategic hold (Little Saigon corridor capacity) → named **14** · Remaining **6** of 20. **Bao 2026-11-24 eve R2 early Approve (charge later Jan 29):** MER/GEN/SN −6 (AnnGoo · Marcus Air · Tengy · Velvet Cart · AT&T · applesbyterri) → Remaining **~22** of 48. NP −1 (ARABESQUE) → Remaining **5** of 20. Tesla kids still Awaiting. Sweet Pipers not Approved. **Bao 2026-11-25 R2 early Approve:** MER −1 (LunarStar) · MF −1 (Annie's Jammies) → Remaining **~20** of 48. **Bao 2026-12-03 R2 early Approve (charge later Jan 29):** NP −1 (California Community Colleges - I CAN Go To College) → Remaining **4** of 20. **Bao 2026-12-07 R2 early Approve (charge later Jan 29):** NP −1 (California Employment Development Department (EDD)) → Remaining **3** of 20. **Bao 2026-12-08 R2 early Approve (charge later Jan 29):** NP −1 (Caltrans Stormwater) → Remaining **2** of 20. **Bao 2026-12-08 (phone w/ Vu Tran 12/07):** MER −7 block for student entrepreneurs at **$75** booth fee each (50% off $150) → Remaining **~13** of 48. **Bao 2026-12-08:** CAAPS is a **nonprofit**, not a sponsor: NP −1 hold (separate from APIDA/APPEX and the 7 student merchant booths) → Remaining **1** of 20. Pilot for custom zones (working idea: \"Sac State Village\"). **Bao 2026-12-08:** held 16th cook pad → **volunteer food** (our own). **Reserved** row **3→4** (guest survey 1 · photo booth 2 · volunteer food 1). Onsite cooking stays **15** advertised / Remaining **4**. **Bao 2026-12-10 R2 early Approve (charge later Jan 29):** MF −1 (Jar Bakery) → Remaining **~12** of 48. **Bao 2026-12-12 R2 early Approve (charge later Jan 29):** MF −1 (Heavenly Butterfly Bakery) → Remaining **~12** of 49. **Bao 2026-12-12 R2 early Approve (charge later Jan 29):** NP −1 (Patelco Credit Union) → Remaining **0** of 20. NP tier spirit (Bao): booths that mainly give to the community, with room for small cultural/arts businesses. **Bao 2026-12-14 R2 early Approve (charge later Jan 29):** MER −1 (Bloomii) → Remaining **~11** of 49. **Bao 2026-12-14 Approve (free kids activity table):** Kids −1 (Henna Artistry) → Remaining **~18** of 25. **Bao 2026-12-15:** one Rotary Grove booth removed, so Kids −1 spot → **24** total, Remaining **~17**. **Bao 2026-12-15 reconcile to the layout (19 open pads):** Onsite cooking Remaining 4 → **2** (A-37, A-38); merchants ~11 → **~7**, sponsors stay **~8** (15 free general + sponsor pads; Jar Bakery and Heavenly Butterfly are approved and still need pads). **Bao 2026-12-16 (layout):** merchants/snacks/craft remaining **~8**; children’s activities **23** spots, **~16** remaining; cooking 2 and sponsors ~8 unchanged. **Bao 2026-12-17 R2 early Approve (charge later Jan 29):** MER (Fairy Good Face Paint) takes kids hold B-08, so children’s activities −1 → **22** spots, **~15** remaining; merchants/snacks/craft +1 → **50** spots, Remaining unchanged at **~8**. **Bao 2026-12-17 approve (charge later Jan 29):** MER (LeafFilter Gutter Protection, corporate) −1 → Remaining **~7** of 50. **Bao 2026-12-17 Annie's Jammies (sealed-food MF) canceled, refunded and withdrawn:** released their spot → Remaining **~8** of 50; removed from the food menu. **Bao 2026-12-20 (layout):** a wide-front drinks vendor now uses one cooking pad instead of two, which frees A-50, so onsite cooking Remaining 2 → **3** of 15 (A-37, A-38, A-50). **Bao 2026-12-20 R2 early Approve (charge later Jan 29):** MER −2 (CHIAME, 2 booths) → Remaining **~6** of 50. **Bao 2026-12-20 R2 early Approve (charge later Jan 29):** Pinwheels Family goes on a new slot Bao added (RB-01), so merchants/snacks Remaining stays **~6**.",
-    "intro": "Here’s how many booths we’re planning for, how many are still open, and what the weekend fee is. Last year Cosumnes CSD counted about **5,000–6,000** guests over the weekend — we’re planning a similar free public festival (not a guarantee of any one year’s peak).",
+    "title": "Booth types and spots left",
+    "intro": "Last year Cosumnes CSD counted about **5,000–6,000** guests over the weekend. We’re planning a similar free public festival.",
     "progress": {
       "openIsReservedRows": ["Onsite cooking (canopy, truck, or trailer). Drinks and snacks included.", "Children’s activities"],
       "reservedRows": ["Reserved"],
       "heldSpots": 9
     },
     "table": {
-      "headers": [
-        "Booth type",
-        "# of spots",
-        "Remaining",
-        "Weekend fee"
-      ],
+      "headers": ["Booth type", "# of spots", "Remaining"],
       "rows": [
-        [
-          "Onsite cooking (canopy, truck, or trailer). Drinks and snacks included.",
-          "15 (1 reserved for vegetarian)",
-          "3",
-          [
-            "**$750** booth fee",
-            "**$100** refundable trash deposit",
-            "**$500** refundable cooking cleanup deposit",
-            "**$258** County TFF if needed (high risk)",
-            "**~$70** COI estimate — or use your own policy",
-            "If approved, **50%** of booth fee to lock; rest of fees and deposits later"
-          ]
-        ],
-        [
-          "Drinks and snacks only",
-          "5",
-          "0",
-          [
-            "**$500** booth fee",
-            "**$100** refundable trash deposit",
-            "**$116** or **$258** County TFF if needed (low vs high risk)",
-            "**~$70** COI estimate — or use your own policy",
-            "If approved, **50%** of booth fee to lock; rest of fees and deposits later"
-          ]
-        ],
-        [
-          "Snacks only, merchants, craft, sealed treats, and paid activities",
-          "50",
-          "~6",
-          [
-            "**$150** booth fee (snacks, merchants, craft, sealed treats, paid activities)",
-            "**$500** booth fee (corporate / marketing)",
-            "**$100** refundable trash deposit",
-            "**$116** or **$258** County TFF if needed (snacks / sealed food)",
-            "**~$70** COI estimate for food + power, or **~$50** power only — or use your own policy"
-          ]
-        ],
-        [
-          "Nonprofit / community info",
-          "20",
-          "0",
-          [
-            "**$75** booth fee",
-            "**~$50** COI estimate for power — or use your own policy"
-          ]
-        ],
-        [
-          "Children’s activities",
-          "22",
-          "~15",
-          [
-            "**$0** booth fee",
-            "COI if required — potentially sponsored"
-          ]
-        ],
-        [
-          "Sponsors (package activation)",
-          "15",
-          "~8",
-          "Package activation"
-        ],
-        [
-          "Reserved",
-          "4",
-          "N/A",
-          "N/A"
-        ]
+        ["Onsite cooking (canopy, truck, or trailer). Drinks and snacks included.", "15 (1 reserved for vegetarian)", "3"],
+        ["Drinks and snacks only", "5", "0"],
+        ["Snacks only, merchants, craft, sealed treats, and paid activities", "50", "~6"],
+        ["Nonprofit / community info", "20", "0"],
+        ["Children’s activities", "22", "~15"],
+        ["Sponsors (package activation)", "15", "~8"],
+        ["Reserved", "4", "N/A"]
       ]
     },
-    "noteSections": [
-      {
-        "title": "Food",
-        "bullets": [
-          "**Onsite cooking** means you cook or prep and **sell food to guests** for the whole weekend — not a staged live-demo booth.",
-          "**Vegetarian-focused cooking:** One of the **15** onsite cooking spots is reserved for a booth whose **core menu is vegetarian** — not a meat cook that also offers one vegetarian dish. Apply for onsite cooking on Eventeny and describe your menu; we offer that reserved seat when a vegetarian-focused cook fits.",
-          "**Same food type:** We limit how many booths sell the same kind of **cooked food** or **drink** so the festival has variety. **Onsite cooking** and **Drinks and snacks only:** strong limit — we avoid duplicate hot-food categories and drink types. If more than one vendor wants a limited type, we rank applications and offer in that order. **Snacks only** sits in the open merchant-style pool, and we soft-cap snack-only vendors at our discretion to promote food diversity."
-        ]
-      },
-      {
-        "title": "Booth types & fees",
-        "bullets": [
-          "Weekend fee stacks **booth fee** + **refundable** cleanup deposits + County TFF when needed + a **COI** if your booth type requires one. COI dollar lines are short-term policy **estimates** (~$70 food · ~$50 exhibitor/power) — buy anywhere that meets the limits under Fees. Skip TFF if your MEV or MFF already covers the weekend. Cooking and drinks lock with a **partial booth payment**; the rest is due later. Also budget the **$25** application deposit at apply (credited toward the booth fee if selected).",
-          "**Paid guest activities** (face painting, balloon art, timed challenges, etc. where guests pay) → **Merchant / craft / paid activity** at **$150** on the Merchants & corporate app — not Corporate / marketing (**$500**), and not a free kids activity table."
-        ]
-      }
+    "cards": [
+      { "row": "Onsite cooking (canopy, truck, or trailer). Drinks and snacks included.", "title": "Cooking meals on site", "types": ["cooking"] },
+      { "row": "Drinks and snacks only", "title": "Drinks, with or without snacks", "types": ["drinks"] },
+      { "row": "Snacks only, merchants, craft, sealed treats, and paid activities", "title": "Snacks, goods, crafts, and paid activities", "types": ["snacks", "goods", "paid", "corporate"] },
+      { "row": "Nonprofit / community info", "title": "Nonprofit or community info", "types": ["nonprofit"] },
+      { "row": "Children’s activities", "title": "Free kids activities", "types": ["kids"] },
+      { "row": "Sponsors (package activation)", "title": "Sponsor booths", "feeText": "Part of a [sponsorship package](/sponsorship/)" }
     ]
   },
-  "fees": {
-    "id": "fees",
-    "tocLabel": "Fees & terms",
-    "title": "Fees and terms",
-    "intro": "Fees are for the **whole weekend** (Saturday and Sunday). We expect vendors to **staff both days** — there are no single-day booths. Same prices as on Eventeny. There is no early-bird discount — applying early helps you get a decision sooner in Round 1.",
-    "sections": [
-      {
-        "title": "Application deposit",
-        "body": [
-          "Food, merchant, craft, and corporate booths pay **$25** when you apply."
-        ],
-        "bullets": [
-          "If we accept you → the $25 counts toward your booth fee",
-          "If we don’t select you → we refund the $25",
-          "If we select you but you don’t pay by the deadline → you lose the $25, and we offer that booth **right away** to the next person on the selection waitlist for that booth type — not to Round 2 new applicants",
-          "If that happens in Round 1 → you move to the Round 2 waitlist without paying another deposit"
-        ]
-      },
-      {
-        "title": "Nonprofit and kids tables",
-        "bullets": [
-          "Nonprofit / community info: **no** application deposit; **$75** only if approved",
-          "Free kids activity (guests don’t pay): use the **Free kids activity tables** app — no fee, no card",
-          "Paid kids / guest activity → use **Merchant / craft / paid activity** ($150)"
-        ]
-      },
-      {
-        "title": "Booth pad and footprint",
-        "body": [
-          "Disclose your setup size on the application so we can place you correctly."
-        ],
-        "bullets": [
-          "**Merchant, craft, snacks, and activity pads:** about **10×10**.",
-          "**Canopy cooking:** about **10×30**. You may extend up to **5 more feet** forward onto the grass for a larger cooking area, and there is **10 feet** of space between cooking vendors.",
-          "**Open-flame cooking:** keep your grill, fryer, or burner at least **20 feet** from every tent and canopy, **including your own** and your neighbors’.",
-          "**Food trucks and trailers:** dedicated pads; we can accommodate large units (up to about **10×40**). Tell us your length and pull-in needs when you apply.",
-          "Canopy cooking uses the same onsite-cooking lane and fee as a truck or trailer — layout assigns the pad type after you’re selected."
-        ]
-      },
-      {
-        "title": "Table and chairs",
-        "body": [
-          "Paid vendor booths get **one standard table and two chairs**. Festival volunteers set them up before the weekend and take them down after."
-        ],
-        "bullets": [
-          {
-            "text": "**Tent / canopy is optional** and not included with the booth fee. An open pad with no canopy is fine.",
-            "items": [
-              "**Bring your own, or thinking of buying one?** Straight-leg, fits fully in your pad, weighted, no staking into asphalt, with a permanently affixed fire-resistant / CPAI-84 fabric label. A 10×10 pop-up with the sewn-in label costs about the same as the rental and works at future events. [E-Z UP](https://www.ezup.com/shelters/shelters-by-size/10-x-10.html) and [ABC Canopy](https://www.abccanopy.com/oszsxn) are two places to start; check that the model you order carries the label, or ask the seller for the certificate.",
-              "**Or rent one:** add the optional Basic $150 weekend canopy on Eventeny (labeled 10×10 pop-up plus pad weights; we reserve with our festival partner and drop at load-in)."
-            ]
-          },
-          "**Free kids activity tables:** the festival provides furniture for kids programming (it may not be one table and two chairs).",
-          "Need more furniture? Bring your own."
-        ]
-      },
-      {
-        "title": "Power and generators",
-        "body": [
-          "Booth pads do **not** have shared electrical outlets. If you need power (freezer, electric griddle, lights, POS, etc.), bring your own quiet generator and/or battery pack."
-        ],
-        "bullets": [
-          "Disclose generator use on your application. Generators must be fenced or guarded and meet Fire spacing rules.",
-          "**Open-cooking generators:** plan to run a generator at your cooking booth. The festival provides fencing, and generators go in shared fenced pens on the grass behind the cooking rows, so please don’t set one beside your booth. Bring a **50-foot** extension cord to reach your pen. Food trucks and trailers use their own built-in generators.",
-          "Propane equipment (griddles, fryers, etc.) is allowed when it meets Fire / LPG rules (tanks, clearances, extinguisher).",
-          "Using electrical power or a generator also means you need a COI by the Jan 29 deadline (see Insurance below)."
-        ]
-      },
-      {
-        "title": "Locking your booth",
-        "body": [
-          "An offer only holds until the pay-by date. **Paying the booth fee locks your spot** — cleanup deposits do not."
-        ],
-        "bullets": [
-          "**Round 1 — cooking** (canopy, food truck, or trailer): pay **$375 of the $750** booth fee by **Fri, Nov 20, 2026** to lock. The rest of the booth fee (**$350** after your $25 deposit credit) plus cleanup deposits are due **Fri, Jan 29, 2027**, or you give up the booth.",
-          "**Round 1 — Drinks and snacks only:** pay **$250 of the $500** booth fee by **Fri, Nov 20, 2026** to lock. The rest of the booth fee (**$225** after your $25 deposit credit) plus cleanup deposits are due **Fri, Jan 29, 2027**, or you give up the booth.",
-          "**Round 1 — everyone else** (Snacks only, merchant, corporate, nonprofit): pay the **full booth fee** by **Fri, Nov 20, 2026** to lock. Cleanup deposits are due **Fri, Jan 29, 2027**.",
-          "**Round 2:** pay the booth fee (and any deposits due) by **Fri, Jan 29, 2027** — or when you’re approved, if that’s later."
-        ]
-      },
-      {
-        "title": "Trash and cooking deposits",
-        "body": [
-          "Food, merchant, and corporate booths also pay refundable cleanup deposits. They’re charged on **Fri, Jan 29, 2027** (or when you’re approved, if later). These deposits do **not** lock your booth."
-        ],
-        "bullets": [
-          "**$100 trash** — every food, merchant, and corporate booth. You get it back when the pad is left clean — no trash, packaging, or abandoned goods.",
-          "**$500 cooking cleanup** — only if you cook on site (trucks/trailers, open flame, grills, fryers — including enclosed trailers with electric equipment). You get it back when there’s no pad damage from cooking.",
-          "Pre-packaged / no-cook food → trash deposit only"
-        ],
-        "after": [
-          "**Trash deposit examples that can hold or reduce a refund:** leftover boxes of merch or product, bags of trash, cardboard, packaging, a vinyl ground tarp left behind, or other items left on or beside your pad.",
-          "**Cooking cleanup examples that can hold or reduce a refund:** grease or oil stains, spilled fryer oil, burn marks, scorched pavement, or similar pad damage from cooking equipment."
-        ]
-      },
-      {
-        "title": "Deposit refunds",
-        "body": [
-          "Cleanup deposits are refunded after the festival when your assigned pad(s) pass inspection. We aim to finish clean refunds **within about 30 days** after the event. If the park is still assessing a hold, it can take longer — we’ll email you."
-        ],
-        "bullets": [
-          "**Morning of the festival:** as staff walk the vendor pads, each vendor reviews, signs, and returns a **booth-pad condition sign-off** and notes any concerns about their pad(s).",
-          "**After the event:** we do a **joint walkthrough with Cosumnes CSD / park staff**. We photograph issues, mark pad locations, and match them to the morning sign-offs.",
-          "**If there’s an incident on your pad:** we email you that the related deposit is **on hold** while we coordinate repair or cleanup cost with the park. Only the affected deposit is held; clean unrelated deposits still follow the normal refund path.",
-          "**Damage liability cap:** you are **not** billed for full park repair costs beyond the deposit. The related deposit is the **maximum** we withhold for that incident.",
-          "**First-time incidents:** you get a **warning**, and we document the incident in your vendor record. We track compliance over time; **repeat incidents** can affect future applications.",
-          "**Before you leave:** we recommend a short phone **video of your empty pad** that states your **business name, date, and time**. Keep it in case of a dispute (for example, if another vendor dumps trash on your pad after you leave)."
-        ]
-      },
-      {
-        "id": "cancellations",
-        "title": "Cancellations and refunds",
-        "body": [
-          "Cancel by **Fri, Jan 15, 2027** (Round 2 application close) → we refund booth fees you’ve paid **in full**. Cancel after that date through **Fri, Jan 29, 2027** → we refund booth fees you’ve paid, minus a **cancel fee of 25% of the booth fee (minimum $50)**. After Jan 29, **no booth-fee refund** — the festival is already planned around your booth.",
-          "Elk Grove Park is our planned venue; permits are still in progress. If the festival can’t happen there, we refund deposits and booth fees in full (no cancel fee).",
-          "Weather: for each festival day that gets canceled, you get a **2028 credit** for half the booth fee — not cash. Only a venue cancellation is refunded in cash."
-        ],
-        "button": { "label": "See weather policy", "href": "/weather/" }
-      },
-      {
-        "title": "Food permits",
-        "body": [
-          "If you sell food, drinks, snacks, or sealed take-home food, Sacramento County needs a Temporary Food Facility permit for the weekend. That fee is **separate** from the booth fee — we collect the County’s fee and pass it through at cost."
-        ],
-        "bullets": [
-          "Already have a valid multi-event (MEV) or mobile food facility (MFF) permit that covers this event → send us your permit number; no TFF fee",
-          "Need a single-event TFF → we file with the County and charge their fee: **$116** for pre-packaged / low risk, or **$258** for food prep / high risk (County FY 2026–27 rates)",
-          "Charged after you’re approved, usually with the Jan 29 deposits"
-        ]
-      },
-      {
-        "title": "Insurance (COI)",
-        "body": [
-          "You do **not** need a certificate of insurance (COI) when you apply. Food booths, and any booth using electrical power or a generator, must upload a current general liability COI by **Fri, Jan 29, 2027** (same day as full booth payment and cleanup deposits) — or when you’re approved, if that’s later. Your booth isn’t fully confirmed until we review an acceptable COI."
-        ],
-        "bullets": [
-          "**Who needs a COI:** every food booth on the Food app — including drinks, snacks, and sealed / prepackaged take-home food — plus any merchant, nonprofit, or kids booth that uses electrical power or a generator",
-          "**Who does not:** basic non-food booths with no power can confirm coverage in the vendor agreement (no COI upload)",
-          "**Coverage:** commercial general liability, occurrence form · **$1,000,000** each occurrence · **$2,000,000** general aggregate · must cover **Sat–Sun, Feb 13–14, 2027**",
-          "**Additional insured (list all three):** Cosumnes Community Services District, its officials, employees, agents, and authorized volunteers · Vietnamese American Community of Sacramento (VACOS) · Community Partners Advocate of Little Saigon Sacramento (cPALSs), as co-host",
-          "**Certificate holder:** Elk Grove Lunar New Year Tết 2027 / VACOS · 9950 Elk Grove-Florin Road, Elk Grove, CA 95624"
-        ],
-        "after": [
-          "You can upload a COI with your application if you already have one. Otherwise wait until closer to Jan 29. We’ll email accepted food and power vendors these guidelines again before the due date.",
-          "Need to buy a short-term policy? Rough estimates for a 2-day booth are about **$70** (food) and **$50** (exhibitor / power) — or use any insurer that meets the limits above. Free kids activity tables: COI, when required, may be **potentially sponsored**."
-        ]
-      },
-      {
-        "title": "Hours and load-in",
-        "body": [
-          "Booth fees cover **both festival days** — we don’t offer single-day booths. Public hours are **11 AM–7 PM** Sat–Sun, Feb 13–14, 2027. Primary load-in is **Friday, Feb 12** (exact window in your vendor onboarding packet); same-day gates open around **7 AM** both mornings. Tear-down is after **7 PM Sunday**.",
-          "**Have your booth set up and ready by 10 AM Saturday for the fire and health inspections.**",
-          "**Food vendors, packaged food included, who arrive after the inspections can’t operate either day**, since inspectors can’t come back Sunday.",
-          "Vehicles are **drop-off only**; arrival times and parking are in your vendor portal. Food trucks and trailers placed for the weekend, and other written exemptions, **can’t move during public hours**.",
-          "For the inspection, your pad must be clear of non-exempt vehicles. Leaving early or bringing gear later means carting from the vendor reserved parking lots.",
-          "You may leave equipment secured on your assigned pad overnight Sat→Sun. Overnight site security is planned; still lock valuables and cover gear. The festival is not liable for theft or damage to vendor property."
-        ],
-        "after": [
-          "Exact load-in, vehicle cutoffs, and tear-down times come in your vendor onboarding packet and may be updated for park or Fire needs."
-        ]
-      }
+  "pads": {
+    "standard": ["About **10×10**."],
+    "cooking": [
+      "**Canopy:** about **10×30**. You may extend up to 5 more feet forward onto the grass. There’s 10 feet between cooking vendors.",
+      "**Open flame:** keep grills, fryers, and burners at least **20 feet** from every tent and canopy, including your own."
+    ],
+    "truck": [
+      "**Pad:** dedicated truck and trailer pads up to about **10×40**.",
+      "**Your size:** total length and width, including the hitch and any awning or serving shelf, plus which side your service window is on. Send it {when}.",
+      "**Parking:** at least **20 feet** from tents, canopies, and buildings, with wheels chocked. Don’t set up a canopy beside your vehicle.",
+      "**Fire service tags:** hood suppression system serviced within the past **6 months**, plus one **2A-10BC** and one **K-class** extinguisher, each serviced within the past year. Upload a photo of your hood tag to the [cPALSs Portal](https://portal.cpalss.com/) {when}. Fire checks every tag at inspection, and broken or missing appliances fail it.",
+      "**Moving:** you pull in during load-in and stay put all weekend. Vehicles **can’t move during public hours**, 11 AM–7 PM."
     ]
   },
-  "timeline": {
+  "furniture": {
+    "standard": "One table and two chairs, set up and taken down by festival volunteers. Need more? Bring your own.",
+    "kids": "The festival provides furniture for kids programming. It may not be one table and two chairs.",
+    "canopy": "A canopy is optional; an open pad is fine. If you bring one, it needs straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, and it must fit inside your pad. [E-Z UP](https://www.ezup.com/shelters/shelters-by-size/10-x-10.html) and [ABC Canopy](https://www.abccanopy.com/oszsxn) sell labeled models. Or rent ours for $150.",
+    "canopyCooking": "**Cooking booths:** canopy rental isn’t available, because cooking canopies need **food screens** (a County EMD requirement). Bring your own screened canopy with straight legs, weights (no staking into asphalt), and a sewn-in fire-resistant CPAI-84 label, sized to fit inside your pad."
+  },
+  "power": {
+    "general": "Pads have **no outlets**. Bring a quiet generator or battery pack, list it on your application, and keep generators fenced or guarded.",
+    "cooking": "Generators go in **shared fenced pens** behind the cooking rows, not beside your booth. Bring a **50-foot** extension cord.",
+    "truck": "Pads have **no outlets**. Use your built-in generator. A separate generator must be fenced and at least **10 feet** from your vehicle, propane, and appliances.",
+    "propane": "Propane griddles and fryers are fine if tanks, clearances, and extinguishers meet Fire rules."
+  },
+  "insurance": {
+    "id": "insurance",
+    "title": "Insurance (COI)",
+    "who": "Every food booth (drinks, snacks, and sealed food too), plus any booth using power or a generator.",
+    "notNeeded": "No COI upload needed. You confirm your coverage in the vendor agreement.",
+    "when": "Upload by **{due}**. Not needed to apply, but you can upload one with your application. Your booth isn’t confirmed until we accept it.",
+    "facts": [
+      ["Policy", "Commercial general liability, occurrence form"],
+      ["Limits", "**$1,000,000** each occurrence · **$2,000,000** aggregate"],
+      ["Dates covered", "Sat–Sun, Feb 13–14, 2027"],
+      ["Additional insured (all three)", ["Cosumnes Community Services District, its officials, employees, agents, and authorized volunteers", "Vietnamese American Community of Sacramento (VACOS)", "Community Partners Advocate of Little Saigon Sacramento (cPALSs), as co-host"]],
+      ["Certificate holder", "Elk Grove Lunar New Year Tết 2027 / VACOS · 9950 Elk Grove-Florin Road, Elk Grove, CA 95624"]
+    ]
+  },
+  "inspection": {
+    "all": "Have your booth set up by **10 AM Saturday** for the fire and health inspections.",
+    "food": "Food vendors who arrive after the inspections **can’t sell either day**; inspectors don’t come back Sunday."
+  },
+  "selection": {
     "id": "timeline",
-    "tocLabel": "Timeline",
     "title": "How selection works",
-    "intro": "We review applications in **two rounds**. Early applicants can lock a booth sooner. We also save some spots for strong later applications. The steps are the same in both rounds.",
-    "rounds": [
-      {
-        "label": "Round 1 — Closed",
-        "window": "Oct 11 → Nov 5, 2026",
-        "note": "Most spots (~70–80%). Decisions around Nov 10.\n\n**Pay the booth fee by Nov 20 to lock your seat:** onsite cooking pays **$375 of $750**; Drinks and snacks only pays **$250 of $500**; everyone else pays the full booth fee.\n\nMiss Nov 20 → that seat goes **right away** to the next Round 1 waitlisted vendor for that booth type; you lose the $25 deposit and move to the Round 2 waitlist (no new deposit).\n\nCooking and drinks vendors who locked still owe the rest of the booth fee plus cleanup deposits by Jan 29, or they give up the booth."
-      },
-      {
-        "label": "Round 2 — Open now",
-        "window": "Through Jan 15, 2027",
-        "note": "The seats we held back (~20–30%).\n\nUnpaid Round 1 seats are **not** thrown into this open pool — they go first to the Round 1 selection waitlist.\n\nDecisions around Jan 22 cover held-back seats and people still waiting (including unpaid Round 1 selectees). Pay by Jan 29.\n\n**Food and snack applicants:** wait until we publish the Round 1 food vendors and their menus before you apply. That list shows what’s already taken, so you can see if your type might waitlist — or whether you should apply with something different."
-      }
+    "intro": "We review each round’s applications together, not first-come, first-served. Food booths are ranked within their type for menu fit; other booths are reviewed for overall fit.",
+    "rounds": "Round 1 (Oct 11–Nov 5, 2026) is closed and filled most spots. Round 2 covers the spots we held back plus everyone still waiting. Decisions come **around Fri, Jan 22**.",
+    "outcomes": [
+      { "id": "offer", "title": "Offer", "body": "Accept it, then pay by **Fri, Jan 29** to lock your booth." },
+      { "id": "waitlist", "title": "Waitlist", "body": "You’re next in line for your booth type. If a selected vendor doesn’t pay, we offer you that seat right away. We promote through **Sat, Feb 6**; still unassigned? Your $25 refund starts **Sun, Feb 7**." },
+      { "id": "declined", "title": "Declined", "body": "We refund your $25 application deposit." }
     ],
-    "pathTitle": "Your path after you apply",
-    "pathIntro": "Everyone waits for a decision batch. Then one of these happens:",
-    "steps": [
-      {
-        "id": "apply",
-        "title": "Apply",
-        "body": "Submit on Eventeny with the $25 application deposit (required to be considered — nonprofit, community info, and kids activity tables pay no deposit). You don’t need insurance when you apply. Food booths and power/generator booths upload a COI later, by Fri, Jan 29, 2027, with full payment and deposits."
-      },
-      {
-        "id": "wait",
-        "title": "Wait for selection",
-        "body": "We review everyone in that round together — not first-come, first-served. Food booths are ranked for how well the menu fits the festival. Other booths are reviewed for overall fit."
-      },
-      {
-        "id": "branch",
-        "title": "One of three outcomes",
-        "body": "You’ll get one of these results.",
-        "outcomes": [
-          {
-            "id": "offer",
-            "title": "Offer sent",
-            "body": "You’re selected. Accept the offer (food vendors may get a recommended festival menu), then **pay by the deadline to lock your booth** (Round 1 onsite cooking: $375 of $750 by Nov 20; Drinks and snacks only: $250 of $500 by Nov 20; everyone else: full booth fee by Nov 20).",
-            "next": "Once that payment clears, you’re on the map. Round 1 cooking and drinks vendors still owe the rest of the booth fee plus cleanup deposits by Jan 29."
-          },
-          {
-            "id": "waitlist",
-            "title": "Selection waitlist",
-            "body": "You’re next in line for that booth type. If a selected vendor misses the pay-by, we offer **that same seat to you right away** — we don’t hold it for Round 2 new applicants. **If you weren’t first pick for a limited food type,** you can stay on this waitlist for a possible promotion, **or** submit a new Round 2 application for a different food type that isn’t already taken. Separately: if **you** were selected in Round 1 and didn’t pay by Nov 20, you move to the Round 2 waitlist (no new deposit) and wait for Round 2 decisions around Jan 22. We may promote waitlisted applicants through **Sat, Feb 6, 2027**; after that we stop assigning new seats from the waitlist.",
-            "next": "A waitlist spot is not a reserved booth until you get an offer and pay. If you’re still unassigned after Feb 6, we start refunding the $25 application deposit on **Sun, Feb 7, 2027**."
-          },
-          {
-            "id": "declined",
-            "title": "Declined",
-            "body": "Not selected for this festival season. If you paid the $25 application deposit, we refund it (waitlist refunds begin **Sun, Feb 7, 2027** for applicants still unassigned after the Feb 6 promote cutoff).",
-            "next": null
-          }
-        ]
-      },
-      {
-        "id": "paid",
-        "title": "Pay → official vendor",
-        "body": "Your offer only lasts until the pay-by date. Pay on time and you’re on the map. **Miss Round 1’s Nov 20 booth-fee lock** and that seat goes to the next Round 1 waitlisted vendor right away; you lose the $25 deposit and join the **Round 2 waitlist** (no new deposit). **Round 1 cooking and drinks vendors** who locked with the half booth fee but miss the **Jan 29** remainder + deposits **give up the booth** (same: next on the selection waitlist). Cancel by Jan 15 for a full booth-fee refund; after Jan 15 through Jan 29 for a refund minus the cancel fee; after Jan 29, no booth-fee refund."
-      }
-    ],
-    "footnote": "Dates can shift a little if we need to. Spot counts by booth type were set with Round 1 decisions (around Nov 10)."
+    "bullets": [
+      "Selected but didn’t pay on time? You lose the $25 deposit and the seat goes to the next person on the waitlist.",
+      "Not first pick for a limited food type? Stay on the waitlist, or apply again with a food type that isn’t taken.",
+      "A waitlist spot isn’t a booth until you get an offer and pay.",
+      "Dates can shift a little if we need them to."
+    ]
+  },
+  "round1": {
+    "lock": "Round 1 offers held only until **Fri, Nov 20, 2026**. Paying the booth fee (or the lock amount) by then locked your spot.",
+    "missed": "Missed Nov 20? You moved to the Round 2 waitlist with no new deposit."
   },
   "criteria": {
     "id": "criteria",
-    "tocLabel": "Criteria",
-    "title": "Selection criteria",
-    "intro": "We look at the whole round of applications together — not whoever paid first. Food applicants are ranked within their type. Craft, merchant, and info booths are reviewed for overall festival fit.",
-    "factorsTitle": "Food ranking factors",
-    "factorsIntro": "For onsite cooking and Drinks and snacks only applicants, here’s roughly how much each factor counted in Round 1 and how much it counts in Round 2 (each column adds up to about 100%):",
+    "title": "Food ranking factors",
+    "intro": "How much each factor counts for cooking and drinks applicants. Each column adds up to about 100%. A dash means the factor didn’t apply that round.",
     "factors": {
-      "headers": [
-        "Factor",
-        "Round 1",
-        "Round 2"
-      ],
+      "headers": ["Factor", "Round 1", "Round 2"],
       "rows": [
-        [
-          "Strong menu / festival fit — see [Food menu](/food/) for examples",
-          "~30%",
-          "~25%"
-        ],
-        [
-          "Clear specialty (focused menu, not everything under the sun)",
-          "~10%",
-          "~5%"
-        ],
-        [
-          "Dietary and guest needs — see [Food menu](/food/) for examples",
-          "~10%",
-          "~10%"
-        ],
-        [
-          "Guest / family fit for this festival",
-          "~10%",
-          "~5%"
-        ],
-        [
-          "Can this booth succeed with our expected crowd size?",
-          "~15%",
-          "~10%"
-        ],
-        [
-          "Previous festival relationship and experience",
-          "~5%",
-          "—"
-        ],
-        [
-          "Worked with our festivals before (Elk Grove LNY / Great Lantern)",
-          "—",
-          "~10%"
-        ],
-        [
-          "Other festival experience",
-          "—",
-          "~5%"
-        ],
-        [
-          "Compliance readiness (permits, insurance, fire and pad rules)",
-          "—",
-          "~20%"
-        ],
-        [
-          "Local Elk Grove ties and cultural anchors",
-          "~5%",
-          "~5%"
-        ],
-        [
-          "Active food social media (real posts — not just a handle or follower count)",
-          "~5%",
-          "~5%"
-        ],
-        [
-          "Earlier application deposit (when other scores are close)",
-          "~10%",
-          "Tie-break only"
-        ]
+        ["Strong menu / festival fit — see [Food menu](/food/) for examples", "~30%", "~25%"],
+        ["Clear specialty (focused menu, not everything under the sun)", "~10%", "~5%"],
+        ["Dietary and guest needs — see [Food menu](/food/) for examples", "~10%", "~10%"],
+        ["Guest / family fit for this festival", "~10%", "~5%"],
+        ["Can this booth succeed with our expected crowd size?", "~15%", "~10%"],
+        ["Previous festival relationship and experience", "~5%", "—"],
+        ["Worked with our festivals before (Elk Grove LNY / Great Lantern)", "—", "~10%"],
+        ["Other festival experience", "—", "~5%"],
+        ["Compliance readiness (permits, insurance, fire and pad rules)", "—", "~20%"],
+        ["Local Elk Grove ties and cultural anchors", "~5%", "~5%"],
+        ["Active food social media (real posts — not just a handle or follower count)", "~5%", "~5%"],
+        ["Earlier application deposit (when other scores are close)", "~10%", "Tie-break only"]
       ]
-    },
-    "factorsNote": "A dash (—) means that factor did not apply in that round. Percents are approximate."
+    }
+  },
+  "cancellations": {
+    "id": "cancellations",
+    "title": "Cancellations and refunds",
+    "steps": [
+      { "when": "By Fri, Jan 15", "body": "Full refund of booth fees you’ve paid." },
+      { "when": "Jan 16 – Fri, Jan 29", "body": "Refund minus a cancel fee of **25% of the booth fee** (at least $50)." },
+      { "when": "After Jan 29", "body": "No booth-fee refund." }
+    ],
+    "bullets": [
+      "**Venue:** Elk Grove Park permits are still in progress. If the festival can’t happen there, we refund all fees and deposits.",
+      "**Weather:** for each canceled festival day, you get a **2028 credit** for half the booth fee. Not cash."
+    ],
+    "button": { "label": "See weather policy", "href": "/weather/" }
+  },
+  "depositRefunds": {
+    "id": "deposit-refunds",
+    "title": "Getting your deposits back",
+    "intro": "We aim to refund clean pads **within about 30 days** after the festival. If the park is still assessing damage, it can take longer, and we’ll email you.",
+    "holds": [
+      ["Trash deposit", "Leftover merchandise boxes, bags of trash, cardboard, packaging, a ground tarp, or anything else left on or beside your pad"],
+      ["Cooking cleanup deposit", "Grease or oil stains, spilled fryer oil, burn marks, or scorched pavement"]
+    ],
+    "bullets": [
+      "**Morning of:** you sign a pad condition sheet and note any problems already there.",
+      "**After:** we walk the pads with Cosumnes CSD, photograph issues, and compare them to the morning sheets.",
+      "**If something’s wrong:** only the related deposit is held, and that deposit is the most you can lose. You’re never billed beyond it.",
+      "**First time:** a warning, noted in your vendor record. Repeat problems can affect future applications.",
+      "**Before you leave:** take a short phone video of your empty pad that says your business name, date, and time."
+    ]
+  },
+  "hours": {
+    "id": "hours",
+    "title": "Hours, load-in, and vehicles",
+    "schedule": [
+      ["Load-in", "Fri, Feb 12 (exact window in your onboarding packet)"],
+      ["Gates open", "About 7 AM Saturday and Sunday"],
+      ["Inspections", "Booth ready by 10 AM Saturday"],
+      ["Public hours", "11 AM–7 PM, Sat–Sun, Feb 13–14"],
+      ["Tear-down", "After 7 PM Sunday"]
+    ],
+    "bullets": [
+      "Vehicles are **drop-off only**; your vendor portal has arrival times and parking. Your pad must be clear of vehicles for the inspection.",
+      "Trucks and trailers placed for the weekend **can’t move during public hours**.",
+      "Arriving late or leaving early means carting gear from the vendor parking lots.",
+      "You may leave gear secured on your pad overnight. There’s overnight security, but lock valuables; we’re not liable for theft or damage.",
+      "Times may change for park or Fire needs; your onboarding packet has the final schedule."
+    ]
   },
   "restrictions": {
     "id": "restrictions",
-    "tocLabel": "Restrictions",
-    "title": "Restrictions",
-    "denyTitle": "We do not accept",
-    "denyIntro": "We decline these applications:",
+    "title": "What’s not allowed",
+    "denyTitle": "We don’t accept",
     "deny": [
       "Adult-oriented businesses or products — including tobacco, drugs, pornography, firearms, and dating services",
       "Organizations that practice or promote discrimination in employment or services",
       "Political organizations or campaign booths"
     ],
-    "salesTitle": "Prohibited sales items",
-    "salesIntro": "Even approved vendors may not display or sell:",
+    "salesTitle": "No vendor may sell or display",
     "sales": [
       "Alcoholic beverages",
       "Illicit drugs",
