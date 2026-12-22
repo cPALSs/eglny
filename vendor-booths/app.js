@@ -549,7 +549,7 @@
       dialog.innerHTML = `
       <div class="roster-lane-modal-inner">
         <form method="dialog" class="roster-lane-modal-toolbar">
-          <h2 class="roster-lane-modal-title" id="canopy-brands-title">Known fire-certified canopy brands</h2>
+          <h2 class="roster-lane-modal-title" id="canopy-brands-title">Fire-certified canopy brands</h2>
           <button type="submit" class="roster-lane-modal-close" aria-label="Close">&times;</button>
         </form>
         <div class="roster-lane-modal-body">

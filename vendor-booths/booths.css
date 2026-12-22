@@ -692,3 +692,28 @@
 .booth-compare td:first-child {
   font-weight: 600;
 }
+
+/* Known canopy brands modal: readable links on the dark surface, centered header */
+.canopy-brands-modal .roster-lane-modal-toolbar {
+  align-items: center;
+  padding: 0.75rem 0.75rem 0.75rem 1.1rem;
+}
+.canopy-brands-modal .roster-lane-modal-body {
+  padding: 0.85rem 1.1rem 1.25rem;
+}
+.canopy-brands-modal .booth-bullets {
+  margin: 0 0 0.85rem;
+}
+.canopy-brands-modal .booth-bullets a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration-color: var(--gold, var(--accent));
+  text-underline-offset: 0.2em;
+}
+.canopy-brands-modal .booth-bullets a:hover,
+.canopy-brands-modal .booth-bullets a:focus-visible {
+  color: var(--gold, var(--accent));
+}
+.canopy-brands-modal .muted {
+  margin: 0;
+}
