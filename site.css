@@ -3655,7 +3655,7 @@ a.co-chair-name {
   --karaoke-gap: 0.7rem;
   position: absolute;
   left: 50%;
-  bottom: 24%;
+  bottom: 16%;
   display: flex;
   align-items: flex-end;
   gap: var(--karaoke-gap);
@@ -4514,7 +4514,9 @@ button.home-highlight-media:focus-visible {
     .home-pinned {
       max-width: none;
       margin: 0;
-      height: calc(100svh - var(--nav-height) + var(--pinned-steps) * 75svh);
+      /* lvh is the screen with the browser toolbar hidden, so no gap opens under the stage
+         when the toolbar collapses on scroll. */
+      height: calc(100lvh - var(--nav-height) + var(--pinned-steps) * 75svh);
       padding: 0;
       view-timeline: --home-pinned block;
     }
@@ -4522,9 +4524,14 @@ button.home-highlight-media:focus-visible {
     .home-pinned-stage {
       position: sticky;
       top: var(--nav-height);
-      height: calc(100svh - var(--nav-height));
+      height: calc(100lvh - var(--nav-height));
       aspect-ratio: auto;
       border-radius: 0;
+    }
+
+    /* While the toolbar is showing it covers the foot of the stage; keep the buttons above it. */
+    .home-pinned-cta {
+      bottom: calc(1.35rem + 100lvh - 100dvh);
     }
 
     .home-pinned-track {
