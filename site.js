@@ -2597,17 +2597,19 @@
       yum.setAttribute("aria-hidden", "true");
       yum.style.left = `${x}px`;
       yum.style.top = `${y}px`;
-      document.body.append(yum);
+      game.append(yum);
       window.setTimeout(() => yum.remove(), 750);
     };
 
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const feed = (button, sound) => {
       const treat = button.querySelector("img");
+      // Measured within the game, so a treat in flight stays with the lion while the page scrolls.
+      const frame = game.getBoundingClientRect();
       const from = treat.getBoundingClientRect();
-      const to = lion.getBoundingClientRect();
-      const x = to.left + to.width / 2;
-      const y = to.top + to.height * 0.55;
+      // The lion's layout position is its center (CSS translates it), untouched by a chomp in progress.
+      const x = lion.offsetLeft;
+      const y = lion.offsetTop + lion.offsetHeight * 0.05;
       const land = () => {
         lion.classList.remove("is-chomp");
         void lion.offsetWidth;
@@ -2618,12 +2620,12 @@
       if (still || !lion.animate) return land();
 
       const size = treat.offsetWidth;
-      const startX = from.left + from.width / 2;
-      const startY = from.top + from.height / 2;
+      const startX = from.left + from.width / 2 - frame.left;
+      const startY = from.top + from.height / 2 - frame.top;
       const flyer = treat.cloneNode();
       flyer.className = "home-feed-flyer";
       Object.assign(flyer.style, { left: `${startX - size / 2}px`, top: `${startY - size / 2}px`, width: `${size}px` });
-      document.body.append(flyer);
+      game.append(flyer);
       const dx = x - startX;
       const dy = y - startY;
       // A fresh treat grows in its place, so the one in flight reads as the one that was tapped.

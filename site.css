@@ -4149,7 +4149,7 @@ a.co-chair-name {
 
 .home-feed-flyer,
 .home-feed-yum {
-  position: fixed;
+  position: absolute;
   z-index: 60;
   pointer-events: none;
 }
