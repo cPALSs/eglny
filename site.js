@@ -2601,11 +2601,8 @@
       window.setTimeout(() => yum.remove(), 750);
     };
 
-    game.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-feed]");
-      if (!button) return;
-      const sound = loadSound(button.dataset.feed);
-
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const feed = (button, sound) => {
       const treat = button.querySelector("img");
       const from = treat.getBoundingClientRect();
       const to = lion.getBoundingClientRect();
@@ -2618,7 +2615,7 @@
         pop(x, y - 40);
         play(sound, button.dataset.feed);
       };
-      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !lion.animate) return land();
+      if (still || !lion.animate) return land();
 
       const size = treat.offsetWidth;
       const startX = from.left + from.width / 2;
@@ -2643,7 +2640,41 @@
           flyer.remove();
           land();
         });
+    };
+
+    game.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-feed]");
+      if (button) feed(button, loadSound(button.dataset.feed));
     });
+
+    if (still) return;
+    // Scrolling through the slide feeds the lion too, silently: sound is for taps.
+    const buttons = [...game.querySelectorAll("[data-feed]")];
+    const slide = game.closest(".home-pinned-slide");
+    const inner = game.closest(".home-pinned-slide-inner");
+    const scrollPerFeed = 130;
+    let lastY = window.scrollY;
+    let travelled = scrollPerFeed * 0.6; // the first treat goes soon after the slide arrives
+    let lastFeed = 0;
+    let turn = 0;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const moved = Math.abs(window.scrollY - lastY);
+        lastY = window.scrollY;
+        const rect = game.getBoundingClientRect();
+        const middle = window.innerHeight / 2;
+        if (rect.top > middle || rect.bottom < middle) return;
+        // Pinned slides share one spot, so only feed while this one is the slide showing.
+        if ([slide, inner].some((el) => el && Number(getComputedStyle(el).opacity) < 0.6)) return;
+        travelled += moved;
+        if (travelled < scrollPerFeed || performance.now() - lastFeed < 220) return;
+        travelled = 0;
+        lastFeed = performance.now();
+        feed(buttons[turn++ % buttons.length]);
+      },
+      { passive: true },
+    );
   }
 
   /* A tall photo sized around its faces; `faces` gives their top, bottom and center as fractions of the photo. */
