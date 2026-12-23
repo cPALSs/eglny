@@ -9,7 +9,7 @@
 | `eglny-symbol.png` | Nav mark, circle-cropped (144×144 from `EGLNY 2027 Symbol - High contrast - Square crop.png`; 4× the 36px display size for retina) |
 | `eglny-logotype.svg` | Nav wordmark (tight viewBox). Dark fill `#fcf6de`; light theme solid brand red (`--accent`) through the letters |
 | `eglny-logo-square.png` | Earlier square lockup |
-| `eglny-tet-long-wordmark-white.svg` | Home hero lettering, behind the lions. White, tight-viewBox copy of `Graphics/EGLNY Tet - Long Wordmark.svg` |
+| `eglny-tet-long-wordmark-cream.svg` | Home hero lettering, behind the lions. Cream (`#fcf6de`), tight-viewBox copy of `Graphics/EGLNY Tet - Long Wordmark.svg` |
 | `eglny-logo.png` | Full lockup (optional) |
 | `amber-lua-wash.jpg` | Fill for the home date/place/admission type (Amber Lua; ~927×1200 JPEG ≈62 KB) |
 

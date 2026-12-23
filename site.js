@@ -809,7 +809,7 @@
             />
           </picture>
           <div class="festival-hero-stage">
-            <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}</span><img src="/assets/brand/eglny-tet-long-wordmark-white.svg" alt="" width="3084" height="244" decoding="async" /></h1>
+            <h1 class="festival-hero-display"><span class="ls-sr-only">${escapeHtml(title)}</span><img src="/assets/brand/eglny-tet-long-wordmark-cream.svg" alt="" width="3084" height="197" decoding="async" /></h1>
             <picture class="festival-hero-foreground">
               <img src="${HERO_GOLDEN_GOAT_FG_SRC}" srcset="${HERO_GOLDEN_GOAT_FG_SRCSET}" sizes="${HERO_GOLDEN_GOAT_SIZES}" alt="" width="1100" height="616" decoding="async" />
             </picture>
