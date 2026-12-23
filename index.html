@@ -247,6 +247,9 @@
       initHomePreviewTrains(main);
       initHomeHighlights(main);
       initHomeReveal(main);
+      // Optional call: a cached site.js may not have this yet.
+      window.EglnySite.initHomeConfetti?.(main);
+      window.EglnySite.initHomeFeedLion?.(main);
       initHomeRulePets();
       revealPage();
     } catch (err) {

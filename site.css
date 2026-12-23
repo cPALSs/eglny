@@ -4005,28 +4005,133 @@ a.co-chair-name {
   text-wrap: auto;
 }
 
-#activities .home-pinned-slide:first-child .home-pinned-media {
-  background: #d8200c url("/assets/home/amber-lua-wash.jpg") center / cover no-repeat;
-}
-
-#activities .home-pinned-slide:first-child .home-pinned-media img {
-  object-fit: contain;
-  object-position: center 62%;
-}
-
+/* Phones crop the wide Teng Fei photo to three lion stacks; center that group. */
 @media (max-width: 719px) {
-  #activities .home-pinned-slide:first-child .home-pinned-media img {
-    transform: scale(1.38);
-    transform-origin: center 72%;
+  #culture .home-pinned-slide:first-child .home-pinned-media img {
+    object-position: 47% center;
   }
+}
+
+/* Kids Village: tap a treat to feed the lion. */
+.home-feed {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #d8200c;
+}
+
+/* The wash, turned 90 degrees so its pale band sits to one side instead of under the treats. */
+.home-feed::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 100cqh;
+  height: 100cqw;
+  translate: -50% -50%;
+  rotate: 90deg;
+  background: url("/assets/home/amber-lua-wash.jpg") center / cover no-repeat;
+}
+
+.home-feed-lion {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: auto;
+  height: min(46%, 92vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35));
+}
+
+.home-feed-lion.is-chomp {
+  animation: home-feed-chomp 0.5s ease;
+}
+
+/* Tucked up at the lion's feet: its center (49%) plus half its height. */
+.home-feed-treats {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(49% + min(23%, 46vw) - 1.25rem);
+  z-index: 3;
+  text-align: center;
+}
+
+.home-feed-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.25rem, 6vw, 3rem);
+}
+
+.home-feed-treat {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-feed-treat img,
+.home-feed-flyer {
+  width: min(24vw, 13svh, 116px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+}
+
+.home-feed-hint {
+  margin: 0.45rem 0 0;
+  color: #fff8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(10, 3, 2, 0.8);
+}
+
+.home-feed-flyer,
+.home-feed-yum {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.home-feed-yum {
+  translate: -50% 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 10vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffd100;
+  -webkit-text-stroke: 6px #140308;
+  paint-order: stroke fill;
+  animation: home-feed-yum 0.75s ease-out forwards;
+}
+
+@keyframes home-feed-chomp {
+  30% { transform: scale(1.08) rotate(-4deg); }
+  55% { transform: scale(0.94) rotate(3deg); }
+}
+
+@keyframes home-feed-yum {
+  from { opacity: 1; transform: translateY(0) scale(0.8); }
+  25% { opacity: 1; transform: translateY(-18px) scale(1.2); }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-60px) scale(1); }
 }
 
 @media (min-width: 720px) {
-  #activities .home-pinned-slide:first-child .home-pinned-media img {
-    transform: scale(0.94);
-    transform-origin: center 58%;
-  }
-
   #activities .home-pinned-slide:nth-child(2) .home-pinned-detail {
     max-width: none;
   }
@@ -4690,6 +4795,7 @@ button.home-highlight-media:focus-visible {
   }
   to {
     opacity: 0;
+    visibility: hidden;
   }
 }
 

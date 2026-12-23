@@ -98,11 +98,8 @@
         {
           "name": "Kids Village",
           "captionDetail": "30 stations of games, crafts, toys",
-          "image": {
-            "mobile": "/assets/home/kids-village-mobile.webp",
-            "desktop": "/assets/home/kids-village-desktop.webp",
-            "alt": "Gold feed-the-lion game lion with a red envelope and lettuce"
-          }
+          "art": "feed-lion",
+          "photoAlt": "Teal feed-the-lion game lion"
         },
         {
           "name": "Carnival rides",

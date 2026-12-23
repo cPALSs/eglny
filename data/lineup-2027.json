@@ -10,11 +10,12 @@
     {
       "name": "Teng Fei Lion Dance",
       "captionDetail": "22 years of tradition",
+      "confetti": true,
       "blurb": "Lion dance from Teng Fei, a Sacramento troupe.",
       "photo": "/assets/home/teng-fei-mobile.jpg",
       "photoAlt": "Teng Fei lion dancers in yellow lion heads and orange costumes",
       "image": {
-        "mobile": "/assets/home/teng-fei-mobile.jpg",
+        "mobile": "/assets/home/teng-fei-desktop.jpg",
         "desktop": "/assets/home/teng-fei-desktop.jpg",
         "alt": "Teng Fei lion dancers in yellow lion heads and orange costumes"
       },

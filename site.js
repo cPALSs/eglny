@@ -2031,15 +2031,19 @@
             </li>`;
   }
 
+  /** Identical copies of the set, so the loop can recenter without moving any cards. */
+  const HOME_TRAIN_COPIES = 5;
+
   function renderHomePreviewTrain({ id, label, items, group, scrollDir = 1 }) {
     if (!items.length) return "";
     const sequence = expandHomeTrainItems(items);
-    const cards = sequence
+    const cards = Array.from({ length: HOME_TRAIN_COPIES }, () => sequence)
+      .flat()
       .map((item, index) => renderHomePreviewTrainItem(item, group, { clone: index >= items.length }))
       .join("");
     return `
           <div class="home-preview-train" data-home-preview-train data-scroll-dir="${scrollDir < 0 ? "-1" : "1"}">
-            <ul class="home-preview-train-track" tabindex="0" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}">
+            <ul class="home-preview-train-track" tabindex="0" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}" data-set-size="${sequence.length}">
               ${cards}
             </ul>
           </div>`;
@@ -2069,100 +2073,32 @@
       let startScroll = 0;
       let dragged = false;
       let touching = false;
-      let recycling = false;
-      let programmedScroll = null;
-      let recycleQueued = false;
+      let settleTimer = 0;
       let lastPageY = window.scrollY || window.pageYOffset || 0;
       let offset = track.scrollLeft;
 
-      const itemSpan = (item) => {
-        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
-        return item.getBoundingClientRect().width + gap;
-      };
-
       const setTrackScroll = (value) => {
         track.scrollLeft = value;
-        programmedScroll = track.scrollLeft;
       };
 
-      const shiftTrackScroll = (delta) => {
-        const before = track.scrollLeft;
-        setTrackScroll(before + delta);
-        return track.scrollLeft - before;
-      };
-
-      const recycleTrainItems = () => {
-        if (recycling || !track.firstElementChild) return;
-        if (track.scrollWidth <= track.clientWidth + 1) return;
-        recycling = true;
-        const trackRect = track.getBoundingClientRect();
-        const buffer = itemSpan(track.firstElementChild) * 2;
-        const startFirst = track.firstElementChild;
-        let guard = 0;
-        while (track.firstElementChild && guard < 8) {
-          guard += 1;
-          const first = track.firstElementChild;
-          if (first.getBoundingClientRect().right >= trackRect.left - buffer) break;
-          const span = itemSpan(first);
-          if (span <= 0) break;
-          const next = first.nextElementSibling;
-          track.appendChild(first);
-          const moved = shiftTrackScroll(-span);
-          if (Math.abs(moved + span) > 2) {
-            track.insertBefore(first, next);
-            shiftTrackScroll(-moved);
-            break;
-          }
-          offset += moved;
-        }
-        guard = 0;
-        while (track.lastElementChild && track.firstElementChild && guard < 8) {
-          guard += 1;
-          const first = track.firstElementChild;
-          if (first.getBoundingClientRect().left <= trackRect.left - buffer) break;
-          const last = track.lastElementChild;
-          const span = itemSpan(last);
-          if (span <= 0) break;
-          track.insertBefore(last, first);
-          const moved = shiftTrackScroll(span);
-          if (Math.abs(moved - span) > 2) {
-            track.appendChild(last);
-            shiftTrackScroll(-moved);
-            break;
-          }
-          offset += moved;
-        }
-        recycling = false;
-        const first = track.firstElementChild;
-        const nextRect = track.getBoundingClientRect();
-        const nextBuffer = first ? itemSpan(first) * 2 : 0;
-        const needsMore =
-          first &&
-          (first.getBoundingClientRect().right < nextRect.left - nextBuffer ||
-            first.getBoundingClientRect().left > nextRect.left - nextBuffer);
-        if (needsMore && first !== startFirst && !recycleQueued) {
-          recycleQueued = true;
-          window.requestAnimationFrame(() => {
-            recycleQueued = false;
-            recycleTrainItems();
-          });
-        }
-      };
-
-      const recycleUntilStable = () => {
-        for (let i = 0; i < 60; i += 1) {
-          const first = track.firstElementChild;
-          const before = track.scrollLeft;
-          recycleTrainItems();
-          if (track.firstElementChild === first && Math.abs(track.scrollLeft - before) < 1) break;
-        }
-      };
-
-      const startInMiddle = () => {
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        setTrackScroll(maxScroll / 2);
-        recycleUntilStable();
+      /* Jump by whole sets back into the middle copy; the cards there look identical.
+         Never call this during a touch or its momentum: the browser overrides the jump. */
+      const recenter = () => {
+        const next = track.children[Number(track.dataset.setSize)];
+        const setWidth = next ? next.offsetLeft - track.firstElementChild.offsetLeft : 0;
+        if (setWidth <= 0) return;
+        const middle = setWidth * Math.floor(HOME_TRAIN_COPIES / 2);
+        const current = track.scrollLeft;
+        const wrapped = middle + ((((current - middle) % setWidth) + setWidth) % setWidth);
+        if (Math.abs(wrapped - current) > 1) setTrackScroll(wrapped);
         offset = track.scrollLeft;
+      };
+
+      const recenterWhenStill = () => {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          if (!touching && !pointerId) recenter();
+        }, 160);
       };
 
       const onPageScroll = () => {
@@ -2174,19 +2110,17 @@
         if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
         offset += scrollDir * dy * 0.55;
         setTrackScroll(offset);
-        recycleTrainItems();
+        recenterWhenStill();
       };
 
-      track.addEventListener("scroll", () => {
-        if (recycling) return;
-        if (programmedScroll !== null && Math.abs(track.scrollLeft - programmedScroll) < 1.5) {
-          programmedScroll = null;
-          return;
-        }
-        programmedScroll = null;
-        recycleTrainItems();
-        offset = track.scrollLeft;
-      });
+      track.addEventListener(
+        "scroll",
+        () => {
+          offset = track.scrollLeft;
+          recenterWhenStill();
+        },
+        { passive: true },
+      );
 
       track.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -2208,16 +2142,13 @@
         dragged = true;
         track.classList.add("is-dragging");
         setTrackScroll(startScroll - dx);
-        recycleTrainItems();
+        recenter();
         startScroll = track.scrollLeft + dx;
         offset = track.scrollLeft;
       });
 
       const endDrag = (event) => {
-        if (event.pointerType && event.pointerType !== "mouse") {
-          touching = false;
-          return;
-        }
+        // Browsers cancel the pointer when they take over a pan; the touch events track that finger.
         if (pointerId !== event.pointerId) return;
         pointerId = null;
         track.classList.remove("is-dragging");
@@ -2236,6 +2167,7 @@
         "touchend",
         () => {
           touching = false;
+          recenterWhenStill();
         },
         { passive: true },
       );
@@ -2243,20 +2175,19 @@
         "touchcancel",
         () => {
           touching = false;
+          recenterWhenStill();
         },
         { passive: true },
       );
       track.addEventListener("keydown", (event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
+          recenter();
           setTrackScroll(track.scrollLeft + 160);
-          recycleTrainItems();
-          offset = track.scrollLeft;
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
+          recenter();
           setTrackScroll(track.scrollLeft - 160);
-          recycleTrainItems();
-          offset = track.scrollLeft;
         }
       });
       track.addEventListener(
@@ -2299,11 +2230,10 @@
         true,
       );
 
-      startInMiddle();
+      recenter();
       window.addEventListener("scroll", onPageScroll, { passive: true });
       window.addEventListener("resize", () => {
-        recycleUntilStable();
-        offset = track.scrollLeft;
+        recenterWhenStill();
         lastPageY = window.scrollY || window.pageYOffset || 0;
       });
       window.addEventListener("pointerup", endDrag);
@@ -2551,6 +2481,112 @@
               </div>`;
   }
 
+  /** Tap-only take on the Kids Village game: one lion, no dragging, so swipes still scroll the page. */
+  function renderHomeFeedLion(alt) {
+    const treats = [
+      ["envelope", "Red envelope"],
+      ["cabbage", "Lettuce"],
+    ]
+      .map(
+        ([key, label]) => `<button type="button" class="home-feed-treat" data-feed="${key}" aria-label="Feed the lion: ${label}">
+                    <img src="/assets/kids-village/${key}.webp" alt="" loading="lazy" decoding="async" />
+                  </button>`,
+      )
+      .join("");
+    return `<div class="home-feed">
+                <img class="home-feed-lion" src="/assets/kids-village/lion-gold.webp" alt="${escapeHtml(alt)}" width="768" height="768" loading="lazy" decoding="async" />
+                <div class="home-feed-treats">
+                  <div class="home-feed-row">${treats}</div>
+                  <p class="home-feed-hint">Tap a treat to feed the lion</p>
+                </div>
+              </div>`;
+  }
+
+  function initHomeFeedLion(root = document.getElementById("main")) {
+    const game = root?.querySelector(".home-feed");
+    if (!game) return;
+    const lion = game.querySelector(".home-feed-lion");
+    // Web Audio: unlocked by the tap, then free to play when the treat lands (iOS blocks a delayed <audio>).
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const files = { envelope: "/assets/kids-village/kaching.mp3", cabbage: "/assets/kids-village/chomp.mp3" };
+    const bytes = {};
+    const buffers = {};
+    let audio = null;
+    const fetchSound = (key) => (bytes[key] ||= fetch(files[key]).then((res) => res.arrayBuffer()));
+    Object.keys(files).forEach((key) => fetchSound(key).catch(() => {}));
+    const loadSound = (key) => {
+      if (!AudioContext) return null;
+      audio ||= new AudioContext();
+      audio.resume().catch(() => {});
+      return (buffers[key] ||= fetchSound(key).then((data) => audio.decodeAudioData(data)));
+    };
+    const leadIn = { envelope: 0.08 }; // silence at the head of the clip, in seconds
+    const play = (sound, key) =>
+      sound
+        ?.then((buffer) => {
+          const source = audio.createBufferSource();
+          source.buffer = buffer;
+          source.connect(audio.destination);
+          source.start(0, leadIn[key] || 0);
+        })
+        .catch(() => {});
+
+    const pop = (x, y) => {
+      const yum = document.createElement("div");
+      yum.className = "home-feed-yum";
+      yum.textContent = "Yum!";
+      yum.setAttribute("aria-hidden", "true");
+      yum.style.left = `${x}px`;
+      yum.style.top = `${y}px`;
+      document.body.append(yum);
+      window.setTimeout(() => yum.remove(), 750);
+    };
+
+    game.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-feed]");
+      if (!button) return;
+      const sound = loadSound(button.dataset.feed);
+
+      const treat = button.querySelector("img");
+      const from = treat.getBoundingClientRect();
+      const to = lion.getBoundingClientRect();
+      const x = to.left + to.width / 2;
+      const y = to.top + to.height * 0.55;
+      const land = () => {
+        lion.classList.remove("is-chomp");
+        void lion.offsetWidth;
+        lion.classList.add("is-chomp");
+        pop(x, y - 40);
+        play(sound, button.dataset.feed);
+      };
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !lion.animate) return land();
+
+      const size = treat.offsetWidth;
+      const startX = from.left + from.width / 2;
+      const startY = from.top + from.height / 2;
+      const flyer = treat.cloneNode();
+      flyer.className = "home-feed-flyer";
+      Object.assign(flyer.style, { left: `${startX - size / 2}px`, top: `${startY - size / 2}px`, width: `${size}px` });
+      document.body.append(flyer);
+      const dx = x - startX;
+      const dy = y - startY;
+      // A fresh treat grows in its place, so the one in flight reads as the one that was tapped.
+      treat.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], {
+        duration: 320,
+        easing: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      });
+      flyer
+        .animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(0.35)` }], {
+          duration: 400,
+          easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        })
+        .finished.finally(() => {
+          flyer.remove();
+          land();
+        });
+    });
+  }
+
   /** Full-page pinned slides: each slide brings its own photo, section name and title on top. */
   function renderHomePinned(tile, lineup) {
     const slides = Array.isArray(tile.slides)
@@ -2569,7 +2605,9 @@
             ? { mobile: act.photo, desktop: act.photo, alt: act.photoAlt || act.name }
             : tile.image;
         const media =
-          act.art === "lion-pair"
+          act.art === "feed-lion"
+            ? renderHomeFeedLion(act.photoAlt || act.name)
+            : act.art === "lion-pair"
             ? renderHomeLionPair(act.photoAlt || act.image?.alt || act.name)
             : act.art === "karaoke"
               ? renderHomeKaraoke(act.photoAlt || act.image?.alt || act.name)
@@ -2577,7 +2615,7 @@
                 ? renderHomePicture(image, { className: "home-tile-media home-pinned-media" })
                 : "";
         return `
-              <figure class="home-pinned-slide" style="--i:${i}">
+              <figure class="home-pinned-slide" style="--i:${i}"${act.confetti ? " data-confetti" : ""}>
                 <div class="home-pinned-slide-inner">
                   ${media}
                   <figcaption class="home-pinned-caption">
@@ -2759,6 +2797,42 @@
     );
     root.classList.add("home-motion");
     targets.forEach((el) => observer.observe(el));
+  }
+
+  /** Festival colors from both sides of the screen. canvas-confetti skips reduced motion itself. */
+  function fireConfetti() {
+    const burst = () => {
+      const base = {
+        particleCount: 70,
+        spread: 65,
+        startVelocity: 48,
+        colors: ["#f3c14b", "#fcf6de", "#d8200c", "#ff8f6b", "#ffb347"],
+        disableForReducedMotion: true,
+      };
+      window.confetti?.({ ...base, angle: 60, origin: { x: 0, y: 0.7 } });
+      window.confetti?.({ ...base, angle: 120, origin: { x: 1, y: 0.7 } });
+    };
+    if (window.confetti) return burst();
+    const script = document.createElement("script");
+    script.src = "/vendor/canvas-confetti/confetti.browser.js";
+    script.onload = burst;
+    document.head.append(script);
+  }
+
+  /** Celebrate once per page load, when the slideshow holding a [data-confetti] slide reaches the top. */
+  function initHomeConfetti(root = document.getElementById("main")) {
+    const section = root?.querySelector("[data-confetti]")?.closest(".home-pinned");
+    const stage = section?.querySelector(".home-pinned-stage");
+    if (!stage) return;
+    const onScroll = () => {
+      // The stage's sticky offset is the nav height, so this is the top of the visible screen.
+      const line = parseFloat(getComputedStyle(stage).top) || 0;
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top > line + 1 || bottom < window.innerHeight / 2) return;
+      window.removeEventListener("scroll", onScroll);
+      fireConfetti();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   function initHomeHighlights(root = document) {
@@ -4775,6 +4849,8 @@
     initHomePreviewTrains,
     initHomeHighlights,
     initHomeReveal,
+    initHomeConfetti,
+    initHomeFeedLion,
     loadSkuCatalog,
     renderHostActivations,
     initHostPageToc,
