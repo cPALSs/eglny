@@ -2466,7 +2466,9 @@
       ["single", "gold", "n5"],
       ["pair", "cream", "n6"],
       ["single", "amber", "n7"],
-    ]
+    ];
+    // Three rounds of the set for a dense stream; without scroll motion CSS shows only the first.
+    const noteSpans = [...notes, ...notes, ...notes]
       .map(
         ([kind, color, slot]) =>
           `<span class="home-pinned-karaoke-note home-pinned-karaoke-note--${slot} home-pinned-karaoke-note--${color}">${karaokeNote(kind)}</span>`,
@@ -2474,11 +2476,55 @@
       .join("");
     return `<div class="home-tile-media home-pinned-media home-pinned-karaoke" role="img" aria-label="${escapeHtml(alt)}">
                 <div class="home-pinned-karaoke-pair">
-                  ${notes}
+                  ${noteSpans}
                   <img class="home-pinned-karaoke-mic" src="${escapeHtml(micSrc)}" alt="" />
                   <img class="home-pinned-karaoke-lion" src="${escapeHtml(lionSrc)}" alt="" />
                 </div>
               </div>`;
+  }
+
+  /** Notes stream out of the singing lion as the page scrolls, and hold still when it stops. */
+  function initHomeKaraoke(root = document.getElementById("main")) {
+    const scene = root?.querySelector(".home-pinned-karaoke");
+    if (!scene || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const lion = scene.querySelector(".home-pinned-karaoke-lion");
+    const notes = [...scene.querySelectorAll(".home-pinned-karaoke-note")];
+    // One heading per note (degrees, 0 = right, -90 = up), spread so neighbors in time go different ways.
+    const headings = [-160, -55, -115, -15, 165, -90, 15];
+    const scrollPerNote = 480;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const rect = scene.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight || !lion.offsetWidth) return;
+      // The lion's mouth, measured inside the lion-and-mic pair the notes are positioned in.
+      const originX = lion.offsetLeft + lion.offsetWidth * 0.4;
+      const originY = lion.offsetTop + lion.offsetHeight * 0.32;
+      const near = lion.offsetWidth * 0.25;
+      const far = Math.max(lion.offsetWidth, scene.clientWidth * 0.55);
+      notes.forEach((note, i) => {
+        const phase = (((window.scrollY / scrollPerNote + i / notes.length) % 1) + 1) % 1;
+        // Fan each round out a little so the three don't retrace one another.
+        const fan = (Math.floor(i / headings.length) - 1) * 18;
+        const angle = ((headings[i % headings.length] + fan) * Math.PI) / 180;
+        const distance = near + (far - near) * phase;
+        const x = originX + Math.cos(angle) * distance - note.offsetWidth / 2;
+        const y = originY + Math.sin(angle) * distance - note.offsetHeight / 2;
+        note.style.translate = `${x}px ${y}px`;
+        note.style.scale = String(0.7 + 0.6 * phase);
+        note.style.opacity = String(Math.min(1, phase / 0.25, (1 - phase) / 0.45));
+      });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    };
+    scene.classList.add("is-radiating");
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    lion.addEventListener("load", queue);
+    queue();
   }
 
   /** Tap-only take on the Kids Village game: one lion, no dragging, so swipes still scroll the page. */
@@ -2508,17 +2554,30 @@
     const lion = game.querySelector(".home-feed-lion");
     // Web Audio: unlocked by the tap, then free to play when the treat lands (iOS blocks a delayed <audio>).
     const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const Decoder = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const files = { envelope: "/assets/kids-village/kaching.mp3", cabbage: "/assets/kids-village/chomp.mp3" };
-    const bytes = {};
     const buffers = {};
     let audio = null;
-    const fetchSound = (key) => (bytes[key] ||= fetch(files[key]).then((res) => res.arrayBuffer()));
-    Object.keys(files).forEach((key) => fetchSound(key).catch(() => {}));
+    // Download and decode before the first tap; an offline context needs no user gesture.
+    const fetchSound = (key) =>
+      (buffers[key] ||= fetch(files[key])
+        .then((res) => res.arrayBuffer())
+        .then((data) => new Decoder(1, 1, 44100).decodeAudioData(data))
+        .catch((err) => {
+          delete buffers[key];
+          throw err;
+        }));
+    if (Decoder) Object.keys(files).forEach((key) => fetchSound(key).catch(() => {}));
     const loadSound = (key) => {
-      if (!AudioContext) return null;
+      if (!AudioContext || !Decoder) return null;
       audio ||= new AudioContext();
       audio.resume().catch(() => {});
-      return (buffers[key] ||= fetchSound(key).then((data) => audio.decodeAudioData(data)));
+      // iOS only unlocks a context that starts something inside the tap itself.
+      const kick = audio.createBufferSource();
+      kick.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+      kick.connect(audio.destination);
+      kick.start();
+      return fetchSound(key);
     };
     const leadIn = { envelope: 0.08 }; // silence at the head of the clip, in seconds
     const play = (sound, key) =>
@@ -4851,6 +4910,7 @@
     initHomeReveal,
     initHomeConfetti,
     initHomeFeedLion,
+    initHomeKaraoke,
     loadSkuCatalog,
     renderHostActivations,
     initHostPageToc,

@@ -3689,6 +3689,20 @@ a.co-chair-name {
   pointer-events: none;
 }
 
+/* Scroll-driven: initHomeKaraoke places each note, starting from the pair's corner. */
+.home-pinned-karaoke.is-radiating .home-pinned-karaoke-note {
+  inset: 0 auto auto 0;
+}
+
+.home-pinned-karaoke.is-radiating .home-pinned-karaoke-lion,
+.home-pinned-karaoke.is-radiating .home-pinned-karaoke-mic {
+  z-index: 1;
+}
+
+.home-pinned-karaoke:not(.is-radiating) .home-pinned-karaoke-note:nth-of-type(n + 8) {
+  display: none;
+}
+
 .home-pinned-karaoke-note svg {
   display: block;
   width: 100%;
