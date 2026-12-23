@@ -3056,11 +3056,21 @@
     let current = null;
     let position = 0;
     let placed = false;
+    let cut = null; // Shortened hold, once there is nothing left to step through.
     let queued = false;
 
     const update = () => {
       queued = false;
       if (!steps) return;
+      // Put the full hold back only while the section is off screen below, where nothing shifts.
+      if (cut !== null) {
+        if (tour.getBoundingClientRect().top > window.innerHeight) {
+          cut = null;
+          current = null;
+          layout();
+        }
+        return;
+      }
       const progress = Math.min(1, Math.max(0, (top - tour.getBoundingClientRect().top) / distance));
       const end = items[steps].offsetLeft - items[0].offsetLeft;
       const previous = current;
@@ -3072,6 +3082,13 @@
         return;
       }
       if (progress === previous) return;
+      // Already swiped to the end: let go right here, so the next scroll moves the page.
+      if (progress > previous && progress < 1 && track.scrollLeft >= end - 2) {
+        cut = progress * distance;
+        distance = cut;
+        tour.style.height = `${stage.offsetHeight + cut}px`;
+        return;
+      }
       // Carry on from wherever the row is, including after a swipe or arrow press: cover the
       // same share of what is left, so it only ever moves the way the page is scrolling.
       if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
@@ -3098,6 +3115,7 @@
       // Wide screens show several cards, so stop when the last one in the tour comes into view.
       steps = stage.offsetHeight <= room ? Math.max(0, stop - visible + 1) : 0;
       distance = steps * window.innerHeight * 0.32;
+      if (cut !== null) distance = Math.min(distance, cut);
       top = nav + Math.max(0, (room - stage.offsetHeight) / 2);
       tour.style.height = steps ? `${stage.offsetHeight + distance}px` : "";
       stage.style.position = steps ? "sticky" : "";

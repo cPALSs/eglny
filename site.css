@@ -4382,6 +4382,11 @@ button.home-highlight-media:focus-visible {
   display: flow-root;
 }
 
+/* The hold changes height mid-scroll; keep the browser from moving the page to compensate. */
+.home-below {
+  overflow-anchor: none;
+}
+
 /* Sponsor photo row: square festival photos, sponsor circle on the bottom edge, tier beside it. */
 .home-sponsors-2027 .home-highlights {
   /* Full screen width, so cards leave at the screen edges and not at the text column. */
