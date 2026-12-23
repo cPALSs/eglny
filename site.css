@@ -4026,6 +4026,39 @@ a.co-chair-name {
   }
 }
 
+/* Face-fitted photo (initHomeFaceFit sizes it) over a blurred copy of itself. */
+.home-face-fit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.home-face-fit-blur {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) brightness(0.85);
+  transform: scale(1.15);
+}
+
+.home-face-fit-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade-left, 0px), #000 calc(100% - var(--fade-right, 0px)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fade-top, 0px), #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 /* Kids Village: tap a treat to feed the lion. */
 .home-feed {
   position: absolute;

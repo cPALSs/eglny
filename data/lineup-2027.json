@@ -44,6 +44,7 @@
     },
     {
       "name": "Star of Spring",
+      "faces": { "top": 0.22, "bottom": 0.54, "x": 0.42 },
       "nameSub": "Multicultural Mini-Pageant",
       "brackets": [
         { "title": "Princess", "ages": "Ages 6–9" },

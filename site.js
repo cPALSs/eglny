@@ -2646,6 +2646,62 @@
     });
   }
 
+  /* A tall photo sized around its faces; `faces` gives their top, bottom and center as fractions of the photo. */
+  function renderHomeFaceFit(src, alt, faces) {
+    const url = escapeHtml(homeAssetSrc(src));
+    return `<div class="home-face-fit" data-top="${Number(faces.top)}" data-bottom="${Number(faces.bottom)}" data-x="${Number(faces.x)}">
+                <img class="home-face-fit-blur" src="${url}" alt="" loading="lazy" decoding="async" />
+                <img class="home-face-fit-photo" src="${url}" alt="${escapeHtml(alt)}" width="1440" height="1800" loading="lazy" decoding="async" />
+              </div>`;
+  }
+
+  /**
+   * Fill the screen with the photo, but never so large that the faces can't fit between the
+   * title and the buttons. Whatever it then leaves uncovered shows the blurred copy.
+   */
+  function initHomeFaceFit(root = document.getElementById("main")) {
+    root?.querySelectorAll(".home-face-fit").forEach((box) => {
+      const slide = box.closest(".home-pinned-slide-inner");
+      const photo = box.querySelector(".home-face-fit-photo");
+      const caption = slide?.querySelector(".home-pinned-caption");
+      const cta = slide?.querySelector(".home-pinned-cta");
+      if (!photo || !caption) return;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const fit = () => {
+        const boxW = box.clientWidth;
+        const boxH = box.clientHeight;
+        if (!boxW || !boxH) return;
+        const ratio = photo.naturalWidth ? photo.naturalHeight / photo.naturalWidth : 1.25;
+        const faceTop = Number(box.dataset.top) * ratio;
+        const faceBottom = Number(box.dataset.bottom) * ratio;
+        const safeTop = caption.offsetTop + caption.offsetHeight + 8;
+        const safeBottom = (cta ? cta.offsetTop : boxH) - 8;
+        const cover = Math.max(boxW, boxH / ratio);
+        const width = Math.max(0, Math.min(cover, (safeBottom - safeTop) / (faceBottom - faceTop)));
+        const height = width * ratio;
+        // Faces go just under the title, which leaves the most room for the dresses below.
+        let top = safeTop - faceTop * width;
+        top = clamp(top, Math.min(0, boxH - height), Math.max(0, boxH - height));
+        if (top + faceTop * width < safeTop) top = safeTop - faceTop * width;
+        const left = width <= boxW ? (boxW - width) / 2 : clamp(boxW / 2 - Number(box.dataset.x) * width, boxW - width, 0);
+        Object.assign(photo.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
+        // Feather only the edges that stop short of the screen.
+        const feather = (gap) => (gap > 1 ? `${Math.min(64, width * 0.08)}px` : "0px");
+        photo.style.setProperty("--fade-left", feather(left));
+        photo.style.setProperty("--fade-right", feather(boxW - left - width));
+        photo.style.setProperty("--fade-top", top > 1 ? `${Math.min(32, top)}px` : "0px");
+        photo.style.setProperty("--fade-bottom", feather(boxH - top - height));
+      };
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(fit);
+        [box, caption, cta].forEach((el) => el && observer.observe(el));
+      }
+      window.addEventListener("resize", fit);
+      photo.addEventListener("load", fit);
+      fit();
+    });
+  }
+
   /** Full-page pinned slides: each slide brings its own photo, section name and title on top. */
   function renderHomePinned(tile, lineup) {
     const slides = Array.isArray(tile.slides)
@@ -2666,7 +2722,9 @@
         const media =
           act.art === "feed-lion"
             ? renderHomeFeedLion(act.photoAlt || act.name)
-            : act.art === "lion-pair"
+            : act.faces && act.photo
+              ? renderHomeFaceFit(act.photo, act.photoAlt || act.name, act.faces)
+              : act.art === "lion-pair"
             ? renderHomeLionPair(act.photoAlt || act.image?.alt || act.name)
             : act.art === "karaoke"
               ? renderHomeKaraoke(act.photoAlt || act.image?.alt || act.name)
@@ -4911,6 +4969,7 @@
     initHomeConfetti,
     initHomeFeedLion,
     initHomeKaraoke,
+    initHomeFaceFit,
     loadSkuCatalog,
     renderHostActivations,
     initHostPageToc,
