@@ -1,8 +1,6 @@
 const DRAG_SLOP = 8;
 const MOUTH_Y = 0.55;
 const IDLE_FEED_MS = 15000;
-/** Shared Yum + SFX + chomp-anim beat — shorter than the ~627ms clip so repeats feel snappy. */
-const FEEDBACK_MIN_MS = 360;
 const YUM_MS = 750; // keep in sync with .kv-pop.is-pop animation duration
 const MAX_FLYERS = 14;
 /** Position can ease normally; scale stays large early, then shrinks late (comic suck-in). */
@@ -41,7 +39,7 @@ let trackPos = 1; // visual slot: [cloneLast]=0, reals=1..n, [cloneFirst]=n+1
 let carouselBusy = false;
 let activeDrag = null; // one drag gesture at a time; taps spawn parallel flyers
 let liveFlyers = 0;
-let lastFeedbackAt = 0;
+let chompTimer = null;
 let yumTimer = null;
 let idleTimer = null;
 let swipe = { active: false, pointerId: null, startX: 0, deltaX: 0, baseTx: 0 };
@@ -422,7 +420,9 @@ function playChomp({ sound = true, treat = "cabbage" } = {}) {
   lion.classList.remove("is-hungry", "is-idle", "is-chomp");
   void lion.offsetWidth;
   lion.classList.add("is-chomp");
-  setTimeout(() => {
+  // A fast repeat restarts the chomp; don't let the earlier one's timer cut it short.
+  clearTimeout(chompTimer);
+  chompTimer = setTimeout(() => {
     lion.classList.remove("is-chomp");
     if (!lion.classList.contains("is-hungry")) lion.classList.add("is-idle");
   }, 520);
@@ -451,18 +451,26 @@ function playYum() {
 
 function onTreatArrive({ sound = true, treat = "cabbage" } = {}) {
   bumpIdle();
-  // One feedback beat: Yum + chomp anim + SFX share the same gate (not full audio length).
-  const now = performance.now();
-  if (now - lastFeedbackAt < FEEDBACK_MIN_MS) return;
-  lastFeedbackAt = now;
   playChomp({ sound, treat });
   playYum();
+}
+
+/** A fresh treat grows in the tray, so the one in flight reads as the one that was picked. */
+function regrowTreat(treat) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  els.treats
+    .querySelector(`[data-treat="${treat}"] .kv-treat-art img`)
+    ?.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], {
+      duration: 320,
+      easing: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    });
 }
 
 /** Spawn a treat flying into the mouth — can overlap with other flyers. */
 async function launchFeed(treat, fromX, fromY, { duration = 420, endScale = 0.35, sound = true } = {}) {
   if (liveFlyers >= MAX_FLYERS) return;
   const el = createFlyer(treat);
+  regrowTreat(treat);
   el.style.transition = "none";
   el.style.opacity = "1";
   placeFlyerEl(el, fromX, fromY, 1.05);
@@ -579,6 +587,8 @@ async function onTreatUp(e) {
       await launchFeed(f.treat, f.homeX, f.homeY, { duration: 400 });
     } else if (e.type === "pointerup" && f.flyerEl && overLion(e.clientX, e.clientY)) {
       const m = mouthPoint();
+      f.btn.classList.remove("is-lifted");
+      regrowTreat(f.treat);
       await flyFlyerTo(f.flyerEl, m.x, m.y, 0.35, 220);
       destroyFlyer(f.flyerEl);
       f.flyerEl = null;
