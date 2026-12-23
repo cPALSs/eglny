@@ -2649,7 +2649,7 @@
   /* A tall photo sized around its faces; `faces` gives their top, bottom and center as fractions of the photo. */
   function renderHomeFaceFit(src, alt, faces) {
     const url = escapeHtml(homeAssetSrc(src));
-    return `<div class="home-face-fit" data-top="${Number(faces.top)}" data-bottom="${Number(faces.bottom)}" data-x="${Number(faces.x)}">
+    return `<div class="home-pinned-media home-face-fit" data-top="${Number(faces.top)}" data-bottom="${Number(faces.bottom)}" data-x="${Number(faces.x)}">
                 <img class="home-face-fit-blur" src="${url}" alt="" loading="lazy" decoding="async" />
                 <img class="home-face-fit-photo" src="${url}" alt="${escapeHtml(alt)}" width="1440" height="1800" loading="lazy" decoding="async" />
               </div>`;
@@ -2685,6 +2685,8 @@
         if (top + faceTop * width < safeTop) top = safeTop - faceTop * width;
         const left = width <= boxW ? (boxW - width) / 2 : clamp(boxW / 2 - Number(box.dataset.x) * width, boxW - width, 0);
         Object.assign(photo.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
+        // The scroll zoom grows from the top of the faces, so it never pushes them up into the title.
+        box.style.transformOrigin = `${left + Number(box.dataset.x) * width}px ${top + faceTop * width}px`;
         // Feather only the edges that stop short of the screen.
         const feather = (gap) => (gap > 1 ? `${Math.min(64, width * 0.08)}px` : "0px");
         photo.style.setProperty("--fade-left", feather(left));
