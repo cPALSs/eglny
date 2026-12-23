@@ -72,6 +72,23 @@ Each homepage tile in `data/site.json` → `homeTiles` points at a mobile and a 
 
 Current files are placeholders composed from 2026 festival, food menu, vendor directory, and flier photos.
 
+### Festival photos (`home/festival-photos/`)
+
+Past-festival photos for the homepage sponsor carousel ("Thank you to our partners and sponsors!"). Each card pairs one photo with one 2027 sponsor from `data/lny-2027-sponsors-display.json`, whose logo sits in a circle on the photo's bottom edge, at the left. Extra photos wait in reserve; the list cycles only if sponsors outnumber photos.
+
+- List photos in `data/home-festival-photos.json` (`src`, `alt`, `focus`, optional `sponsor`). Order there is the order on the page.
+- Cards are square, cropped from the file; the lightbox shows the whole photo. `focus` is a CSS `object-position` (such as `"85% 50%"`) that chooses what stays in the crop.
+- The line beside the logo is the sponsor's tier. Photos are by our in-house photographers, so no credits are shown.
+- Add `"sponsor": "<exact sponsor name>"` to a photo to keep it on that sponsor's card. The other photos fill the remaining cards in list order.
+- Order matters: with 17 sponsors, the first 17 show. The rest are spares and appear, in order, as sponsors are added.
+- Current set: 24 photos from 2024–2026, taken from the cPALSs shared drive (`Archives/Projects/<year> Lunar New Year`), longest side 2048px, taken by our in-house photographers, plus one from the MV NorCal Facebook page for that sponsor's card.
+
+Run `python3 scripts/build-image-derivatives.py` after adding or replacing a photo.
+
+### Round sponsor logos (`sponsors/2027/circle/`)
+
+The homepage carousel uses `circleLogo` from `data/lny-2027-sponsors-display.json` when set, and `logo` otherwise. `/sponsorship/` always uses `logo`. Adjust size, position, or layout in `scripts/build-circle-logos.py`, run it, then run `python3 scripts/build-image-derivatives.py`. A hand-edited PNG also needs the derivatives script, and the circle script would overwrite it, so remove its entry from the script first.
+
 ## Display derivatives
 
 Page views load WebP derivatives. The lightbox uses a view-size file at 100% and keeps the original for zoom and share.

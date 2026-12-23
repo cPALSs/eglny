@@ -961,54 +961,6 @@ body.ls-nav-open {
   }
 }
 
-/* Homepage 2027 sponsors — same card tokens as /sponsorship/; only track floor differs. */
-.home-sponsors-2027 {
-  --ls-sponsor-min: clamp(9.5rem, 42vw, 14rem);
-}
-
-/* Phones: shrink cards so up to 3 logos fit across. */
-@media (max-width: 639px) {
-  .home-sponsors-2027 {
-    --ls-sponsor-min: calc((100% - 2 * 0.5rem) / 3);
-    --ls-sponsor-pad: 0.4rem;
-  }
-
-  .home-sponsors-2027 .ls-sponsor-grid,
-  .home-sponsors-2027 .ls-sponsor-supercard-row {
-    --ls-sponsor-grid-gap: 0.5rem;
-  }
-
-  .home-sponsors-2027 .ls-sponsor-tier-heading {
-    font-size: 0.95rem;
-    line-height: 1.25;
-  }
-
-  .home-sponsors-2027 .ls-sponsor-card:not(:has(img)) {
-    font-size: 0.62rem;
-    line-height: 1.15;
-    padding: 0.3rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .home-sponsors-2027 .ls-sponsor-card:not(:has(img)) {
-    font-size: 0.52rem;
-    padding: 0.2rem;
-  }
-}
-
-.home-sponsors-2027 .ls-sponsor-tier {
-  margin: 1.5rem 0 0;
-}
-
-.home-sponsors-2027 .ls-sponsor-tier + .ls-sponsor-tier {
-  margin-top: 1.25rem;
-}
-
-.home-sponsors-2027 .ls-sponsor-tier-heading {
-  margin-bottom: 0.75rem;
-}
-
 /* Nine In-Kind cards: three full rows, matching the other centered sponsor groups. */
 .ls-sponsor-grid[data-count="9"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1023,39 +975,6 @@ body.ls-nav-open {
   flex: 0 1 calc((100% - 2 * var(--ls-sponsor-grid-gap)) / 3);
   width: calc((100% - 2 * var(--ls-sponsor-grid-gap)) / 3);
   max-width: var(--ls-sponsor-min);
-}
-
-/* One-off tiers share one centered row (same pattern as elkgrovetoydrive.com). */
-.home-sponsors-2027 .ls-sponsor-supercard-row {
-  --ls-sponsor-grid-gap: 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: var(--ls-sponsor-grid-gap);
-  max-width: calc(4 * var(--ls-sponsor-min) + 3 * var(--ls-sponsor-grid-gap));
-  margin-inline: auto;
-}
-
-@media (min-width: 640px) {
-  .home-sponsors-2027 .ls-sponsor-supercard-row {
-    --ls-sponsor-grid-gap: 1rem;
-  }
-}
-
-.home-sponsors-2027 .ls-sponsor-supercard {
-  flex: 0 1 var(--ls-sponsor-min);
-  width: var(--ls-sponsor-min);
-  max-width: 100%;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: end;
-  margin: 0;
-}
-
-.home-sponsors-2027 .ls-sponsor-supercard .ls-sponsor-card {
-  width: 100%;
-  height: auto;
 }
 
 .home-vendor-note {
@@ -4444,8 +4363,7 @@ button.home-highlight-media:focus-visible {
 
 /* Get involved: 2-up half tiles */
 .home-tile-group,
-.home-sponsors-2027,
-.home-hosts {
+.home-sponsors-2027 {
   max-width: var(--home-below-max);
   margin: 0 auto;
   border-top: 1px solid var(--border);
@@ -4460,8 +4378,119 @@ button.home-highlight-media:focus-visible {
   padding: 1.75rem var(--home-gutter) 3.5rem;
 }
 
-.home-hosts {
-  padding: 2rem var(--home-gutter) 3.5rem;
+.home-sponsors-stage {
+  display: flow-root;
+}
+
+/* Sponsor photo row: square festival photos, sponsor circle on the bottom edge, tier beside it. */
+.home-sponsors-2027 .home-highlights {
+  margin: 1rem calc(-1 * var(--home-gutter)) 0;
+}
+
+.home-sponsor-photo {
+  flex-basis: min(86vw, 22rem);
+}
+
+.home-sponsors-2027 .home-sponsor-photo-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  align-content: start;
+  gap: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.home-sponsor-photo-card .home-highlight-media {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.1rem;
+}
+
+/* Straddles the photo's bottom edge, its middle level with the top of the tier text. */
+.home-sponsor-badge {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  margin: -2.05rem 0 6px 1.1rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--badge-bg, #fff);
+  box-shadow: 0 0 0 3px var(--bg), 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #1a0806;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* A square inside a circle is ~71% of its width, so the logo box stays inside the round plate. */
+.home-sponsor-badge img {
+  display: block;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.home-sponsor-badge--cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-sponsor-badge--on-dark {
+  color: #fff;
+}
+
+.home-sponsor-badge--name {
+  gap: 0.15rem;
+  padding: 0.6rem;
+}
+
+.home-sponsor-badge-name {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.home-sponsor-badge-caption {
+  font-size: 0.58rem;
+  line-height: 1.15;
+  opacity: 0.75;
+}
+
+a.home-sponsor-badge:hover {
+  box-shadow: 0 0 0 3px var(--gold), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+a.home-sponsor-badge:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.home-sponsors-2027 .home-sponsor-photo-tier {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  margin: 0;
+  padding: 0.45rem 0 0 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: left;
 }
 
 .home-below h2.home-group-title {

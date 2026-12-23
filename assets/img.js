@@ -410,6 +410,102 @@
     "thumb": 512,
     "view": 1080
   },
+  "assets/home/festival-photos/2024-anthem.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2024-blessing-ceremony.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2024-dragon-parade.jpg": {
+    "thumb": 640,
+    "view": 1500
+  },
+  "assets/home/festival-photos/2025-duet.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2025-lion-heads.jpg": {
+    "thumb": 480,
+    "view": 1200
+  },
+  "assets/home/festival-photos/2026-audience.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-band-parade.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-community-banner.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-crowd-lion.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-crowd-lions.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-lion-greeting.jpg": {
+    "thumb": 480,
+    "view": 1200
+  },
+  "assets/home/festival-photos/2026-lion-group.jpg": {
+    "thumb": 480,
+    "view": 1200
+  },
+  "assets/home/festival-photos/2026-lions-on-stage.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-marching-band.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-mv-norcal-stage.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/festival-photos/2026-parade-bus.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-parade-car.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-parade-fans.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-parade-flag.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-parade-signs.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-parade-students.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-stage-honors.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-stage-lions.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/festival-photos/2026-stage-performers.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
   "assets/home/food-desktop.jpg": {
     "thumb": 640,
     "view": 1600
@@ -1112,7 +1208,58 @@
   "sponsors/2026/xfinity.png": {
     "display": 480
   },
+  "sponsors/2027/circle/city-of-elk-grove.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/cosumnes-csd.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/curriculum-vitae.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/darren-suen.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/golden-1-credit-union.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/heart.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/kevin-p-nguyen-team.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/lwy-llp.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/mv-norcal.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/pho-mi-amor.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/sky-river.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/smud.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/tido-financial.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/totalcare-property-services.png": {
+    "display": 480
+  },
+  "sponsors/2027/circle/uc-davis-health.png": {
+    "display": 480
+  },
+  "sponsors/2027/darren-suen.png": {
+    "display": 365
+  },
   "sponsors/2027/lucky-wav.jpg": {
+    "display": 480
+  },
+  "sponsors/2027/lwy-vertical.png": {
     "display": 480
   }
 };

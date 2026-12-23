@@ -146,6 +146,14 @@
             <p>Free Admission</p>
           </div>
           <div class="festival-hero-visit"><p class="home-tile-links"><a class="btn btn-secondary" href="/arrival-parking/#parking">$5 parking presale</a> <a class="btn btn-secondary" href="/map/">Festival map</a></p></div>
+          <div class="festival-hosts" aria-label="Hosted by">
+            <p class="festival-hosts-label">Hosted by</p>
+            <div class="festival-hosts-row">
+              <a class="festival-host" href="https://www.cpalss.com/"><span class="festival-host-label">cPALSs</span></a>
+              <a class="festival-host" href="https://vacos.org/"><span class="festival-host-label">VACOS</span></a>
+              <a class="festival-host" href="https://www.facebook.com/norcalvietnamesechamber/"><span class="festival-host-label">NVCC</span></a>
+            </div>
+          </div>
         </div>
       </section>
       <div class="home-below">
@@ -215,7 +223,6 @@
       mountFooter,
       renderFestivalHero,
       renderHomeTiles,
-      renderHomeHosts,
       renderHomeSponsors2027,
       initHomePreviewTrains,
       initHomeHighlights,
@@ -226,9 +233,10 @@
     } = window.EglnySite;
     initPageShell("home");
     try {
-      const [site, sponsors2027Data, foodMenu, vendorsDirectory, lineup] = await Promise.all([
+      const [site, sponsors2027Data, festivalPhotos, foodMenu, vendorsDirectory, lineup] = await Promise.all([
         loadSiteData(),
         loadJsonData("data/lny-2027-sponsors-display.json"),
+        loadJsonData("data/home-festival-photos.json").catch(() => null),
         loadJsonData("data/food-menu-2027.json").catch(() => null),
         loadJsonData("data/vendors-directory-2027.json").catch(() => null),
         loadJsonData("data/lineup-2027.json").catch(() => null),
@@ -239,8 +247,7 @@
         ${renderFestivalHero(site)}
         <div class="home-below">
           ${renderHomeTiles({ site, lineup, foodMenu, vendorsDirectory })}
-          ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data)}
-          ${renderHomeHosts(site)}
+          ${renderHomeSponsors2027(site.sponsorship, sponsors2027Data, festivalPhotos)}
         </div>
       `;
       mountFooter(site);

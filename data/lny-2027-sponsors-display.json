@@ -13,13 +13,21 @@
       "name": "Cosumnes Community Services District",
       "tier": "Partners",
       "url": "https://www.cosumnescsd.gov/",
-      "logo": "2026/cosumnes-csd.png"
+      "logo": "2026/cosumnes-csd.png",
+      "circleLogo": "2027/circle/cosumnes-csd.png"
     },
     {
       "name": "City of Elk Grove",
       "tier": "Partners",
       "url": "https://elkgrove.gov/",
-      "logo": "2026/city-of-elk-grove.png"
+      "logo": "2026/city-of-elk-grove.png",
+      "circleLogo": "2027/circle/city-of-elk-grove.png"
+    },
+    {
+      "name": "Bao Productions",
+      "tier": "Partners",
+      "url": null,
+      "logo": null
     },
     {
       "name": "Lucky Wav",
@@ -33,45 +41,44 @@
       "name": "SMUD",
       "tier": "Silver Sponsors",
       "url": "https://www.smud.org/",
-      "logo": "2026/smud.png"
+      "logo": "2026/smud.png",
+      "circleLogo": "2027/circle/smud.png"
     },
     {
       "name": "Golden 1 Credit Union",
       "tier": "Kids Show Presenter",
       "url": "https://www.golden1.com/our-community/our-commitment",
       "logo": "2026/golden-1-credit-union.png",
+      "circleLogo": "2027/circle/golden-1-credit-union.png",
       "cardBg": "#ffffff"
     },
     {
       "name": "Sky River",
       "tier": "Community Sponsors",
       "url": "https://www.skyriver.com/",
-      "logo": "2026/sky-river.png"
+      "logo": "2026/sky-river.png",
+      "circleLogo": "2027/circle/sky-river.png"
     },
     {
       "name": "UC Davis Health",
       "tier": "Community Sponsors",
       "url": "https://health.ucdavis.edu/",
-      "logo": "2026/uc-davis-health.png"
+      "logo": "2026/uc-davis-health.png",
+      "circleLogo": "2027/circle/uc-davis-health.png"
     },
     {
       "name": "Councilmember Darren Suen",
       "tier": "Community Sponsors",
       "url": null,
-      "logo": null
-    },
-    {
-      "name": "Bao Productions",
-      "tier": "In-Kind Service",
-      "url": null,
-      "logo": null,
-      "caption": "events + automation"
+      "logo": "2027/darren-suen.png",
+      "circleLogo": "2027/circle/darren-suen.png"
     },
     {
       "name": "Curriculum Vitae Staffing Solutions",
       "tier": "In-Kind Service",
       "url": null,
       "logo": "2026/curriculum-vitae.jpg",
+      "circleLogo": "2027/circle/curriculum-vitae.png",
       "cardBg": "#05032B"
     },
     {
@@ -79,6 +86,7 @@
       "tier": "In-Kind Service",
       "url": "https://www.instagram.com/allaboutheartfoundation/",
       "logo": "2026/heart.png",
+      "circleLogo": "2027/circle/heart.png",
       "cardBg": "#E4CEB7",
       "cardBleed": true
     },
@@ -86,37 +94,43 @@
       "name": "Kevin P. Nguyen Team — CrossCountry Mortgage",
       "tier": "In-Kind Service",
       "url": "https://ccm.com/phuong-nguyen",
-      "logo": "2026/kevin-p-nguyen-team.png"
+      "logo": "2026/kevin-p-nguyen-team.png",
+      "circleLogo": "2027/circle/kevin-p-nguyen-team.png"
     },
     {
       "name": "Lazzarini Whiteford Young LLP",
       "tier": "In-Kind Service",
       "url": "https://www.lwyllp.com/",
-      "logo": "2026/lwy-llp.png"
+      "logo": "2026/lwy-llp.png",
+      "circleLogo": "2027/circle/lwy-llp.png"
     },
     {
       "name": "Miss & Miss Teen Vietnam Northern California",
       "tier": "In-Kind Service",
       "url": "https://instagram.com/missvietnamnorcal",
-      "logo": "2025/mv-norcal.png"
+      "logo": "2025/mv-norcal.png",
+      "circleLogo": "2027/circle/mv-norcal.png"
     },
     {
       "name": "Pho Mi Amor",
       "tier": "In-Kind Service",
       "url": null,
-      "logo": "2026/pho-mi-amor.png"
+      "logo": "2026/pho-mi-amor.png",
+      "circleLogo": "2027/circle/pho-mi-amor.png"
     },
     {
       "name": "Tido Financial",
       "tier": "In-Kind Service",
       "url": "https://www.tidofinancial.com/",
-      "logo": "2025/tido-financial.png"
+      "logo": "2025/tido-financial.png",
+      "circleLogo": "2027/circle/tido-financial.png"
     },
     {
       "name": "TotalCare Property Services",
       "tier": "In-Kind Service",
       "url": null,
-      "logo": "2026/totalcare-property-services.png"
+      "logo": "2026/totalcare-property-services.png",
+      "circleLogo": "2027/circle/totalcare-property-services.png"
     }
   ]
 }

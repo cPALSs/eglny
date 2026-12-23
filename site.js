@@ -790,6 +790,7 @@
         .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
         .replace(/Elk Grove/g, "Elk\u00A0Grove");
     const visit = renderHomeTileLinks(site.homeVisit?.links);
+    const hosts = renderFestivalHosts(site);
 
     return `
       <section class="festival-hero" aria-label="Festival highlight">
@@ -822,6 +823,7 @@
             <p>Free Admission</p>
           </div>
           ${visit ? `<div class="festival-hero-visit">${visit}</div>` : ""}
+          ${hosts}
         </div>
       </section>
     `;
@@ -2399,9 +2401,9 @@
   }
 
   /** Swipeable "Get the highlights" row: snap cards, dots (or a progress bar), arrows on desktop. */
-  function renderHomeHighlights({ id, label, cards }) {
+  function renderHomeHighlights({ id, label, cards, renderCard = renderHomeHighlightCard, className = "" }) {
     if (!cards?.length) return "";
-    const items = cards.map(renderHomeHighlightCard).join("");
+    const items = cards.map(renderCard).join("");
     const indicator =
       cards.length <= HOME_HIGHLIGHT_DOTS_MAX
         ? `<div class="home-highlights-dots">${cards
@@ -2414,7 +2416,7 @@
             .join("")}</div>`
         : `<div class="home-highlights-progress" aria-hidden="true"><span></span></div>`;
     return `
-          <div class="home-highlights" data-home-highlights>
+          <div class="home-highlights${className ? ` ${className}` : ""}" data-home-highlights>
             <ul class="home-highlights-track" id="${escapeHtml(id)}" tabindex="0" aria-label="${escapeHtml(label)}">
               ${items}
             </ul>
@@ -2926,11 +2928,6 @@
       </aside>`;
   }
 
-  function renderHomeHosts(site) {
-    const hosts = renderFestivalHosts(site);
-    return hosts ? `<section class="content-section home-hosts">${hosts}</section>` : "";
-  }
-
   /** Fade [data-reveal] elements up once as they enter the screen. Skipped under reduced motion. */
   function initHomeReveal(root = document.getElementById("main")) {
     if (!root) return;
@@ -3036,22 +3033,167 @@
       );
       update();
     });
+    initHomeSponsorTour(root);
   }
 
-  /** Homepage thank-you block — same 2027 copy + tiers as /sponsorship/. */
-  function renderHomeSponsors2027(sponsorship, sponsors2027Data) {
-    const tiersHtml = renderSponsorTierHtml(sponsors2027Data, {
-      idPrefix: "home-2027-",
-      docSections: false,
-      centerGrid: true,
-      groupSingleTiers: true,
-    });
-    if (!tiersHtml) return "";
-    const title = "Thank you to our partners and sponsors!";
+  /**
+   * Holds the sponsor carousel on screen while the page scrolls, one card per step, up to
+   * data-tour-stop. Skipped for reduced motion and on screens too short to hold the whole stage.
+   */
+  function initHomeSponsorTour(root = document) {
+    const section = root.querySelector("[data-tour-stop]");
+    const tour = section?.querySelector(".home-sponsors-tour");
+    const stage = tour?.querySelector(".home-sponsors-stage");
+    const track = stage?.querySelector(".home-highlights-track");
+    if (!track || tour.dataset.bound === "1") return;
+    tour.dataset.bound = "1";
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const items = [...track.children];
+    const stop = Math.min(Number(section.dataset.tourStop), items.length - 1);
+    let steps = 0;
+    let distance = 0;
+    let top = 0;
+    let current = null;
+    let queued = false;
+
+    const update = () => {
+      queued = false;
+      if (!steps) return;
+      const progress = Math.min(1, Math.max(0, (top - tour.getBoundingClientRect().top) / distance));
+      // Only write when page scroll moves the tour, so a swipe or arrow press is left alone.
+      if (progress === current) return;
+      current = progress;
+      const end = items[steps].offsetLeft - items[0].offsetLeft;
+      track.scrollTo({ left: progress * end, behavior: "instant" });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    const layout = () => {
+      const nav = document.getElementById("site-nav")?.offsetHeight ?? 0;
+      const room = window.innerHeight - nav;
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.columnGap) || 0;
+      const width = items[0].offsetWidth;
+      const inner = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const visible = Math.max(1, Math.floor((inner + gap) / (width + gap)));
+      // Wide screens show several cards, so stop when the last one in the tour comes into view.
+      steps = stage.offsetHeight <= room ? Math.max(0, stop - visible + 1) : 0;
+      distance = steps * window.innerHeight * 0.32;
+      top = nav + Math.max(0, (room - stage.offsetHeight) / 2);
+      tour.style.height = steps ? `${stage.offsetHeight + distance}px` : "";
+      stage.style.position = steps ? "sticky" : "";
+      stage.style.top = steps ? `${top}px` : "";
+      // Snapping would pull each in-between position back to a card edge.
+      track.style.scrollSnapType = steps ? "none" : "";
+      current = null;
+      queue();
+    };
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", layout);
+    new ResizeObserver(layout).observe(stage);
+    layout();
+  }
+
+  function sponsorsInTierOrder(sponsorsData) {
+    const sponsors = sponsorsData?.sponsors ?? [];
+    const tierOrder = sponsorsData?.tierOrder ?? [];
+    const rank = (s) => {
+      const i = tierOrder.indexOf(s.tier);
+      return i === -1 ? tierOrder.length : i;
+    };
+    return sponsors
+      .map((s, i) => ({ s, i }))
+      .sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i)
+      .map(({ s }) => s);
+  }
+
+  function renderHomeSponsorBadge(sponsor) {
+    const cardBg = resolveSponsorCardBg(sponsor) || "#ffffff";
+    const lum = sponsorCardBgLuminance(cardBg);
+    const classes = ["home-sponsor-badge"];
+    if (lum != null && lum < 0.25) classes.push("home-sponsor-badge--on-dark");
+    let inner;
+    // circleLogo is art already composed for the round badge (scripts/build-circle-logos.py).
+    const logo = sponsor.circleLogo || sponsor.logo;
+    if (logo) {
+      const src = `/sponsors/${logo}`;
+      if (sponsor.circleLogo || sponsor.cardFit === "cover") classes.push("home-sponsor-badge--cover");
+      inner = `<img src="${escapeHtml(displaySrc(src))}" data-full-src="${escapeHtml(src)}" alt="${escapeHtml(
+        sponsor.name,
+      )}" loading="lazy" decoding="async" />`;
+    } else {
+      classes.push("home-sponsor-badge--name");
+      inner = `<span class="home-sponsor-badge-name">${escapeHtml(sponsor.name)}</span>${
+        sponsor.caption ? `<span class="home-sponsor-badge-caption">${escapeHtml(sponsor.caption)}</span>` : ""
+      }`;
+    }
+    const attrs = `class="${classes.join(" ")}" style="--badge-bg:${cardBg}"`;
+    return sponsor.url
+      ? `<a ${attrs} href="${escapeHtml(sponsor.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(
+          sponsor.name,
+        )}">${inner}</a>`
+      : `<span ${attrs} role="img" aria-label="${escapeHtml(sponsor.name)}">${inner}</span>`;
+  }
+
+  function renderHomeSponsorPhotoCard(card, index) {
+    const { photo, sponsor } = card;
+    const src = homeAssetSrc(photo.src);
+    // "Partners" and "Silver Sponsors" read in the singular on one sponsor's card.
+    const tier = (sponsor.tier ?? "").replace(/(Partner|Sponsor)s$/, "$1");
     return `
-          <section class="content-section home-sponsors-2027">
-            <h2>${escapeHtml(title)}</h2>
-            ${tiersHtml}
+            <li class="home-highlight home-sponsor-photo"${homeRevealAttrs(Math.min(index, 3))}>
+              <article class="home-highlight-card home-sponsor-photo-card">
+                <button type="button" class="home-highlight-media" data-ls-lightbox data-ls-lightbox-src="${escapeHtml(
+                  src,
+                )}" data-ls-lightbox-alt="${escapeHtml(photo.alt || "")}" data-ls-lightbox-caption="${escapeHtml(
+                  photo.alt || "",
+                )}" data-ls-lightbox-group="home-sponsor-photos" aria-label="${escapeHtml(
+                  `View photo: ${photo.alt || ""}`,
+                )}"><img src="${escapeHtml(thumbSrc(src))}"${responsiveImgAttrs(
+                  src,
+                  "(min-width: 720px) 40rem, 153vw",
+                )} data-full-src="${escapeHtml(src)}"${
+                  photo.focus ? ` style="object-position:${escapeHtml(photo.focus)}"` : ""
+                } alt="" width="1600" height="900" loading="lazy" decoding="async" /></button>
+                ${renderHomeSponsorBadge(sponsor)}
+                ${tier ? `<p class="home-sponsor-photo-tier">${escapeHtml(tier)}</p>` : ""}
+              </article>
+            </li>`;
+  }
+
+  /** Homepage thank-you block: one past-festival photo per 2027 sponsor, square photo with the logo circle and credit underneath. */
+  function renderHomeSponsors2027(sponsorship, sponsors2027Data, festivalPhotos) {
+    const sponsors = sponsorsInTierOrder(sponsors2027Data);
+    const photos = (festivalPhotos?.photos ?? []).filter((p) => p?.src);
+    if (!sponsors.length || !photos.length) return "";
+    // A photo naming a sponsor goes on that sponsor's card; the rest are dealt out in list order.
+    const pinned = new Map(photos.filter((p) => p.sponsor).map((p) => [p.sponsor, p]));
+    const open = photos.filter((p) => !p.sponsor);
+    let next = 0;
+    const cards = sponsors.map((sponsor) => ({
+      sponsor,
+      photo: pinned.get(sponsor.name) || open[next++ % open.length] || photos[0],
+      title: sponsor.name,
+    }));
+    const title = "Thank you to our partners and sponsors!";
+    // Page scroll walks the carousel through every card above In-Kind, then lets go.
+    const tourStop = sponsors.filter((s) => s.tier !== "In-Kind Service").length - 1;
+    return `
+          <section class="content-section home-sponsors-2027" aria-labelledby="home-sponsors-title" data-tour-stop="${tourStop}">
+            <div class="home-sponsors-tour"><div class="home-sponsors-stage">
+            <h2 id="home-sponsors-title">${escapeHtml(title)}</h2>
+            ${renderHomeHighlights({
+              id: "home-sponsor-photos",
+              label: "Festival photos with our 2027 sponsors",
+              cards,
+              renderCard: renderHomeSponsorPhotoCard,
+              className: "home-sponsor-photos",
+            })}
+            </div></div>
           </section>`;
   }
 
@@ -4997,7 +5139,6 @@
     renderHomeSponsors2027,
     renderHomeBanner,
     renderHomeTiles,
-    renderHomeHosts,
     initHomePreviewTrains,
     initHomeHighlights,
     initHomeReveal,
