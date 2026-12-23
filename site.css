@@ -4384,7 +4384,8 @@ button.home-highlight-media:focus-visible {
 
 /* Sponsor photo row: square festival photos, sponsor circle on the bottom edge, tier beside it. */
 .home-sponsors-2027 .home-highlights {
-  margin: 1rem calc(-1 * var(--home-gutter)) 0;
+  /* Full screen width, so cards leave at the screen edges and not at the text column. */
+  margin: 1rem calc(50% - 50vw) 0;
 }
 
 .home-sponsor-photo {

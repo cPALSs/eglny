@@ -3054,17 +3054,33 @@
     let distance = 0;
     let top = 0;
     let current = null;
+    let position = 0;
+    let placed = false;
     let queued = false;
 
     const update = () => {
       queued = false;
       if (!steps) return;
       const progress = Math.min(1, Math.max(0, (top - tour.getBoundingClientRect().top) / distance));
-      // Only write when page scroll moves the tour, so a swipe or arrow press is left alone.
-      if (progress === current) return;
-      current = progress;
       const end = items[steps].offsetLeft - items[0].offsetLeft;
-      track.scrollTo({ left: progress * end, behavior: "instant" });
+      const previous = current;
+      current = progress;
+      if (previous === null) {
+        // First run only: a page opened partway down starts the row at the matching spot.
+        if (!placed && progress > 0) track.scrollTo({ left: progress * end, behavior: "instant" });
+        placed = true;
+        return;
+      }
+      if (progress === previous) return;
+      // Carry on from wherever the row is, including after a swipe or arrow press: cover the
+      // same share of what is left, so it only ever moves the way the page is scrolling.
+      if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
+      if (progress > previous) {
+        position += Math.max(0, end - position) * ((progress - previous) / (1 - previous));
+      } else {
+        position -= position * ((previous - progress) / previous);
+      }
+      track.scrollTo({ left: position, behavior: "instant" });
     };
     const queue = () => {
       if (queued) return;
