@@ -1,10 +1,12 @@
 {
   "designSystem": "cPALSs/design-system",
-  "commit": "f3061ad07f4f72a9970e152744d50800fe27dcf9",
-  "shortCommit": "f3061ad",
-  "syncedAt": "2026-12-13T22:35:42.540Z",
+  "commit": "f924f5d766d74c41e7b5cf6ac3b275a25e7d557b",
+  "shortCommit": "f924f5d",
+  "syncedAt": "2026-12-24T10:43:45.000Z",
   "theme": "vermillion",
   "experimental": [
+    "carousel",
+    "check-tree",
     "checklist",
     "collapsible",
     "data-table",
@@ -12,14 +14,16 @@
     "icon",
     "infobox",
     "lightbox",
+    "scroll-slides",
     "sheet",
+    "sponsor-photo",
     "tabs",
     "toc-drawer"
   ],
   "files": {
-    "lsds.css": "1d023c628bb9ea5f",
-    "lsds.js": "025e7763fa8ce1df",
-    "lsds.iife.js": "fc1e8f7376e00d5e",
+    "lsds.css": "981525ea9c511da1",
+    "lsds.js": "1171a621f577fecc",
+    "lsds.iife.js": "62f21674552ccf5f",
     "themes/vermillion.css": "6a229b7791de4191"
   }
 }

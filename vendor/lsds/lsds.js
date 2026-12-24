@@ -497,7 +497,7 @@ function initLangSwitch(root = document, options = {}) {
     }
     return "en";
   }
-  function apply(lang, emit = false) {
+  function apply(lang, emit2 = false) {
     const next = VALID_LANGS.has(lang) ? lang : "en";
     document.documentElement.lang = next;
     try {
@@ -513,7 +513,7 @@ function initLangSwitch(root = document, options = {}) {
       );
       btn.setAttribute("aria-pressed", next === "vi" ? "true" : "false");
     }
-    if (emit) {
+    if (emit2) {
       document.dispatchEvent(new CustomEvent("ls:lang-change", { detail: { lang: next } }));
     }
   }
@@ -700,6 +700,10 @@ function initTabs(root = document) {
 var DIALOG_ID = "ls-lightbox";
 var bound = /* @__PURE__ */ new WeakSet();
 var hooks = { renderChrome: null };
+var config = { preview: false, viewSrc: null, viewWidth: null, upscale: false, autoplay: false };
+function configureLightbox(options = {}) {
+  for (const key of Object.keys(config)) if (key in options) config[key] = options[key];
+}
 var ui = null;
 var LABELS = {
   en: {
@@ -709,7 +713,8 @@ var LABELS = {
     viewer: "Image viewer",
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
-    zoomReset: "Reset zoom"
+    zoomReset: "Reset zoom",
+    loading: "Loading image"
   },
   vi: {
     close: "\u0110\xF3ng",
@@ -718,7 +723,8 @@ var LABELS = {
     viewer: "Tr\xECnh xem h\xECnh \u1EA3nh",
     zoomIn: "Ph\xF3ng to",
     zoomOut: "Thu nh\u1ECF",
-    zoomReset: "\u0110\u1EB7t l\u1EA1i thu ph\xF3ng"
+    zoomReset: "\u0110\u1EB7t l\u1EA1i thu ph\xF3ng",
+    loading: "\u0110ang t\u1EA3i h\xECnh"
   }
 };
 var ICON_CLOSE2 = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -746,9 +752,9 @@ function build(labels) {
       <img class="ls-lightbox-img" alt="" hidden />
       <div class="ls-lightbox-loading" hidden>
         <span class="ls-lightbox-spinner" aria-hidden="true"></span>
-        <span class="ls-sr-only">Loading image</span>
+        <span class="ls-sr-only ls-lightbox-loading-label"></span>
       </div>
-      <video class="ls-lightbox-video" controls playsinline muted autoplay preload="auto" hidden></video>
+      <video class="ls-lightbox-video" controls playsinline preload="metadata" hidden></video>
       <iframe class="ls-lightbox-youtube" hidden allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title=""></iframe>
       <button type="button" class="ls-lightbox-nav ls-lightbox-prev" hidden>${ICON_PREV}</button>
       <button type="button" class="ls-lightbox-nav ls-lightbox-next" hidden>${ICON_NEXT}</button>
@@ -944,6 +950,7 @@ function applyLabels(parts, labels) {
   parts.zoomIn.setAttribute("aria-label", labels.zoomIn);
   parts.zoomOut.setAttribute("aria-label", labels.zoomOut);
   parts.zoomReset.setAttribute("aria-label", labels.zoomReset);
+  parts.loading.querySelector(".ls-lightbox-loading-label").textContent = labels.loading || LABELS.en.loading;
 }
 function applyZoom(parts) {
   const { scale, tx, ty } = parts.zoom;
@@ -989,65 +996,57 @@ function render(parts) {
   const deferVideo = Boolean(parts.deferVideo && isVideo);
   parts.img.hidden = !(isImage || deferVideo);
   parts.zoomGroup.hidden = !isImage;
+  parts.img.classList.remove("ls-is-preview", "ls-is-full");
+  clearLightboxPreviewSize(parts);
+  setLightboxLoading(parts, false);
+  parts.fullSrc = "";
+  parts.viewSize = null;
   resetZoom(parts);
   if (isImage || deferVideo) {
     const fullSrc = deferVideo ? item.poster || item.src || "" : item.src || "";
     const viewSrc = deferVideo ? fullSrc : viewSrcFor(fullSrc);
-    const previewSrc = previewSrcFor(item, parts.session.trigger, fullSrc, viewSrc);
+    const previewSrc = config.preview ? previewSrcFor(item, parts.session.trigger, fullSrc, viewSrc) : "";
     const upgrading = !deferVideo && Boolean(previewSrc && viewSrc && previewSrc !== viewSrc);
     parts.fullSrc = fullSrc;
-    parts.viewSrc = viewSrc;
     parts.viewSize = cachedNaturalSize(viewSrc) || viewSizeFromMeta(fullSrc, previewAspect(item, parts.session.trigger, fullSrc));
-    parts.img.classList.remove("ls-is-full");
     parts.img.classList.toggle("ls-is-preview", upgrading);
-    clearLightboxPreviewSize(parts);
     parts.img.src = previewSrc || viewSrc || fullSrc;
     parts.img.alt = item.alt || "";
     sizeLightboxPreview(parts);
-    const onPreviewLoad = () => {
+    const onSettled = () => {
       if (parts.fullSrc !== fullSrc) return;
-      if (!parts.viewSize) parts.viewSize = viewSizeFromMeta(fullSrc, { width: parts.img.naturalWidth, height: parts.img.naturalHeight });
+      if (!upgrading) setLightboxLoading(parts, false);
+      if (!parts.viewSize) {
+        parts.viewSize = viewSizeFromMeta(fullSrc, { width: parts.img.naturalWidth, height: parts.img.naturalHeight });
+      }
       sizeLightboxPreview(parts);
     };
-    if (parts.img.complete) onPreviewLoad();
-    else parts.img.addEventListener("load", onPreviewLoad, { once: true });
+    const ready = parts.img.complete;
     if (upgrading) {
-      setLightboxLoading(parts, true);
       upgradeLightboxImage(parts, viewSrc);
     } else {
       parts.img.classList.add("ls-is-full");
-      setLightboxLoading(parts, false);
+      if (!ready) setLightboxLoading(parts, true);
+    }
+    if (ready) onSettled();
+    else {
+      parts.img.addEventListener("load", onSettled, { once: true });
+      parts.img.addEventListener("error", onSettled, { once: true });
     }
   } else {
-    parts.fullSrc = "";
-    parts.viewSrc = "";
-    parts.viewSize = null;
-    parts.img.classList.remove("ls-is-preview", "ls-is-full");
     parts.img.removeAttribute("src");
-    clearLightboxPreviewSize(parts);
-    setLightboxLoading(parts, false);
   }
   parts.video.hidden = !isVideo || deferVideo;
   parts.videoSize = null;
   parts.videoToken = "";
-  parts.video.style.width = "";
-  parts.video.style.height = "";
   if (isVideo) {
-    parts.video.muted = true;
-    parts.video.defaultMuted = true;
-    parts.video.autoplay = !deferVideo;
-    if (deferVideo) parts.video.removeAttribute("autoplay");
-    else parts.video.setAttribute("autoplay", "");
-    parts.video.playsInline = true;
+    parts.video.muted = config.autoplay;
+    parts.video.defaultMuted = config.autoplay;
+    parts.video.preload = config.autoplay ? "auto" : "metadata";
     parts.video.src = item.video;
     if (item.poster) parts.video.poster = item.poster;
     bindLightboxVideoSize(parts, item);
-    if (deferVideo) {
-      parts.video.pause();
-    } else {
-      const play = parts.video.play();
-      if (play && typeof play.catch === "function") play.catch(() => {});
-    }
+    if (!deferVideo) autoplayVideo(parts);
   }
   parts.youtube.hidden = !isYoutube;
   if (isYoutube) {
@@ -1076,6 +1075,7 @@ function step(parts, delta) {
   parts.deferVideo = false;
   clearAnims(parts.anims);
   parts.anims = null;
+  parts.img.style.visibility = "";
   showThumb(parts);
   s.index = (s.index + delta + s.items.length) % s.items.length;
   render(parts);
@@ -1085,12 +1085,13 @@ function onClose(parts) {
   parts.deferVideo = false;
   parts.closing = false;
   stopMedia(parts);
-  resetZoom(parts);
   setLightboxLoading(parts, false);
   clearLightboxPreviewSize(parts);
+  parts.fullSrc = "";
   parts.viewSize = null;
   parts.videoSize = null;
   parts.videoToken = "";
+  resetZoom(parts);
   document.documentElement.classList.remove("ls-lightbox-open");
   const session = parts.session;
   parts.session = null;
@@ -1107,7 +1108,8 @@ function openLightbox(items, index = 0, options = {}) {
   const parts = ensure(labels);
   const wasOpen = parts.dialog.open;
   const start = Math.min(Math.max(0, index), list.length - 1);
-  parts.deferVideo = !wasOpen && Boolean(list[start].video);
+  const first = list[start];
+  parts.deferVideo = !wasOpen && Boolean(first.video && (first.poster || first.src) && options.trigger);
   parts.session = {
     items: list,
     index: start,
@@ -1220,20 +1222,22 @@ function whenLoaded(img, ms) {
     img.addEventListener("error", onErr);
   });
 }
+function autoplayVideo(parts) {
+  if (!config.autoplay) return;
+  const play = parts.video.play();
+  if (play && typeof play.catch === "function") play.catch(() => {
+  });
+}
 function finishVideoIntro(parts, session) {
   if (!parts.deferVideo || parts.closing || parts.session !== session) return;
   parts.deferVideo = false;
-  const item = session.items[session.index];
-  if (!item?.video) return;
   parts.img.hidden = true;
   parts.img.style.visibility = "";
   clearLightboxMediaSize(parts.img);
+  setLightboxLoading(parts, false);
   parts.video.hidden = false;
-  parts.video.autoplay = true;
-  parts.video.setAttribute("autoplay", "");
   sizeLightboxPreview(parts);
-  const play = parts.video.play();
-  if (play && typeof play.catch === "function") play.catch(() => {});
+  autoplayVideo(parts);
 }
 async function zoomIn(parts) {
   const session = parts.session;
@@ -1312,8 +1316,7 @@ function requestClose(parts) {
 var prefetched = /* @__PURE__ */ new Set();
 function viewSrcFor(fullSrc) {
   if (!fullSrc) return "";
-  if (window.EglnyImg?.viewSrc) return window.EglnyImg.viewSrc(fullSrc) || fullSrc;
-  return fullSrc;
+  return config.viewSrc?.(fullSrc) || fullSrc;
 }
 function prefetch(event, root) {
   const trigger = event.target.closest?.("[data-ls-lightbox]");
@@ -1357,7 +1360,7 @@ function cachedNaturalSize(src) {
   return null;
 }
 function viewSizeFromMeta(fullSrc, aspect) {
-  const viewW = window.EglnyImg?.metaFor?.(fullSrc)?.view;
+  const viewW = config.viewWidth?.(fullSrc);
   if (!viewW || !aspect?.width || !aspect?.height) return null;
   return { width: viewW, height: viewW * aspect.height / aspect.width };
 }
@@ -1369,7 +1372,7 @@ function lightboxStageBox(stage) {
 }
 function fitLightboxSize(nw, nh, box) {
   if (!nw || !nh) return null;
-  const scale = Math.min(box.width / nw, box.height / nh);
+  const scale = Math.min(box.width / nw, box.height / nh, config.upscale ? Infinity : 1);
   return { width: nw * scale, height: nh * scale };
 }
 function clearLightboxMediaSize(el) {
@@ -1548,8 +1551,15 @@ function initLightbox(root = document, options = {}) {
   if (bound.has(root)) return;
   bound.add(root);
   root.addEventListener("click", (event) => onTriggerClick(event, root));
-  for (const type of ["pointerdown", "touchstart"]) {
-    root.addEventListener(type, (event) => prefetch(event, root), { passive: true });
+  for (const type of ["pointerover", "focusin", "pointerdown", "touchstart"]) {
+    root.addEventListener(
+      type,
+      (event) => {
+        if (config.preview && (type === "pointerover" || type === "focusin")) return;
+        prefetch(event, root);
+      },
+      { passive: true }
+    );
   }
 }
 
@@ -1785,6 +1795,157 @@ function initFliers(root = document) {
   });
 }
 
+// src/experimental/check-tree/check-tree.js
+function syncCheckTree(container) {
+  const parent = container.querySelector("[data-ls-check-parent]");
+  const kids = childBoxes(container);
+  if (!parent || !kids.length) return;
+  const on = kids.filter((k) => k.checked).length;
+  parent.checked = on === kids.length;
+  parent.indeterminate = on > 0 && on < kids.length;
+  parent.setAttribute("aria-checked", parent.indeterminate ? "mixed" : String(parent.checked));
+}
+function childBoxes(container) {
+  return [...container.querySelectorAll('.ls-check-tree-children input[type="checkbox"]')];
+}
+function emit(container) {
+  const parent = container.querySelector("[data-ls-check-parent]");
+  container.dispatchEvent(
+    new CustomEvent("ls:check-tree-change", {
+      bubbles: true,
+      detail: { parent, checked: childBoxes(container).filter((k) => k.checked).map((k) => k.value) }
+    })
+  );
+}
+function initCheckTrees(root = document) {
+  if (!root?.querySelectorAll) return;
+  for (const container of root.querySelectorAll("[data-ls-check-tree]")) {
+    if (container.dataset.lsCheckTreeReady === "1") continue;
+    const parent = container.querySelector("[data-ls-check-parent]");
+    if (!parent) continue;
+    container.dataset.lsCheckTreeReady = "1";
+    parent.addEventListener("change", () => {
+      const target = parent.checked;
+      for (const k of childBoxes(container)) {
+        if (k.checked === target || k.disabled) continue;
+        k.checked = target;
+        k.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      syncCheckTree(container);
+      emit(container);
+    });
+    container.addEventListener("change", (e) => {
+      if (e.target === parent || !childBoxes(container).includes(e.target)) return;
+      syncCheckTree(container);
+      if (e.isTrusted) emit(container);
+    });
+    syncCheckTree(container);
+  }
+}
+
+// src/experimental/carousel/carousel.js
+var DOTS_MAX = 8;
+var seq = 0;
+var LABELS3 = {
+  en: { previous: "Previous", next: "Next", show: (n, total) => `Show ${n} of ${total}` },
+  vi: { previous: "Tr\u01B0\u1EDBc", next: "Ti\u1EBFp", show: (n, total) => `Xem ${n} tr\xEAn ${total}` }
+};
+var chevron = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function buildControls(track, items) {
+  const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+  const labels = LABELS3[lang] || LABELS3.en;
+  const button = (className, label) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = className;
+    el.setAttribute("aria-label", label);
+    el.setAttribute("aria-controls", track.id);
+    return el;
+  };
+  const controls = document.createElement("div");
+  controls.className = "ls-carousel-controls";
+  const prev = button("ls-carousel-arrow", labels.previous);
+  prev.innerHTML = chevron("M15 5l-7 7 7 7");
+  const next = button("ls-carousel-arrow", labels.next);
+  next.innerHTML = chevron("M9 5l7 7-7 7");
+  const indicator = document.createElement("div");
+  let dots = [];
+  if (items.length <= DOTS_MAX) {
+    indicator.className = "ls-carousel-dots";
+    dots = items.map(
+      (item, i) => button("ls-carousel-dot", item.dataset.lsCarouselLabel || labels.show(i + 1, items.length))
+    );
+    indicator.append(...dots);
+  } else {
+    indicator.className = "ls-carousel-progress";
+    indicator.setAttribute("aria-hidden", "true");
+    indicator.innerHTML = '<span class="ls-carousel-progress-fill"></span>';
+  }
+  controls.append(prev, indicator, next);
+  return { controls, prev, next, dots, indicator };
+}
+function wire(root) {
+  const track = root.querySelector(".ls-carousel-track");
+  if (!track || root.dataset.lsCarouselReady) return;
+  const items = [...track.children];
+  if (!items.length) return;
+  root.dataset.lsCarouselReady = "true";
+  if (!track.id) track.id = `ls-carousel-${++seq}`;
+  if (!track.hasAttribute("tabindex")) track.tabIndex = 0;
+  const { controls, prev, next, dots, indicator } = buildControls(track, items);
+  root.append(controls);
+  const behavior = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const offset = (i) => items[i].offsetLeft - items[0].offsetLeft;
+  const max = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const goTo = (i) => track.scrollTo({ left: offset(Math.min(items.length - 1, Math.max(0, i))), behavior: behavior() });
+  let active = -1;
+  let queued = false;
+  const nearest = () => {
+    const left = track.scrollLeft;
+    let best = 0;
+    for (let i = 1; i < items.length; i++) {
+      if (Math.abs(offset(i) - left) < Math.abs(offset(best) - left)) best = i;
+    }
+    return best;
+  };
+  const update = () => {
+    queued = false;
+    const end = max();
+    const left = track.scrollLeft;
+    const index = end > 2 && left >= end - 2 ? items.length - 1 : nearest();
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
+    prev.disabled = left <= 2;
+    next.disabled = left >= end - 2;
+    indicator.style.setProperty("--ls-carousel-progress", end ? String(left / end) : "1");
+    root.classList.toggle("ls-is-static", end <= 2);
+    if (index !== active) {
+      const first = active === -1;
+      active = index;
+      if (!first) {
+        root.dispatchEvent(
+          new CustomEvent("ls:carousel-change", { bubbles: true, detail: { index, item: items[index], total: items.length } })
+        );
+      }
+    }
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  track.addEventListener("scroll", queue, { passive: true });
+  if (typeof ResizeObserver === "function") new ResizeObserver(queue).observe(track);
+  else window.addEventListener("resize", queue);
+  prev.addEventListener("click", () => goTo(nearest() - 1));
+  next.addEventListener("click", () => goTo(nearest() + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+  update();
+}
+function initCarousels(root = document) {
+  if (root?.matches?.("[data-ls-carousel]")) wire(root);
+  root?.querySelectorAll?.("[data-ls-carousel]").forEach(wire);
+}
+
 // src/lsds.js
 function initAll(root = document, options = {}) {
   initSchemeToggle(root, options.scheme);
@@ -1794,6 +1955,8 @@ function initAll(root = document, options = {}) {
   initTabs(root);
   initLightbox(root);
   initFliers(root);
+  initCheckTrees(root);
+  initCarousels(root);
   if (root.querySelector?.("[data-ls-toc]")) {
     initDocScroll(options.docScroll);
   }
@@ -1812,9 +1975,13 @@ if (typeof window !== "undefined") {
     initTocDrawer,
     initTabs,
     initLightbox,
+    configureLightbox,
     openLightbox,
     closeLightbox,
-    initFliers
+    initFliers,
+    initCheckTrees,
+    syncCheckTree,
+    initCarousels
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => initAll(document), { once: true });
@@ -1824,7 +1991,10 @@ if (typeof window !== "undefined") {
 }
 export {
   closeLightbox,
+  configureLightbox,
   initAll,
+  initCarousels,
+  initCheckTrees,
   initDocScroll,
   initFliers,
   initHeadingAnchors,
@@ -1836,5 +2006,6 @@ export {
   initTabs,
   initTocDrawer,
   openLightbox,
-  refreshTocPager
+  refreshTocPager,
+  syncCheckTree
 };

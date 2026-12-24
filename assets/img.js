@@ -1363,4 +1363,16 @@
   );
 
   window.EglnyImg = { thumbSrc, displaySrc, viewSrc, srcset, metaFor };
+
+  // LSDS lightbox: open on the page's thumb, show the -view file, and load the original only on zoom.
+  const setUpLightbox = () =>
+    window.LSDS?.configureLightbox?.({
+      preview: true,
+      viewSrc,
+      viewWidth: (src) => metaFor(src)?.view,
+      upscale: true,
+      autoplay: true,
+    });
+  setUpLightbox();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setUpLightbox);
 })();
