@@ -1,7 +1,7 @@
 {
   "festival": "Elk Grove Lunar New Year Tết 2027",
   "season": 2027,
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "source": "Eventeny approvals (merchants app 54806; partner / booth-swap app 58271; nonprofit info app 57657), including Round 2 early selects with booth fee due Jan 29. Kids activity tables (57739) listed on Kids Village, not this directory.",
   "headline": "Vendors",
   "lead": "Craft merchants and nonprofit community tables at the festival. Children’s activity tables will be listed on [Kids Village](/kids-village/). Meals, drinks, and snacks are on the [Food menu](/food/). [Register as a vendor](/vendor-booths/).",
@@ -71,6 +71,16 @@
               "alt": "Bloomii crochet dolls and plush toys packed in small cases"
             }
           ]
+        },
+        {
+          "id": "cherished-crafts-and-creations",
+          "name": "Cherished Crafts & Creations",
+          "description": "Build-your-own fidget clicker station for kids and adults.",
+          "logo": null,
+          "website": null,
+          "instagram": null,
+          "facebook": "Cherished.CC",
+          "photos": []
         },
         {
           "id": "chiame",
@@ -357,6 +367,16 @@
               "video": "/assets/vendors-directory/2027/photos/the-velvet-cart/2.mp4"
             }
           ]
+        },
+        {
+          "id": "trinketon",
+          "name": "Trinketon",
+          "description": "Gifts, squishies, plushies and fidget toys.",
+          "logo": null,
+          "website": "http://trinketon.com",
+          "instagram": null,
+          "facebook": null,
+          "photos": []
         },
         {
           "id": "xuan-lee",
