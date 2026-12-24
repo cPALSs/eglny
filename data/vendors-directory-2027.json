@@ -76,11 +76,28 @@
           "id": "cherished-crafts-and-creations",
           "name": "Cherished Crafts & Creations",
           "description": "Build-your-own fidget clicker station for kids and adults.",
-          "logo": null,
+          "logo": "/assets/vendors-directory/2027/cherished-crafts-and-creations.jpg",
           "website": null,
           "instagram": null,
           "facebook": "Cherished.CC",
-          "photos": []
+          "photos": [
+            {
+              "src": "/assets/vendors-directory/2027/photos/cherished-crafts-and-creations/1.jpg",
+              "alt": "Cherished Crafts & Creations booth with customizable fidget clickers"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/cherished-crafts-and-creations/2.jpg",
+              "alt": "Custom fidget clickers laid out on a mossy green surface"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/cherished-crafts-and-creations/3.jpg",
+              "alt": "Wooden letter blocks spelling out names"
+            },
+            {
+              "src": "/assets/vendors-directory/2027/photos/cherished-crafts-and-creations/4.jpg",
+              "alt": "Build Your Own fidget clicker display"
+            }
+          ]
         },
         {
           "id": "chiame",
@@ -372,7 +389,7 @@
           "id": "trinketon",
           "name": "Trinketon",
           "description": "Gifts, squishies, plushies and fidget toys.",
-          "logo": null,
+          "logo": "/assets/vendors-directory/2027/trinketon.jpg",
           "website": "http://trinketon.com",
           "instagram": null,
           "facebook": null,

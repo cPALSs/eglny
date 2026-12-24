@@ -694,6 +694,9 @@
   "assets/vendors-directory/2027/caltrans-stormwater.jpg": {
     "thumb": 160
   },
+  "assets/vendors-directory/2027/cherished-crafts-and-creations.jpg": {
+    "thumb": 160
+  },
   "assets/vendors-directory/2027/em-be-books.jpg": {
     "thumb": 160
   },
@@ -749,6 +752,22 @@
   "assets/vendors-directory/2027/photos/bloomii/1.jpg": {
     "thumb": 128,
     "view": 552
+  },
+  "assets/vendors-directory/2027/photos/cherished-crafts-and-creations/1.jpg": {
+    "thumb": 192,
+    "view": 1000
+  },
+  "assets/vendors-directory/2027/photos/cherished-crafts-and-creations/2.jpg": {
+    "thumb": 108,
+    "view": 563
+  },
+  "assets/vendors-directory/2027/photos/cherished-crafts-and-creations/3.jpg": {
+    "thumb": 108,
+    "view": 563
+  },
+  "assets/vendors-directory/2027/photos/cherished-crafts-and-creations/4.jpg": {
+    "thumb": 108,
+    "view": 563
   },
   "assets/vendors-directory/2027/photos/em-be-books/1.jpg": {
     "thumb": 192,
@@ -900,6 +919,9 @@
     "thumb": 160
   },
   "assets/vendors-directory/2027/tiny-cute-studio.jpg": {
+    "thumb": 160
+  },
+  "assets/vendors-directory/2027/trinketon.jpg": {
     "thumb": 160
   },
   "posters/2012.jpg": {
