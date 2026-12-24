@@ -4375,7 +4375,7 @@ button.home-highlight-media:focus-visible {
 }
 
 .home-sponsors-2027 {
-  padding: 1.75rem var(--home-gutter) 3.5rem;
+  padding: 1.75rem var(--home-gutter) 5rem;
 }
 
 .home-sponsors-stage {
@@ -4391,6 +4391,11 @@ button.home-highlight-media:focus-visible {
 .home-sponsors-2027 .home-highlights {
   /* Full screen width, so cards leave at the screen edges and not at the text column. */
   margin: 1rem calc(50% - 50vw) 0;
+}
+
+/* Keep the progress bar close under the logos, leaving room below it for the pets. */
+.home-sponsors-2027 .home-highlights-track {
+  padding-bottom: 1.25rem;
 }
 
 .home-sponsor-photo {
@@ -4702,7 +4707,8 @@ a.home-sponsor-badge:focus-visible {
       max-width: none;
       margin: 0;
       /* lvh is the screen with the browser toolbar hidden, so no gap opens under the stage
-         when the toolbar collapses on scroll. */
+         when the toolbar collapses on scroll. No dvh here: a section height that changes with the
+         toolbar makes the page jump for anyone further down. */
       height: calc(100lvh - var(--nav-height) + var(--pinned-steps) * 75svh);
       padding: 0;
       view-timeline: --home-pinned block;
@@ -4711,14 +4717,15 @@ a.home-sponsor-badge:focus-visible {
     .home-pinned-stage {
       position: sticky;
       top: var(--nav-height);
-      height: calc(100lvh - var(--nav-height));
+      /* Brave can leave lvh at the toolbar-showing size while dvh grows, so take the taller. */
+      height: calc(max(100lvh, 100dvh) - var(--nav-height));
       aspect-ratio: auto;
       border-radius: 0;
     }
 
     /* While the toolbar is showing it covers the foot of the stage; keep the buttons above it. */
     .home-pinned-cta {
-      bottom: calc(1.35rem + 100lvh - 100dvh);
+      bottom: calc(1.35rem + max(0px, 100lvh - 100dvh));
     }
 
     .home-pinned-track {

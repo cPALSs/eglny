@@ -3058,6 +3058,8 @@
     let placed = false;
     let cut = null; // Shortened hold, once there is nothing left to step through.
     let queued = false;
+    let screenWidth = 0;
+    let screenHeight = 0;
 
     const update = () => {
       queued = false;
@@ -3106,7 +3108,13 @@
     };
     const layout = () => {
       const nav = document.getElementById("site-nav")?.offsetHeight ?? 0;
-      const room = window.innerHeight - nav;
+      // A mobile URL bar coming or going also fires resize. Resizing the hold then would move
+      // everything below it, so keep the first height unless the screen really changes.
+      if (window.innerWidth !== screenWidth || Math.abs(window.innerHeight - screenHeight) > 180) {
+        screenWidth = window.innerWidth;
+        screenHeight = window.innerHeight;
+      }
+      const room = screenHeight - nav;
       const style = getComputedStyle(track);
       const gap = parseFloat(style.columnGap) || 0;
       const width = items[0].offsetWidth;
@@ -3114,7 +3122,7 @@
       const visible = Math.max(1, Math.floor((inner + gap) / (width + gap)));
       // Wide screens show several cards, so stop when the last one in the tour comes into view.
       steps = stage.offsetHeight <= room ? Math.max(0, stop - visible + 1) : 0;
-      distance = steps * window.innerHeight * 0.32;
+      distance = steps * screenHeight * 0.32;
       if (cut !== null) distance = Math.min(distance, cut);
       top = nav + Math.max(0, (room - stage.offsetHeight) / 2);
       tour.style.height = steps ? `${stage.offsetHeight + distance}px` : "";
