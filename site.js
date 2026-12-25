@@ -293,6 +293,7 @@
           ${renderThemeControl()}
         </div>
         <div class="ls-nav-links">${links}</div>
+        <a class="site-nav-email" href="mailto:contact@eglny.com">contact@eglny.com</a>
         <div class="ls-nav-drawer-footer">
           <a class="site-nav-drawer-footer-email" href="mailto:contact@eglny.com">contact@eglny.com</a>
         </div>
@@ -306,11 +307,11 @@
   }
 
   function injectNavContact(site) {
-    const el = document.querySelector(".site-nav-drawer-footer-email");
-    if (!el) return;
     const email = siteContactEmail(site);
-    el.href = `mailto:${email}`;
-    el.textContent = email;
+    document.querySelectorAll(".site-nav-drawer-footer-email, .site-nav-email").forEach((el) => {
+      el.href = `mailto:${email}`;
+      el.textContent = email;
+    });
   }
 
   function initNavMenu() {
