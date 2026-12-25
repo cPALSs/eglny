@@ -2033,15 +2033,29 @@
             </li>`;
   }
 
+  /** One pass per photo: each repeat of the vendors shows everyone's next picture. */
+  function rotateHomeStripPhotos(items) {
+    const rounds = Math.max(1, ...items.map((item) => item.photos?.length ?? 1));
+    return Array.from({ length: rounds }, (_, round) =>
+      items.map(({ photos, ...item }) => (photos?.length ? { ...item, ...photos[round % photos.length] } : item)),
+    ).flat();
+  }
+
   /** Identical copies of the set, so the loop can recenter without moving any cards. */
   const HOME_TRAIN_COPIES = 5;
 
   function renderHomePreviewTrain({ id, label, items, group, scrollDir = 1 }) {
     if (!items.length) return "";
     const sequence = expandHomeTrainItems(items);
+    // A photo that comes round again is a clone too, so the lightbox lists each one once.
+    const seen = new Set();
     const cards = Array.from({ length: HOME_TRAIN_COPIES }, () => sequence)
       .flat()
-      .map((item, index) => renderHomePreviewTrainItem(item, group, { clone: index >= items.length }))
+      .map((item, index) => {
+        const repeat = seen.has(item.src);
+        seen.add(item.src);
+        return renderHomePreviewTrainItem(item, group, { clone: repeat || index >= items.length });
+      })
       .join("");
     return `
           <div class="home-preview-train" data-home-preview-train data-scroll-dir="${scrollDir < 0 ? "-1" : "1"}">
@@ -2885,7 +2899,7 @@
       const train = renderHomePreviewTrain({
         id: `home-${tile.id}-train`,
         label: tile.eyebrow || "Photos",
-        items: tile.stripItems ?? [],
+        items: rotateHomeStripPhotos(tile.stripItems ?? []),
         group: `home-${tile.id}-train`,
       });
       if (train) body += `<div class="home-preview-trains">${train}</div>`;

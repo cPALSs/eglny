@@ -215,39 +215,85 @@
       "strip": "photos",
       "stripItems": [
         {
-          "src": "/assets/home/kids/vendor-pinwheels-family-1.jpg",
-          "alt": "Rows of colorful pinwheels",
-          "title": "Pinwheels Family"
+          "title": "Pinwheels Family",
+          "photos": [
+            {
+              "src": "/assets/home/kids/vendor-pinwheels-family-1.jpg",
+              "alt": "Rows of colorful pinwheels"
+            }
+          ]
         },
         {
-          "src": "/assets/home/kids/vendor-the-velvet-cart-2.jpg",
-          "alt": "Squishy toys in acrylic cases",
-          "title": "The Velvet Cart"
+          "title": "The Velvet Cart",
+          "photos": [
+            {
+              "src": "/assets/home/kids/vendor-the-velvet-cart-2.jpg",
+              "alt": "Squishy toys in acrylic cases"
+            },
+            {
+              "src": "/assets/home/kids/vendor-the-velvet-cart-1.jpg",
+              "alt": "The Velvet Cart outdoor booth with squishy toys and collectibles"
+            }
+          ]
         },
         {
-          "src": "/assets/home/kids/vendor-tengy-stuff-2.jpg",
-          "alt": "Colorful keychains on hooks",
-          "title": "Tengy stuff"
+          "title": "Tengy stuff",
+          "photos": [
+            {
+              "src": "/assets/home/kids/vendor-tengy-stuff-1.jpg",
+              "alt": "Colorful beaded bracelets"
+            },
+            {
+              "src": "/assets/home/kids/vendor-tengy-stuff-2.jpg",
+              "alt": "Colorful keychains on hooks"
+            },
+            {
+              "src": "/assets/home/kids/vendor-tengy-stuff-3.jpg",
+              "alt": "Tengy Stuff outdoor booth with handmade crafts"
+            }
+          ]
         },
         {
-          "src": "/assets/home/kids/vendor-pop-berry-mer-1.jpg",
-          "alt": "Pop Berry crochet goods",
-          "title": "Pop Berry"
+          "title": "Pop Berry",
+          "photos": [
+            {
+              "src": "/assets/home/kids/vendor-pop-berry-mer-1.jpg",
+              "alt": "Pop Berry crochet goods"
+            },
+            {
+              "src": "/assets/home/kids/vendor-pop-berry-mer-2.jpg",
+              "alt": "Pop Berry crochet goods"
+            },
+            {
+              "src": "/assets/home/kids/vendor-pop-berry-mer-3.jpg",
+              "alt": "Tiny Cute Studio bouquet of red crochet roses"
+            },
+            {
+              "src": "/assets/home/kids/vendor-pop-berry-mer-4.jpg",
+              "alt": "Tiny Cute Studio crochet sunflower bouquet with yellow flowers"
+            },
+            {
+              "src": "/assets/home/kids/vendor-pop-berry-mer-5.jpg",
+              "alt": "Tiny Cute Studio crochet flowers in a white vase"
+            }
+          ]
         },
         {
-          "src": "/assets/home/kids/vendor-tengy-stuff-1.jpg",
-          "alt": "Colorful beaded bracelets",
-          "title": "Tengy stuff"
-        },
-        {
-          "src": "/assets/home/kids/vendor-jcmstore-1.jpg",
-          "alt": "Crochet flowers",
-          "title": "JCMStore"
-        },
-        {
-          "src": "/assets/home/kids/vendor-pop-berry-mer-2.jpg",
-          "alt": "Pop Berry crochet goods",
-          "title": "Pop Berry"
+          "title": "JCMStore",
+          "photos": [
+            {
+              "src": "/assets/home/kids/vendor-jcmstore-1.jpg",
+              "alt": "Crochet flowers"
+            },
+            {
+              "src": "/assets/home/kids/vendor-jcmstore-2.jpg",
+              "alt": "Jcmstore table of 3D-printed dragons, butterflies, and toys"
+            },
+            {
+              "src": "/assets/home/kids/vendor-jcmstore-3.jpg",
+              "alt": "Jcmstore balloon sculpture at an outdoor market"
+            }
+          ]
         }
       ]
     }

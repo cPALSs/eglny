@@ -642,6 +642,14 @@
     "thumb": 463,
     "view": 786
   },
+  "assets/home/kids/vendor-jcmstore-2.jpg": {
+    "thumb": 360,
+    "view": 675
+  },
+  "assets/home/kids/vendor-jcmstore-3.jpg": {
+    "thumb": 480,
+    "view": 900
+  },
   "assets/home/kids/vendor-pinwheels-family-1.jpg": {
     "thumb": 480,
     "view": 900
@@ -654,6 +662,18 @@
     "thumb": 640,
     "view": 1200
   },
+  "assets/home/kids/vendor-pop-berry-mer-3.jpg": {
+    "thumb": 640,
+    "view": 1200
+  },
+  "assets/home/kids/vendor-pop-berry-mer-4.jpg": {
+    "thumb": 640,
+    "view": 832
+  },
+  "assets/home/kids/vendor-pop-berry-mer-5.jpg": {
+    "thumb": 640,
+    "view": 1200
+  },
   "assets/home/kids/vendor-tengy-stuff-1.jpg": {
     "thumb": 612,
     "view": 918
@@ -661,6 +681,14 @@
   "assets/home/kids/vendor-tengy-stuff-2.jpg": {
     "thumb": 504,
     "view": 1138
+  },
+  "assets/home/kids/vendor-tengy-stuff-3.jpg": {
+    "thumb": 640,
+    "view": 1200
+  },
+  "assets/home/kids/vendor-the-velvet-cart-1.jpg": {
+    "thumb": 640,
+    "view": 1200
   },
   "assets/home/kids/vendor-the-velvet-cart-2.jpg": {
     "thumb": 480,
