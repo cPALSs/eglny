@@ -275,14 +275,9 @@
   position: relative;
 }
 
-#kvTiles > #see-and-do,
 #kvTiles > #snack-break,
 #kvTiles > #books,
 #kvTiles > #treasures {
   border-top: 1px solid var(--border);
 }
 
-/* A clear strip under the full-bleed slideshow, so pets don't walk over its button. */
-#kvTiles > #kids-show-acts {
-  padding-bottom: 3.5rem;
-}
