@@ -1414,6 +1414,9 @@
   "sponsors/2027/circle/little-saigon-sactown.png": {
     "display": 480
   },
+  "sponsors/2027/circle/lucky-wav.png": {
+    "display": 480
+  },
   "sponsors/2027/circle/lwy-llp.png": {
     "display": 480
   },

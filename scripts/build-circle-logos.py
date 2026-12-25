@@ -35,7 +35,9 @@ FILL = 0.88
 LOGOS: dict[str, dict] = {
     "cosumnes-csd": {"src": "2026/cosumnes-csd.png", "dy": -28},
     "city-of-elk-grove": {"src": "2026/city-of-elk-grove.png", "dy": -28},
-    "little-saigon-sactown": {"src": "2027/little-saigon-sactown.png", "fill": 1.0},
+    # little-saigon-sactown.png is its own round mark, trimmed by hand (transparent
+    # corners, which this script would flatten), so it is not built here.
+    "lucky-wav": {"src": "2027/lucky-wav.jpg", "crop": (175, -10, 1025, 840)},
     "smud": {"src": "2026/smud.png", "fill": 0.9},
     "golden-1-credit-union": {"src": "2026/golden-1-credit-union.png", "fill": 0.9},
     "sky-river": {"src": "2026/sky-river.png", "fill": 0.9},

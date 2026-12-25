@@ -1846,6 +1846,8 @@
       ? "ls-sponsor-grid ls-sponsor-grid--center"
       : "ls-sponsor-grid";
     const renderCard = (s) => {
+            // Round art (scripts/build-circle-logos.py), same badge as the homepage.
+            if (options.circle && s.circleLogo) return renderHomeSponsorBadge(s);
             const isCover = s.cardFit === "cover";
             const isBleed = isCover || s.cardBleed === true;
             const imgStyle = isCover
@@ -3330,6 +3332,7 @@
     const tiers2027Html = renderSponsorTierHtml(sponsors2027Data, {
       idPrefix: "2027-",
       centerGrid: false,
+      circle: true,
       groupSingleTiers: true,
     });
     const tiers2026Html = renderSponsorTierHtml(sponsors2026Data, {

@@ -4513,6 +4513,16 @@ button.home-highlight-media:focus-visible {
   opacity: 0.75;
 }
 
+/* /sponsorship/ 2027: the round logo stands alone in the sponsor grid. */
+.ls-sponsor-grid .home-sponsor-badge,
+.ls-sponsor-supercard .home-sponsor-badge {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: center;
+  width: min(100%, 10rem);
+  margin: 0;
+}
+
 a.home-sponsor-badge:hover {
   box-shadow: 0 0 0 3px var(--gold), 0 4px 12px rgba(0, 0, 0, 0.2);
 }

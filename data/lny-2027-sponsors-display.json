@@ -35,6 +35,7 @@
       "tier": "Partners",
       "url": null,
       "logo": "2027/lucky-wav.jpg",
+      "circleLogo": "2027/circle/lucky-wav.png",
       "cardBg": "#267DA2",
       "cardFit": "cover"
     },
