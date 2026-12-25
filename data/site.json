@@ -99,7 +99,10 @@
           "name": "Kids Village",
           "captionDetail": "30 stations of games, crafts, toys",
           "art": "feed-lion",
-          "photoAlt": "Teal feed-the-lion game lion"
+          "photoAlt": "Teal feed-the-lion game lion",
+          "href": "/kids-village/",
+          "linkLabel": "Check out the village",
+          "button": true
         },
         {
           "name": "Carnival rides",

@@ -4058,6 +4058,11 @@ a.co-chair-name {
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
 }
 
+/* With a button under the game, short screens lift the treats so the hint stays clear of it. */
+.home-pinned-slide:has(.home-pinned-cta) .home-feed-treats {
+  top: min(49% + min(23%, 46vw) - 1.25rem, 100% - 12.75rem);
+}
+
 .home-feed-hint {
   margin: 0.45rem 0 0;
   color: #fff8f0;

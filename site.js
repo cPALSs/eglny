@@ -2787,7 +2787,7 @@
                     }
                   </figcaption>
                   ${
-                    act.cta && act.href && act.linkLabel
+                    (act.cta || act.button) && act.href && act.linkLabel
                       ? `<div class="home-pinned-cta">${
                           Array.isArray(act.brackets) && act.brackets.length
                             ? `<div class="home-pinned-brackets">${act.brackets
