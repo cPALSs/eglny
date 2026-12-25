@@ -2815,7 +2815,7 @@
             <div class="home-pinned-stage">
               <div class="home-pinned-track">${items}
               </div>${slides.length > 1 ? `
-              <div class="home-highlights-progress home-pinned-progress" aria-hidden="true"><span></span></div>` : ""}
+              <div class="home-highlights-dots home-pinned-dots">${slides.map((act, i) => `<button type="button" class="home-highlights-dot" aria-label="${escapeHtml(`Show ${act.name}`)}" aria-current="${i === 0 ? "true" : "false"}"></button>`).join("")}</div>` : ""}
             </div>
           </div>`;
   }
@@ -3044,6 +3044,44 @@
       update();
     });
     initHomeSponsorTour(root);
+    initHomePinnedDots(root);
+  }
+
+  /** Dots for the pinned slideshows: mark the slide on screen, and jump to one on tap. */
+  function initHomePinnedDots(root = document) {
+    root.querySelectorAll(".home-pinned").forEach((section) => {
+      const dots = [...section.querySelectorAll(".home-pinned-dots .home-highlights-dot")];
+      const slides = [...section.querySelectorAll(".home-pinned-slide")];
+      const stage = section.querySelector(".home-pinned-stage");
+      if (!dots.length || !stage || section.dataset.dotsBound === "1") return;
+      section.dataset.dotsBound = "1";
+      let queued = false;
+      const update = () => {
+        queued = false;
+        // The scroll animation fades each slide in over the last, so the top visible one is current.
+        let active = 0;
+        slides.forEach((slide, i) => {
+          if (Number(getComputedStyle(slide).opacity) > 0.5) active = i;
+        });
+        dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
+      };
+      const queue = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      dots.forEach((dot, i) =>
+        dot.addEventListener("click", () => {
+          const inset = parseFloat(getComputedStyle(stage).top) || 0;
+          const start = section.getBoundingClientRect().top + window.scrollY - inset;
+          const range = section.offsetHeight - (window.innerHeight - inset);
+          window.scrollTo({ top: start + (i ? (range * (i + 0.45)) / slides.length : 0), behavior: "smooth" });
+        }),
+      );
+      update();
+    });
   }
 
   /**

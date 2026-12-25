@@ -4361,8 +4361,8 @@ button.home-highlight-media:focus-visible {
   transform-origin: left;
 }
 
-/* Slideshow progress: the sponsor-photo bar, laid over the foot of a pinned scene. */
-.home-pinned-progress {
+/* Slideshow dots, as on the sponsor photos, laid over the foot of a pinned scene. */
+.home-pinned-dots {
   display: none;
 }
 
@@ -4739,28 +4739,28 @@ a.home-sponsor-badge:focus-visible {
       height: 100%;
     }
 
-    .home-pinned-progress {
-      display: block;
+    .home-pinned-dots {
+      display: flex;
       position: absolute;
       left: 50%;
-      bottom: calc(0.55rem + max(0px, 100lvh - 100dvh));
+      bottom: calc(0.4rem + max(0px, 100lvh - 100dvh));
       translate: -50% 0;
       z-index: 20;
-      background: rgb(255 243 224 / 0.35);
-      box-shadow: 0 0 6px rgb(0 0 0 / 0.45);
-      pointer-events: none;
+      padding: 0.4rem 0.75rem;
+      background: rgb(0 0 0 / 0.35);
     }
 
-    /* Lift the slide buttons clear of the bar. */
-    .home-pinned-stage:has(.home-pinned-progress) .home-pinned-cta {
-      bottom: calc(1.75rem + max(0px, 100lvh - 100dvh));
+    .home-pinned-dots .home-highlights-dot {
+      background: rgb(255 243 224 / 0.55);
     }
 
-    .home-pinned-progress span {
+    .home-pinned-dots .home-highlights-dot[aria-current="true"] {
       background: #fff3e0;
-      animation: home-pinned-progress linear both;
-      animation-timeline: --home-pinned;
-      animation-range: contain 0% contain 100%;
+    }
+
+    /* Lift the slide buttons clear of the dots. */
+    .home-pinned-stage:has(.home-pinned-dots) .home-pinned-cta {
+      bottom: calc(2.4rem + max(0px, 100lvh - 100dvh));
     }
 
     .home-pinned-slide {
@@ -4835,11 +4835,6 @@ a.home-sponsor-badge:focus-visible {
   to {
     transform: scale(1.16);
   }
-}
-
-@keyframes home-pinned-progress {
-  from { transform: scaleX(0.08); }
-  to { transform: scaleX(1); }
 }
 
 @keyframes home-pinned-zoom {
