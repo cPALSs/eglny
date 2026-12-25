@@ -28,7 +28,19 @@ async function init() {
     });
     // The Kids Show presenter section heads its slideshow, inside the stage that sticks on scroll.
     const showHeader = tiles.querySelector("#kids-show");
-    if (showHeader) tiles.querySelector("#kids-show-acts .home-pinned-stage")?.prepend(showHeader);
+    if (showHeader) {
+      tiles.querySelector("#kids-show-acts .home-pinned-stage")?.prepend(showHeader);
+      // The slideshow is locked to dark, so the header keeps the page theme of its own.
+      const syncShowHeaderTheme = () => {
+        showHeader.setAttribute("data-ls-theme", "vermillion");
+        showHeader.setAttribute("data-ls-scheme", document.documentElement.getAttribute("data-ls-scheme") || "auto");
+      };
+      syncShowHeaderTheme();
+      new MutationObserver(syncShowHeaderTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-ls-scheme"],
+      });
+    }
     // The Take home cards are bigger than the strip's default circles; ask for sharper images.
     tiles.querySelectorAll("#treasures .home-preview-train-crop img").forEach((img) => {
       if (img.srcset) img.sizes = "15rem";
