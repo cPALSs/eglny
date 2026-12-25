@@ -117,16 +117,142 @@
   }
 }
 
-/* Kids Show presenter logo, knocked out to sit straight on the plain background. */
-.kv-presenter {
-  display: inline-block;
-  margin-top: 0.75rem;
+/* Kids Show header: its own section, heading the slideshow. Title over "Presented by [logo]" on phones,
+   one line on wider screens. Fixed heights let the sticky stage allow for it: roomy on arrival,
+   tightening to --kv-show-header once it sticks. */
+#kids-show-acts {
+  --kv-show-header: 7rem;
+  --kv-show-pad: 1.5rem;
+  --kv-show-full: calc(var(--kv-show-header) + 2 * var(--kv-show-pad));
+}
+
+#kids-show-acts .home-pinned-stage {
+  display: flex;
+  flex-direction: column;
+}
+
+#kids-show.home-tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--kv-show-full);
+  padding: 0;
+}
+
+#kids-show .home-tile-copy {
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 0.6rem 0.75rem;
+}
+
+#kids-show h2.home-tile-title {
+  width: 100%;
+  line-height: 1;
 }
 
 .kv-presenter img {
   display: block;
-  width: min(17rem, 66vw);
+  width: min(7.5rem, 34vw);
   height: auto;
+}
+
+@media (min-width: 720px) {
+  .kv-presenter img {
+    width: 9.5rem;
+  }
+
+  #kids-show-acts {
+    --kv-show-header: 5rem;
+  }
+
+  #kids-show .home-tile-copy {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    max-width: none;
+  }
+
+  #kids-show h2.home-tile-title {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  #kids-show .home-tile-lead {
+    white-space: nowrap;
+  }
+}
+
+@keyframes kv-show-tighten {
+  to {
+    height: var(--kv-show-header);
+  }
+}
+
+/* Same conditions as the pinned scene in site.css. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Short screens: the header scrolls up under the nav, and the slides get the whole screen. */
+    #kids-show-acts .home-pinned {
+      height: calc(100lvh - var(--nav-height) + var(--kv-show-full) + var(--pinned-steps) * 75svh);
+    }
+
+    #kids-show-acts .home-pinned-stage {
+      top: calc(var(--nav-height) - var(--kv-show-full));
+      height: calc(max(100lvh, 100dvh) - var(--nav-height) + var(--kv-show-full));
+    }
+
+    #kids-show-acts .home-pinned-track {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+    }
+
+    /* Tall enough: the header stays with the slideshow, and the slides take what is left. */
+    @media (max-width: 719px) and (min-height: 500px), (min-width: 720px) and (min-height: 700px) {
+      #kids-show-acts .home-pinned {
+        height: calc(100lvh - var(--nav-height) + var(--pinned-steps) * 75svh);
+      }
+
+      #kids-show-acts .home-pinned-stage {
+        top: var(--nav-height);
+        height: calc(max(100lvh, 100dvh) - var(--nav-height));
+      }
+
+      /* The padding closes up over the first stretch of scroll after it sticks. */
+      #kids-show.home-tile {
+        animation: kv-show-tighten linear both;
+        animation-timeline: --home-pinned;
+        animation-range:
+          contain calc(0% - var(--nav-height))
+          contain calc(10rem - var(--nav-height));
+      }
+    }
+  }
+}
+
+/* Pageant categories and Sign up share one row on phones too, each box as wide as its text. */
+#kids-show-acts .home-pinned-cta:has(.home-pinned-brackets) {
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+#kids-show-acts .home-pinned-brackets {
+  width: auto;
+  gap: 0.5rem;
+  padding: 0;
+}
+
+#kids-show-acts .home-pinned-bracket {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  background: rgba(26, 8, 6, 0.52);
+}
+
+#kids-show-acts .home-pinned-cta .ls-btn {
+  white-space: nowrap;
 }
 
 /* The section header already says Kids Show, so the slides don't repeat it. */
@@ -144,7 +270,7 @@
   background: var(--kv-nav-bg);
 }
 
-:root[data-theme="dark"] .home-below > .home-tile {
+:root[data-theme="dark"] .home-below .home-tile {
   --home-tile-bg: var(--kv-nav-bg);
 }
 
@@ -162,7 +288,7 @@
     background: var(--kv-nav-bg);
   }
 
-  :root[data-theme="auto"] .home-below > .home-tile {
+  :root[data-theme="auto"] .home-below .home-tile {
     --home-tile-bg: var(--kv-nav-bg);
   }
 
@@ -180,7 +306,7 @@
   background: var(--surface);
 }
 
-:root[data-theme="light"] .home-below > .home-tile {
+:root[data-theme="light"] .home-below .home-tile {
   --home-tile-bg: var(--surface);
 }
 
@@ -198,7 +324,7 @@
     background: var(--surface);
   }
 
-  :root[data-theme="auto"] .home-below > .home-tile {
+  :root[data-theme="auto"] .home-below .home-tile {
     --home-tile-bg: var(--surface);
   }
 
@@ -269,8 +395,7 @@
   display: none;
 }
 
-/* Rules between sections, with room above each for the cube pets to walk.
-   The Kids Show heading and its slideshow stay joined. */
+/* Rules between sections, with room above each for the cube pets to walk. */
 #kvTiles > .home-tile {
   position: relative;
 }

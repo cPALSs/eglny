@@ -26,6 +26,9 @@ async function init() {
         `<a class="kv-presenter" href="${escapeHtml(logo.href)}" target="_blank" rel="noopener"><img class="kv-on-dark" src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt)}" /><img class="kv-on-light" src="${escapeHtml(logo.lightSrc)}" alt="${escapeHtml(logo.alt)}" /></a>`,
       );
     });
+    // The Kids Show presenter section heads its slideshow, inside the stage that sticks on scroll.
+    const showHeader = tiles.querySelector("#kids-show");
+    if (showHeader) tiles.querySelector("#kids-show-acts .home-pinned-stage")?.prepend(showHeader);
     // The Take home cards are bigger than the strip's default circles; ask for sharper images.
     tiles.querySelectorAll("#treasures .home-preview-train-crop img").forEach((img) => {
       if (img.srcset) img.sizes = "15rem";
