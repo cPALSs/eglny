@@ -1,0 +1,255 @@
+{
+  "tiles": [
+    {
+      "id": "kids-show",
+      "tone": "light",
+      "headline": "Kids Show",
+      "lead": "Presented by",
+      "logo": {
+        "src": "/assets/kids-village/golden-1-reversed.png",
+        "alt": "Golden 1 Credit Union",
+        "href": "https://www.golden1.com/our-community/our-commitment",
+        "lightSrc": "/assets/kids-village/golden-1.png"
+      }
+    },
+    {
+      "id": "kids-show-acts",
+      "scene": "pinned",
+      "tone": "dark",
+      "headline": "Kids Show",
+      "acts": [
+        "Lion Dance Competition",
+        "Star of Spring"
+      ]
+    },
+    {
+      "id": "see-and-do",
+      "scene": "highlights",
+      "tone": "light",
+      "headline": "Things to See and Do",
+      "highlights": [
+        {
+          "title": "Carnival rides",
+          "body": "Rides and games from Fun & Game Rentals.",
+          "image": {
+            "src": "/assets/home/carnival-rides-mobile.jpg",
+            "alt": "Kids riding the Wrecking Ball carnival ride"
+          }
+        },
+        {
+          "title": "Face painting",
+          "body": "Fairy Good Face Paint and Sacramento Vietnamese Alliance Church.",
+          "image": {
+            "src": "/assets/home/kids/face-paint-mobile.jpg",
+            "alt": "Children showing off face paint by Fairy Good Face Paint"
+          }
+        },
+        {
+          "title": "ASPIRE at UC Davis",
+          "body": "Make tò he, a traditional Vietnamese moldable-dough toy, and pick up grab-and-go crafts.",
+          "image": {
+            "src": "/assets/home/kids/aspire-to-he.jpg",
+            "alt": "Colorful dough figurines of animals on bamboo sticks"
+          },
+          "href": "https://www.flickr.com/photos/fredhh/39098564871/",
+          "linkLabel": "Photo: FREDHH, CC BY-SA 2.0"
+        },
+        {
+          "title": "Henna Artistry",
+          "body": "Henna and glitter tattoos.",
+          "image": {
+            "src": "/assets/home/kids/henna.jpg",
+            "alt": "Hands with henna designs by Henna Artistry"
+          }
+        },
+        {
+          "title": "Sacramento Vietnamese Alliance Church",
+          "body": "Animal balloons and face painting.",
+          "image": {
+            "src": "/assets/home/kids/balloon-animals.jpg",
+            "alt": "Orange balloon monkey"
+          }
+        },
+        {
+          "title": "Alta California Regional Center",
+          "body": "Jenga, cornhole and bubble guns.",
+          "image": {
+            "src": "/assets/home/kids/cornhole.jpg",
+            "alt": "Two children tossing bean bags in a game of cornhole"
+          },
+          "href": "https://www.dvidshub.net/image/2795955/freedom-all",
+          "linkLabel": "Photo: U.S. Air Force, Destinee Dougherty"
+        },
+        {
+          "title": "Cherished Crafts & Creations",
+          "body": "Build your own fidget clicker.",
+          "image": {
+            "src": "/assets/home/kids/vendor-cherished-crafts-and-creations-2.jpg",
+            "alt": "Colorful fidget clickers with names spelled out on the keys"
+          }
+        },
+        {
+          "title": "Mini Labs: Kits for Kids",
+          "body": "Follow a snack through the body and color a page. Ages 5–12.",
+          "image": {
+            "src": "/assets/home/kids/mini-labs.jpg",
+            "alt": "Children gathered around a Mini Labs digestive system game board"
+          }
+        },
+        {
+          "title": "100 Seconds Tower",
+          "body": "A hang-time challenge on an 8-ft padded tower.",
+          "image": {
+            "src": "/assets/home/kids/vendor-100-seconds-tower-1.jpg",
+            "alt": "100 Seconds Tower hang-challenge booth"
+          }
+        },
+        {
+          "title": "Patelco Credit Union",
+          "body": "Add a goal to the lì xì goal tree.",
+          "image": {
+            "src": "/assets/home/kids/patelco.jpg",
+            "alt": "Kids at a Patelco Credit Union activity table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "snack-break",
+      "scene": "shrink",
+      "tone": "light",
+      "eyebrow": "Snack break",
+      "headline": "Snacks and sweet treats.",
+      "links": [
+        {
+          "label": "See the food menu",
+          "href": "/food/",
+          "style": "secondary"
+        }
+      ],
+      "image": {
+        "mobile": "/assets/home/kids/snacks-mobile.jpg",
+        "desktop": "/assets/home/kids/snacks-desktop.jpg",
+        "alt": "Festival snacks: Korean corn dogs, tanghulu, caramel apples, and flavored lemonade"
+      },
+      "strip": "food",
+      "dishes": [
+        "Keiki musubi",
+        "Spam musubi",
+        "Corn dogs, Korean",
+        "Chicken skewers",
+        "Hot corn",
+        "Churros",
+        "Turon",
+        "Turon, banana",
+        "Popcorn, prepackaged",
+        "Cotton candy, prepackaged",
+        "Tanghulu",
+        "Fruit cups",
+        "Mango sticky rice",
+        "Soft serve",
+        "Italian gelato",
+        "Italian sorbet",
+        "Rice krispie treats, giant",
+        "Macarons",
+        "Cookies, gourmet stuffed",
+        "Cookie fries with dipping sauces",
+        "Caramel apples, hand-dipped",
+        "Lemonade, fruit-infused",
+        "Lemonade, flavored",
+        "Mango drink",
+        "Sugarcane juice, fresh-pressed fruit infusions"
+      ]
+    },
+    {
+      "id": "books",
+      "scene": "highlights",
+      "tone": "light",
+      "headline": "Reading Corner",
+      "highlights": [
+        {
+          "title": "Le Storycraft",
+          "body": "Read-aloud and Lunar New Year crafts.",
+          "image": {
+            "src": "/assets/home/kids/storycraft.jpg",
+            "alt": "An author in a pink áo dài holding a Lunar New Year picture book beside a green lion head"
+          }
+        },
+        {
+          "title": "em bé books",
+          "body": "Vietnamese and bilingual children’s books.",
+          "image": {
+            "src": "/assets/home/kids/vendor-em-be-books-1.jpg",
+            "alt": "Cover of Em Bé’s First Words, a bilingual Vietnamese board book"
+          }
+        },
+        {
+          "title": "Once Upon A Time Pop Up Bookshop",
+          "body": "Lunar New Year scratch-art craft.",
+          "image": {
+            "src": "/assets/home/kids/once-upon.jpg",
+            "alt": "Once Upon A Time Pop Up Bookshop booth at the 2026 festival"
+          },
+          "video": "/assets/home/kids/once-upon.mp4"
+        }
+      ]
+    },
+    {
+      "id": "treasures",
+      "scene": "shrink",
+      "tone": "light",
+      "eyebrow": "Take home",
+      "headline": "Pinwheels, plush and squishies.",
+      "links": [
+        {
+          "label": "Meet the vendors",
+          "href": "/vendors/",
+          "style": "secondary"
+        }
+      ],
+      "image": {
+        "mobile": "/assets/home/kids/pinwheels-mobile.jpg",
+        "desktop": "/assets/home/kids/pinwheels-desktop.jpg",
+        "alt": "Pinwheels, a crochet sunflower bouquet and keychains from festival vendors"
+      },
+      "strip": "photos",
+      "stripItems": [
+        {
+          "src": "/assets/home/kids/vendor-pinwheels-family-1.jpg",
+          "alt": "Rows of colorful pinwheels",
+          "title": "Pinwheels Family"
+        },
+        {
+          "src": "/assets/home/kids/vendor-the-velvet-cart-2.jpg",
+          "alt": "Squishy toys in acrylic cases",
+          "title": "The Velvet Cart"
+        },
+        {
+          "src": "/assets/home/kids/vendor-tengy-stuff-2.jpg",
+          "alt": "Colorful keychains on hooks",
+          "title": "Tengy stuff"
+        },
+        {
+          "src": "/assets/home/kids/vendor-pop-berry-mer-1.jpg",
+          "alt": "Pop Berry crochet goods",
+          "title": "Pop Berry"
+        },
+        {
+          "src": "/assets/home/kids/vendor-tengy-stuff-1.jpg",
+          "alt": "Colorful beaded bracelets",
+          "title": "Tengy stuff"
+        },
+        {
+          "src": "/assets/home/kids/vendor-jcmstore-1.jpg",
+          "alt": "Crochet flowers",
+          "title": "JCMStore"
+        },
+        {
+          "src": "/assets/home/kids/vendor-pop-berry-mer-2.jpg",
+          "alt": "Pop Berry crochet goods",
+          "title": "Pop Berry"
+        }
+      ]
+    }
+  ]
+}

@@ -530,6 +530,142 @@
     "thumb": 512,
     "view": 1080
   },
+  "assets/home/kids/alta.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/aspire-to-he.jpg": {
+    "thumb": 427,
+    "view": 683
+  },
+  "assets/home/kids/balloon-animals.jpg": {
+    "thumb": 512,
+    "view": 1280
+  },
+  "assets/home/kids/cornhole.jpg": {
+    "thumb": 512,
+    "view": 1068
+  },
+  "assets/home/kids/face-paint-boy.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/face-paint-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/kids/face-paint-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/kids/henna.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-alliance.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-arabesque.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-aspire.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-bookshop.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-hope.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-minilabs.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-rowi.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/lion-storycraft.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/mini-labs.jpg": {
+    "thumb": 570,
+    "view": 1068
+  },
+  "assets/home/kids/once-upon.jpg": {
+    "thumb": 512,
+    "view": 720
+  },
+  "assets/home/kids/patelco.jpg": {
+    "thumb": 512,
+    "view": 900
+  },
+  "assets/home/kids/pinwheels-desktop.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/kids/pinwheels-mobile.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
+  "assets/home/kids/snacks-desktop.jpg": {
+    "thumb": 640,
+    "view": 1024
+  },
+  "assets/home/kids/snacks-mobile.jpg": {
+    "thumb": 512,
+    "view": 819
+  },
+  "assets/home/kids/storycraft.jpg": {
+    "thumb": 512,
+    "view": 737
+  },
+  "assets/home/kids/vendor-100-seconds-tower-1.jpg": {
+    "thumb": 640,
+    "view": 1600
+  },
+  "assets/home/kids/vendor-cherished-crafts-and-creations-2.jpg": {
+    "thumb": 512,
+    "view": 563
+  },
+  "assets/home/kids/vendor-em-be-books-1.jpg": {
+    "thumb": 640,
+    "view": 1080
+  },
+  "assets/home/kids/vendor-jcmstore-1.jpg": {
+    "thumb": 463,
+    "view": 786
+  },
+  "assets/home/kids/vendor-pinwheels-family-1.jpg": {
+    "thumb": 480,
+    "view": 900
+  },
+  "assets/home/kids/vendor-pop-berry-mer-1.jpg": {
+    "thumb": 480,
+    "view": 900
+  },
+  "assets/home/kids/vendor-pop-berry-mer-2.jpg": {
+    "thumb": 640,
+    "view": 1200
+  },
+  "assets/home/kids/vendor-tengy-stuff-1.jpg": {
+    "thumb": 612,
+    "view": 918
+  },
+  "assets/home/kids/vendor-tengy-stuff-2.jpg": {
+    "thumb": 504,
+    "view": 1138
+  },
+  "assets/home/kids/vendor-the-velvet-cart-2.jpg": {
+    "thumb": 480,
+    "view": 1080
+  },
   "assets/home/lineup-desktop.jpg": {
     "thumb": 640,
     "view": 1600

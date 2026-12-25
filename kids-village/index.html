@@ -14,13 +14,13 @@
     document.documentElement.classList.add("js");
     setTimeout(function () { document.documentElement.classList.add("is-hydrated"); }, 3000);
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="preload" href="/assets/fonts/Metropolis-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/Metropolis-Bold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <meta name="description" content="Kids Village at Elk Grove Lunar New Year Tết — details soon." />
+  <meta name="description" content="Kids Village at Elk Grove Lunar New Year Tết, Feb 13–14, 2027: the Kids Show, carnival, activities, books and toys." />
   <link rel="canonical" href="https://eglny.com/kids-village/" />
   <title>Kids Village — Elk Grove Lunar New Year Tết</title>
   <script src="../clean-urls.js"></script>
@@ -37,53 +37,37 @@
   <link rel="stylesheet" href="../site.css" />
   <link rel="stylesheet" href="./feed.css" />
   <meta property="og:title" content="Kids Village — Elk Grove Lunar New Year Tết" />
-  <meta property="og:description" content="Kids Village — details soon." />
+  <meta property="og:description" content="Kids Village at Elk Grove Lunar New Year Tết, Feb 13–14, 2027: the Kids Show, carnival, activities, books and toys." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://eglny.com/kids-village/" />
+  <meta property="og:image" content="https://eglny.com/assets/og-default.jpg?v=1797986266" />
+  <meta name="twitter:image" content="https://eglny.com/assets/og-default.jpg?v=1797986266" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kids Village — Elk Grove Lunar New Year Tết" />
-  <meta name="twitter:description" content="Kids Village — details soon." />
+  <meta name="twitter:description" content="Kids Village at Elk Grove Lunar New Year Tết, Feb 13–14, 2027: the Kids Show, carnival, activities, books and toys." />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
   <script src="../analytics.js" defer></script>
 </head>
 <body>
   <div id="site-nav"></div>
-  <main class="page-wrap page-wrap--kids-village" id="main">
-    <section class="hero">
-      <h1>Kids Village <span class="kv-soon">Details soon!</span></h1>
-    </section>
+  <main class="page-wrap page-wrap--festival-home page-wrap--kids-village" id="main">
+    <section class="kv-hero">
+      <h1 class="kv-title"><span>Kids</span> <span>Village</span></h1>
 
-    <section class="kv-feed" aria-label="Feed the lion">
-      <div class="kv-stage">
-        <button type="button" class="kv-chevron kv-prev" id="kvPrev" aria-label="Previous lion">‹</button>
-        <div class="kv-viewport" id="kvViewport">
-          <div class="kv-track" id="kvTrack"></div>
-        </div>
-        <button type="button" class="kv-chevron kv-next" id="kvNext" aria-label="Next lion">›</button>
-      </div>
-      <div class="kv-dots" id="kvDots" role="tablist" aria-label="Lions"></div>
-      <div class="kv-treats" id="kvTreats">
-        <div class="kv-treats-row">
-          <button type="button" class="kv-treat" data-treat="envelope" aria-label="Red envelope. Drag to the lion or tap to feed.">
-            <span class="kv-treat-art" data-art="envelope"></span>
-            <span class="kv-treat-label">Red envelope</span>
-          </button>
-          <button type="button" class="kv-treat" data-treat="cabbage" aria-label="Lettuce. Drag to the lion or tap to feed.">
-            <span class="kv-treat-art" data-art="cabbage"></span>
-            <span class="kv-treat-label">Lettuce</span>
-          </button>
-        </div>
-        <p class="kv-hint" id="kvHint">Drag a treat into the lion’s mouth</p>
+      <div class="kv-parade" id="kvParade">
+        <img class="kv-parade-goat" src="/assets/kids-village/chibi-goat.svg" width="490" height="592" alt="A cartoon goat holding a red lion head, leading a parade of animals" />
       </div>
     </section>
 
-    <div class="kv-fly-layer" id="kvFlyLayer" aria-hidden="true"></div>
-    <div class="kv-pop" id="kvPop" hidden aria-hidden="true">Yum!</div>
+    <div class="home-below" id="kvTiles"></div>
+
   </main>
   <div id="site-footer"></div>
   <script src="/vendor/lsds/lsds.iife.js"></script>
   <script src="/assets/img.js"></script>
   <script src="../site.js"></script>
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./parade.js"></script>
 </body>
 </html>

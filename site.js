@@ -2321,7 +2321,7 @@
                 full: Boolean(item.image?.full || item.photoFull),
               }
             : null,
-          lightbox: src ? { group, caption: item.title } : null,
+          lightbox: src ? { group, caption: item.title, video: item.video } : null,
           eyebrow: item.eyebrow,
           title: item.title,
           body: item.body,
@@ -2880,6 +2880,15 @@
       });
     }
     if (tile.strip === "food") body += renderHomeFoodStrip(ctx.foodMenu);
+    if (tile.strip === "photos") {
+      const train = renderHomePreviewTrain({
+        id: `home-${tile.id}-train`,
+        label: tile.eyebrow || "Photos",
+        items: tile.stripItems ?? [],
+        group: `home-${tile.id}-train`,
+      });
+      if (train) body += `<div class="home-preview-trains">${train}</div>`;
+    }
     if (tile.cards === "vendors") {
       body += renderHomeHighlights({
         id: `home-${tile.id}-cards`,

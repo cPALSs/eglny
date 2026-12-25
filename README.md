@@ -29,7 +29,7 @@ Unified LNY hub — logotype home, **About** (story + media + blog), **Productio
 | `/rfp/childrens-theater/` | Children’s Theater detail — deep-linked from Team open seat (Village / Maker Spot pages unlisted) |
 | `/food/` | **Food menu** — meals / drinks / snacks listing (under **Visit**); `/food-menu/` redirects here |
 | `/vendors-list/` | **Vendors** — Round 1 craft merchants and nonprofit tables (under **Visit**); `/vendors-directory/` redirects here |
-| `/kids-village/` | **Kids Village** — coming-soon placeholder + feed-the-lion play (under **Visit**) |
+| `/kids-village/` | **Kids Village** — family guide to kids activities (under **Visit**) |
 | `/attractions/food/` | Legacy attraction page (prefer `/food/`) |
 | `/resources/` | Resources hub |
 | `/resources/season/` | **Lunar New Year Season** calendar — under **Resources** |

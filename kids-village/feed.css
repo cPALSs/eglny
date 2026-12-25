@@ -1,436 +1,288 @@
-/* Kids Village — feed-the-lion play area (no voting). */
+/* Kids Village — title and pet parade. */
 
-/* Soften iOS Safari / mobile browser chrome fighting a toddler on this page. */
-html {
-  overscroll-behavior: none;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  overscroll-behavior: none;
-  /* Kills double-tap zoom; pinch still blocked in the play card via touch-action + JS. */
-  touch-action: manipulation;
-}
-
-body.kv-scroll-lock {
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-}
-
-.page-wrap--kids-village {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.page-wrap--kids-village > .hero {
-  margin-bottom: 0;
-  padding-bottom: 0.15rem;
-}
-
-.page-wrap--kids-village > .hero h1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.45em;
-  row-gap: 0.15em;
-}
-
-.kv-soon {
-  margin: 0;
-  font-family: inherit;
-  font-size: calc(1.15rem * var(--font-display-scale));
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--gold, #ffd100);
-}
-
-.kv-feed {
-  --kv-ink: #fff8f0;
-  --kv-ink-muted: #e8c9b0;
-  --kv-gold: #ffd100;
-  --kv-red-deep: #8b0a1e;
-  --kv-panel: rgba(255, 248, 240, 0.08);
-
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
-  min-height: min(62vh, 560px);
-  padding: 1.35rem 0.75rem 2.25rem;
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -10%, #6b1c28, transparent 55%),
-    radial-gradient(ellipse 80% 50% at 80% 100%, rgba(61, 139, 79, 0.18), transparent 50%),
-    linear-gradient(180deg, #3b1018 0%, #1a0a0c 55%, #0d0506 100%);
-  color: var(--kv-ink);
-  /* Visible so the hungry/chomp scale isn’t clipped; radius still rounds the fill. */
-  overflow: visible;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.kv-feed *,
-.kv-fly-layer,
-.kv-flyer,
-.kv-pop {
-  -webkit-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none;
-  -webkit-user-drag: none;
-  touch-action: none;
-}
-
-html[data-theme="light"] .kv-feed,
-html[data-theme="auto"] .kv-feed {
-  /* Keep the play stage warm and dark so the lion art reads on either site theme. */
-  color-scheme: dark;
-}
-
-.kv-stage {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  padding: 0.35rem 0;
-  min-width: 0;
-}
-
-.kv-viewport {
-  position: relative;
-  flex: 1 1 auto;
-  width: 100%;
-  min-height: 260px;
-  /* Needed for the carousel; vertical room for hungry scale lives on .kv-slide. */
-  overflow: hidden;
-  cursor: grab;
-  /* JS owns swipe; pan-y let pinch/spread fight the track and flicker lions. */
-  touch-action: none;
-}
-
-.kv-viewport.is-dragging {
-  cursor: grabbing;
-}
-
-.kv-track {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.kv-track.is-instant {
-  transition: none;
-}
-
-.kv-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Top/bottom padding keeps hungry scale + bob inside overflow:hidden. */
-  padding: 2rem 2.4rem 1.15rem;
-  box-sizing: border-box;
-}
-
-.kv-lion-wrap {
-  position: relative;
-  width: min(100%, 340px);
-  aspect-ratio: 1;
-  overflow: visible;
-}
-
-.kv-chevron {
-  position: absolute;
-  top: calc(50% - 0.4rem);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateY(-50%);
-  width: 2.4rem;
-  height: 2.4rem;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.4);
-  color: var(--kv-ink);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1;
-  /* Glyph baseline sits low in the em box — lift for optical center. */
-  padding-bottom: 0.18em;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-
-.kv-prev {
-  left: 0.15rem;
-}
-
-.kv-next {
-  right: 0.15rem;
-}
-
-.kv-chevron:active {
-  transform: translateY(-50%) scale(0.92);
-}
-
-.kv-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.15rem 0 0.1rem;
-}
-
-.kv-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: rgba(255, 248, 240, 0.28);
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.kv-dot.is-active {
-  background: var(--kv-gold);
-  transform: scale(1.25);
-}
-
-.kv-lion-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 4% 2% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 55%, rgba(255, 200, 90, 0.42), rgba(255, 140, 60, 0.12) 50%, transparent 70%);
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.kv-lion-wrap img {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
-  transform-origin: 50% 90%;
-  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.kv-lion-wrap.is-hungry img {
-  transform: scale(1.08) translateY(-6px);
-}
-
-.kv-lion-wrap.is-hungry::before {
-  transform: scale(1.12);
-}
-
-.kv-lion-wrap.is-chomp {
-  animation: kv-chomp 0.5s ease;
-}
-
-.kv-lion-wrap.is-idle {
-  animation: kv-idle-bob 2.4s ease-in-out infinite;
-}
-
-@keyframes kv-idle-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(1deg);
-  }
-}
-
-@keyframes kv-chomp {
-  0% {
-    transform: scale(1) rotate(0);
-  }
-  30% {
-    transform: scale(1.08) rotate(-4deg);
-  }
-  55% {
-    transform: scale(0.94) rotate(3deg);
-  }
-  100% {
-    transform: scale(1) rotate(0);
-  }
-}
-
-.kv-treats {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.kv-treats-row {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: clamp(1.25rem, 6vw, 3rem);
-}
-
-.kv-treat {
-  appearance: none;
-  border: none;
-  background: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  color: var(--kv-ink);
-  font-family: var(--font);
-  cursor: grab;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.kv-treat-art {
-  display: block;
-  width: min(28vw, 124px);
-  height: min(28vw, 124px);
-  animation: kv-treat-float 2.6s ease-in-out infinite;
-}
-
-.kv-treat[data-treat="cabbage"] .kv-treat-art {
-  animation-delay: -1.3s;
-}
-
-.kv-treat-art img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.45));
-}
-
-.kv-treat-label {
-  padding: 0.18rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--kv-gold);
-}
-
-.kv-treat.is-lifted .kv-treat-art {
-  opacity: 0.25;
-  animation-play-state: paused;
-}
-
-.kv-hint {
-  margin: 0;
-  min-height: 1.1rem;
+/* Full-bleed stage: title and parade. */
+.kv-hero {
   text-align: center;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--kv-ink-muted);
 }
 
-@keyframes kv-treat-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-4deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(4deg);
-  }
+.kv-title {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(13vw, 13svh), 8.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #fff3e0;
+  text-shadow: 0 3px 18px rgba(90, 10, 14, 0.55);
+  background: url("/assets/home/amber-lua-wash.jpg") top / cover;
 }
 
-.kv-fly-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  overflow: visible;
+/* Hero parade: cube pets snake up into the distance behind the chibi goat. */
+.kv-hero {
+  position: relative;
 }
 
-.kv-flyer {
-  position: fixed;
-  left: 0;
+/* The title floats over the stage, so the line can come in from the very top. */
+.kv-hero .kv-title {
+  position: absolute;
+  z-index: 2;
   top: 0;
-  width: min(28vw, 124px);
-  height: min(28vw, 124px);
+  right: 0;
+  left: 0;
+  background: none;
   pointer-events: none;
-  will-change: translate, scale, opacity;
 }
 
-.kv-flyer img {
+.kv-parade {
+  position: relative;
+  /* Sized to the stage, anchored right and bottom: the pink, orange and mint. */
+  background: url("/assets/home/amber-lua-wash.jpg") right bottom / cover;
+  height: clamp(470px, 82svh, 900px);
+  overflow: hidden;
+}
+
+.kv-parade canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
-.kv-pop {
-  position: fixed;
-  z-index: 41;
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 10vw, 3rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffd100;
-  -webkit-text-fill-color: #ffd100;
-  /* Comic Bam!/Zap! outline: opaque ink ring under the gold fill. */
-  -webkit-text-stroke: 6px #140308;
-  paint-order: stroke fill;
-  text-shadow:
-    4px 0 0 #140308,
-    -4px 0 0 #140308,
-    0 4px 0 #140308,
-    0 -4px 0 #140308,
-    3px 3px 0 #140308,
-    -3px 3px 0 #140308,
-    3px -3px 0 #140308,
-    -3px -3px 0 #140308,
-    0 6px 0 #8b0a1e;
+.kv-parade-goat {
+  position: absolute;
+  z-index: 1;
+  left: 1%;
+  bottom: 2%;
+  width: auto;
+  height: min(51.6%, 79.2vw);
+  filter: drop-shadow(0 10px 14px rgba(60, 5, 8, 0.4));
   pointer-events: none;
-  opacity: 0;
 }
 
-.kv-pop.is-pop {
-  animation: kv-score-fly 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+/* Wide screens: one big line, with a gap the parade threads through. */
+@media (orientation: landscape) {
+  .kv-hero .kv-title {
+    padding: 9svh 0 0;
+    font-size: min(10.8vw, 24svh, 13rem);
+    white-space: nowrap;
+  }
+
+  .kv-title span {
+    display: inline-block;
+  }
+
+  .kv-title span + span {
+    margin-left: 0.45em;
+  }
 }
 
-@keyframes kv-score-fly {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 0) rotate(-12deg) scale(0.4);
+/* Tall screens: two big left-aligned lines, with room beside KIDS. */
+@media (orientation: portrait) {
+  .kv-hero .kv-title {
+    padding: 8svh 0 0 1rem;
+    font-size: min(20vw, 11svh);
+    line-height: 0.88;
+    text-align: left;
   }
-  22% {
-    opacity: 1;
-    transform: translate(-50%, -18px) rotate(-8deg) scale(1.28);
+
+  .kv-title span {
+    display: block;
+    width: fit-content;
   }
-  55% {
-    opacity: 1;
-    transform: translate(-50%, -36px) rotate(-4deg) scale(1.05);
+}
+
+/* The scene paints the words; the heading stays for screen readers. */
+.kv-title.is-in-scene span {
+  color: transparent;
+  text-shadow: none;
+}
+
+/* Wide screens: the goat steps in from the edge and closer to the camera. */
+@media (orientation: landscape) {
+  .kv-parade-goat {
+    left: 9%;
+    height: 55%;
   }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -64px) rotate(2deg) scale(0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kv-parade-goat {
+    animation: kv-goat-march 0.9s ease-in-out infinite alternate;
   }
+}
+
+@keyframes kv-goat-march {
+  to {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+/* Kids Show presenter logo, knocked out to sit straight on the plain background. */
+.kv-presenter {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+.kv-presenter img {
+  display: block;
+  width: min(17rem, 66vw);
+  height: auto;
+}
+
+/* The section header already says Kids Show, so the slides don't repeat it. */
+#kids-show-acts .home-pinned-kicker {
+  display: none;
+}
+
+/* Plain backgrounds: the top nav colour on dark, the surface colour on light. */
+:root {
+  --kv-nav-bg: #2a0e0a;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] body {
+  background: var(--kv-nav-bg);
+}
+
+:root[data-theme="dark"] .home-below > .home-tile {
+  --home-tile-bg: var(--kv-nav-bg);
+}
+
+:root[data-theme="dark"] .kv-presenter .kv-on-dark {
+  display: block;
+}
+
+:root[data-theme="dark"] .kv-presenter .kv-on-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"],
+  :root[data-theme="auto"] body {
+    background: var(--kv-nav-bg);
+  }
+
+  :root[data-theme="auto"] .home-below > .home-tile {
+    --home-tile-bg: var(--kv-nav-bg);
+  }
+
+  :root[data-theme="auto"] .kv-presenter .kv-on-dark {
+    display: block;
+  }
+
+  :root[data-theme="auto"] .kv-presenter .kv-on-light {
+    display: none;
+  }
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] body {
+  background: var(--surface);
+}
+
+:root[data-theme="light"] .home-below > .home-tile {
+  --home-tile-bg: var(--surface);
+}
+
+:root[data-theme="light"] .kv-presenter .kv-on-light {
+  display: block;
+}
+
+:root[data-theme="light"] .kv-presenter .kv-on-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"],
+  :root[data-theme="auto"] body {
+    background: var(--surface);
+  }
+
+  :root[data-theme="auto"] .home-below > .home-tile {
+    --home-tile-bg: var(--surface);
+  }
+
+  :root[data-theme="auto"] .kv-presenter .kv-on-light {
+    display: block;
+  }
+
+  :root[data-theme="auto"] .kv-presenter .kv-on-dark {
+    display: none;
+  }
+}
+
+/* Photo credits: small, quiet, pinned to the bottom of the caption area. */
+#see-and-do .home-highlight-body,
+#books .home-highlight-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#see-and-do .home-highlight-link,
+#books .home-highlight-link {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Take home: the strip is cards, not circles. */
+#treasures .home-preview-train-track {
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 1.5rem;
+}
+
+#treasures .home-preview-train-item {
+  width: min(58vw, 15rem);
+}
+
+#treasures .home-preview-train-card {
+  height: 100%;
+  align-content: start;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent), var(--ls-shadow-md);
+}
+
+#treasures .home-preview-train-crop {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#treasures .home-preview-train-title {
+  justify-self: start;
+  padding: 0.85rem 1rem 1rem;
+  font-size: 1rem;
+  text-align: left;
+}
+
+#treasures .home-preview-train-caption[aria-hidden="true"] {
+  display: none;
+}
+
+/* Rules between sections, with room above each for the cube pets to walk.
+   The Kids Show heading and its slideshow stay joined. */
+#kvTiles > .home-tile {
+  position: relative;
+}
+
+#kvTiles > #see-and-do,
+#kvTiles > #snack-break,
+#kvTiles > #books,
+#kvTiles > #treasures {
+  border-top: 1px solid var(--border);
+}
+
+/* A clear strip under the full-bleed slideshow, so pets don't walk over its button. */
+#kvTiles > #kids-show-acts {
+  padding-bottom: 3.5rem;
 }

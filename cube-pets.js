@@ -382,6 +382,8 @@ export async function buildCubePet(name, pose = null) {
     eat: mixer.clipAction(clip(gltf, "eat")),
     dance: mixer.clipAction(clip(gltf, "dance")),
     positive: mixer.clipAction(clip(gltf, "positive")),
+    wave: mixer.clipAction(clip(gltf, "wave")),
+    tilt: mixer.clipAction(clip(gltf, "head-tilt")),
   };
   Object.values(actions).forEach((action) => {
     action.enabled = true;
@@ -891,8 +893,8 @@ function stepStage(stage, dt, reduceMotion) {
   }
 }
 
-export async function initHomeRulePets() {
-  const sections = [...document.querySelectorAll(".home-below > .content-section")];
+export async function initHomeRulePets(selector = ".home-below > .content-section") {
+  const sections = [...document.querySelectorAll(selector)];
   const footer = document.querySelector(".page-wrap--festival-home ~ #site-footer .ls-footer, #site-footer .ls-footer");
   const hosts = sections.filter((section) => getComputedStyle(section).borderTopWidth !== "0px");
   if (footer && getComputedStyle(footer).borderTopWidth !== "0px") hosts.push(footer);
