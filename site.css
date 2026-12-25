@@ -4361,7 +4361,7 @@ button.home-highlight-media:focus-visible {
   transform-origin: left;
 }
 
-/* Slideshow dots, as on the sponsor photos, laid over the foot of a pinned scene. */
+/* Slideshow dots are the LSDS carousel dots; these rules only place them on a pinned scene. */
 .home-pinned-dots {
   display: none;
 }
@@ -4746,16 +4746,9 @@ a.home-sponsor-badge:focus-visible {
       bottom: calc(0.4rem + max(0px, 100lvh - 100dvh));
       translate: -50% 0;
       z-index: 20;
-      padding: 0.4rem 0.75rem;
+      /* Light dots on a dark pill, so they read over any photo. */
+      --ls-foreground: #fff3e0;
       background: rgb(0 0 0 / 0.35);
-    }
-
-    .home-pinned-dots .home-highlights-dot {
-      background: rgb(255 243 224 / 0.55);
-    }
-
-    .home-pinned-dots .home-highlights-dot[aria-current="true"] {
-      background: #fff3e0;
     }
 
     /* Lift the slide buttons clear of the dots. */

@@ -2815,7 +2815,7 @@
             <div class="home-pinned-stage">
               <div class="home-pinned-track">${items}
               </div>${slides.length > 1 ? `
-              <div class="home-highlights-dots home-pinned-dots">${slides.map((act, i) => `<button type="button" class="home-highlights-dot" aria-label="${escapeHtml(`Show ${act.name}`)}" aria-current="${i === 0 ? "true" : "false"}"></button>`).join("")}</div>` : ""}
+              <div class="ls-carousel-dots home-pinned-dots">${slides.map((act, i) => `<button type="button" class="ls-carousel-dot" aria-label="${escapeHtml(`Show ${act.name}`)}" aria-current="${i === 0 ? "true" : "false"}"></button>`).join("")}</div>` : ""}
             </div>
           </div>`;
   }
@@ -3050,7 +3050,7 @@
   /** Dots for the pinned slideshows: mark the slide on screen, and jump to one on tap. */
   function initHomePinnedDots(root = document) {
     root.querySelectorAll(".home-pinned").forEach((section) => {
-      const dots = [...section.querySelectorAll(".home-pinned-dots .home-highlights-dot")];
+      const dots = [...section.querySelectorAll(".home-pinned-dots .ls-carousel-dot")];
       const slides = [...section.querySelectorAll(".home-pinned-slide")];
       const stage = section.querySelector(".home-pinned-stage");
       if (!dots.length || !stage || section.dataset.dotsBound === "1") return;
