@@ -790,7 +790,7 @@
       String(s)
         .replace(/Elk Grove, CA/g, "Elk\u00A0Grove,\u00A0CA")
         .replace(/Elk Grove/g, "Elk\u00A0Grove");
-    const visit = renderHomeTileLinks(site.homeVisit?.links);
+    const visit = renderHomeTileLinks(site.homeVisit?.links, undefined, 3);
     const hosts = renderFestivalHosts(site);
 
     return `
@@ -2284,10 +2284,10 @@
         </picture>`;
   }
 
-  function renderHomeTileLinks(links, revealIndex) {
+  function renderHomeTileLinks(links, revealIndex, max = 2) {
     const buttons = (links ?? [])
       .filter((link) => link?.label && link?.href)
-      .slice(0, 2)
+      .slice(0, max)
       .map((link) => {
         const style = HOME_BUTTON_STYLES.has(link.style) ? link.style : "secondary";
         const external = /^https?:/i.test(link.href) ? ' target="_blank" rel="noopener"' : "";
