@@ -51,7 +51,7 @@ Each homepage tile in `data/site.json` → `homeTiles` points at a mobile and a 
 
 | File | Size | Tile |
 |------|------|------|
-| `teng-fei-mobile.jpg` / `teng-fei-desktop.jpg` | 1440×1800 | Culture (pinned scene) |
+| `teng-fei-desktop.jpg` (mobile and desktop) | 1440×960 | Culture (pinned scene) |
 | `star-of-spring-mobile.jpg` / `star-of-spring-desktop.jpg` | 1440×1800 / 1920×1080 | Culture Star of Spring slide |
 | `right-facing-lion.webp` / `right-facing-lion-green.webp` | 1087×1048 | Culture competition slide; mirrored pair on `amber-lua-wash.jpg`. Cut from `Lions.svg` so the ears stay whole. The green copy keeps the original eye and recolors the red body. |
 | `amber-lua-wash.jpg` | 1398×1080 | Amber Lua fill behind the competition lions, karaoke slide, and Kids Village lion, rotated 90° |

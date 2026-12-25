@@ -730,10 +730,6 @@
     "thumb": 640,
     "view": 1440
   },
-  "assets/home/teng-fei-mobile.jpg": {
-    "thumb": 512,
-    "view": 1280
-  },
   "assets/hosts/cpalss.png": {
     "display": 240
   },

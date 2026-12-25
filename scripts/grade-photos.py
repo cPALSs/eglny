@@ -18,6 +18,8 @@ that copy, so running it twice does not stack the grade. Replacing a photo
 with a new file is detected, and the new file becomes the original.
 After --apply or --restore, run scripts/build-image-derivatives.py.
 
+The wide Teng Fei photo also gets its sky halos smoothed before grading.
+
 Left alone: flyers, logos, illustrations, textures, vendor directory photos
 (their product colors should stay true) and video.
 
@@ -33,6 +35,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +48,8 @@ SRGB = Path("/System/Library/ColorSync/Profiles/sRGB Profile.icc")
 FOLDERS = ("assets/home", "assets/home/kids", "assets/home/festival-photos")
 SKIP_PREFIXES = ("activities-", "amber-lua-wash", "kids-village-", "lion-", "aspire-to-he")
 DERIVED = ("-thumb", "-view", "-display")
+# Photos whose JPEG halos show in the sky once the grade mutes the blue.
+SKY_CLEANUP = ("teng-fei-desktop",)
 
 # Shared targets (0-1) and how far each photo moves toward them.
 TARGET_LUMA = 0.47
@@ -142,6 +147,39 @@ def measure(path: Path) -> tuple[float, float, float, float]:
     return r, g, b, sat
 
 
+def clean_sky(src: Path, dest: Path) -> None:
+    """Smooth JPEG halos in blue sky next to large solid shapes.
+
+    The blur averages sky pixels only, so foreground color never bleeds in.
+    Detail darker than the sky (branches, wires) is left as it was.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        sky, num, den, smooth, keep, near, mask = (
+            f"{tmp}/{name}.png"
+            for name in ("sky", "num", "den", "smooth", "keep", "near", "mask")
+        )
+
+        def run(*args: object) -> None:
+            subprocess.run(["magick", *map(str, args)], check=True)
+
+        run(src, "-auto-orient", "-fx", "(b-r>0.12 && b>0.3) ? 1 : 0",
+            "-colorspace", "gray", "-depth", "16", sky)
+        run(src, "-auto-orient", sky, "-compose", "multiply", "-composite",
+            "-blur", "0x5", "-depth", "16", f"PNG48:{num}")
+        run(sky, "-blur", "0x5", f"PNG48:{den}")
+        run(num, den, "-fx", "u/max(v,0.001)", f"PNG48:{smooth}")
+        run(smooth, "(", src, "-auto-orient", ")", "-compose", "minus_src", "-composite",
+            "-colorspace", "gray", "-threshold", "6%", "-morphology", "dilate", "disk:1",
+            "-negate", "-depth", "16", keep)
+        # Opening drops thin shapes before widening the band around solid ones.
+        run(sky, "-negate", "-morphology", "open", "disk:5",
+            "-morphology", "dilate", "disk:18", "-blur", "0x4", "-depth", "16", near)
+        run(sky, "-blur", "0x0.6", keep, "-compose", "multiply", "-composite",
+            near, "-composite", f"PNG48:{mask}")
+        run(src, "-auto-orient", smooth, mask, "-compose", "over", "-composite",
+            "-depth", "8", dest)
+
+
 def grade(src: Path, dest: Path, strength: float, look: str) -> None:
     r, g, b, sat = measure(src)
     luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -155,7 +193,12 @@ def grade(src: Path, dest: Path, strength: float, look: str) -> None:
 
     saturation = clamp(100 + (TARGET_SAT - sat) * 100 * SAT_PULL * strength, 92, 116)
 
-    cmd = ["magick", str(src), "-auto-orient"]
+    cleaned = None
+    if dest.name.startswith(SKY_CLEANUP):
+        cleaned = tempfile.NamedTemporaryFile(suffix=".png")
+        clean_sky(src, Path(cleaned.name))
+
+    cmd = ["magick", cleaned.name if cleaned else str(src), "-auto-orient"]
     if SRGB.exists():
         cmd += ["-profile", str(SRGB)]
     cmd += [
