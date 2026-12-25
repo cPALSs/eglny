@@ -111,7 +111,10 @@
             "mobile": "/assets/home/carnival-rides-mobile.jpg",
             "desktop": "/assets/home/carnival-rides-desktop.jpg",
             "alt": "Kids riding the Wrecking Ball carnival ride"
-          }
+          },
+          "href": "/kids-village/",
+          "linkLabel": "Check out the village",
+          "button": true
         },
         {
           "name": "Karaoke",

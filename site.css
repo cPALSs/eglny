@@ -4756,6 +4756,19 @@ a.home-sponsor-badge:focus-visible {
       background: rgb(0 0 0 / 0.35);
     }
 
+    /* Phones: the riders sit at the foot of this photo, so raise it and fade its edge under the button. */
+    @media (max-width: 719px) {
+      .home-pinned-slide .home-pinned-media img[src*="carnival-rides"] {
+        translate: 0 -12%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+        mask-image: linear-gradient(to bottom, #000 86%, transparent);
+      }
+
+      .home-pinned-slide .home-pinned-media:has(img[src*="carnival-rides"]) {
+        background: #120403;
+      }
+    }
+
     /* Lift the slide buttons clear of the dots. */
     .home-pinned-stage:has(.home-pinned-dots) .home-pinned-cta {
       bottom: calc(2.4rem + max(0px, 100lvh - 100dvh));
