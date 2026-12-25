@@ -2814,7 +2814,8 @@
           <div class="home-pinned" style="--pinned-steps:${slides.length}">
             <div class="home-pinned-stage">
               <div class="home-pinned-track">${items}
-              </div>
+              </div>${slides.length > 1 ? `
+              <div class="home-highlights-progress home-pinned-progress" aria-hidden="true"><span></span></div>` : ""}
             </div>
           </div>`;
   }

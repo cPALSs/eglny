@@ -4361,6 +4361,11 @@ button.home-highlight-media:focus-visible {
   transform-origin: left;
 }
 
+/* Slideshow progress: the sponsor-photo bar, laid over the foot of a pinned scene. */
+.home-pinned-progress {
+  display: none;
+}
+
 /* Get involved: 2-up half tiles */
 .home-tile-group,
 .home-sponsors-2027 {
@@ -4734,6 +4739,30 @@ a.home-sponsor-badge:focus-visible {
       height: 100%;
     }
 
+    .home-pinned-progress {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: calc(0.55rem + max(0px, 100lvh - 100dvh));
+      translate: -50% 0;
+      z-index: 20;
+      background: rgb(255 243 224 / 0.35);
+      box-shadow: 0 0 6px rgb(0 0 0 / 0.45);
+      pointer-events: none;
+    }
+
+    /* Lift the slide buttons clear of the bar. */
+    .home-pinned-stage:has(.home-pinned-progress) .home-pinned-cta {
+      bottom: calc(1.75rem + max(0px, 100lvh - 100dvh));
+    }
+
+    .home-pinned-progress span {
+      background: #fff3e0;
+      animation: home-pinned-progress linear both;
+      animation-timeline: --home-pinned;
+      animation-range: contain 0% contain 100%;
+    }
+
     .home-pinned-slide {
       position: absolute;
       inset: 0;
@@ -4806,6 +4835,11 @@ a.home-sponsor-badge:focus-visible {
   to {
     transform: scale(1.16);
   }
+}
+
+@keyframes home-pinned-progress {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(1); }
 }
 
 @keyframes home-pinned-zoom {
