@@ -35,8 +35,9 @@ async function init() {
     initHomeHighlights(tiles);
     initHomeReveal(tiles);
     initHomeFaceFit?.(tiles);
-    // Cube pets walk the rules between sections and above the footer, as on the homepage.
-    initHomeRulePets("#kvTiles > .home-tile").catch((err) => console.warn("Cube pets could not start", err));
+    // Cube pets walk the rules between sections and above the footer, as on the homepage,
+    // except the rule right under the Kids Show slideshow.
+    initHomeRulePets("#kvTiles > .home-tile:not(#see-and-do)").catch((err) => console.warn("Cube pets could not start", err));
   } catch (err) {
     console.warn(err);
     document.title = "Kids Village — Elk Grove Lunar New Year Tết";
