@@ -230,31 +230,6 @@
   }
 }
 
-/* Pageant categories and Sign up share one row on phones too, each box as wide as its text. */
-#kids-show-acts .home-pinned-cta:has(.home-pinned-brackets) {
-  flex-flow: row wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.5rem;
-}
-
-#kids-show-acts .home-pinned-brackets {
-  width: auto;
-  gap: 0.5rem;
-  padding: 0;
-}
-
-#kids-show-acts .home-pinned-bracket {
-  flex: none;
-  padding: 0.15rem 0.6rem;
-  background: rgba(26, 8, 6, 0.52);
-}
-
-#kids-show-acts .home-pinned-cta .ls-btn {
-  white-space: nowrap;
-}
-
 /* The section header already says Kids Show, so the slides don't repeat it. */
 #kids-show-acts .home-pinned-kicker {
   display: none;

@@ -3829,6 +3829,33 @@ a.co-chair-name {
   --ls-btn-hover-border: #ffffff;
 }
 
+/* Pageant categories and Sign up share one row on phones too, each box as wide as its text. */
+@media (max-width: 719px) {
+  .home-pinned-cta:has(.home-pinned-brackets) {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .home-pinned-cta:has(.home-pinned-brackets) .home-pinned-brackets {
+    width: auto;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .home-pinned-cta:has(.home-pinned-brackets) .home-pinned-bracket {
+    flex: none;
+    padding: 0.15rem 0.6rem;
+    background: rgba(26, 8, 6, 0.52);
+  }
+
+  .home-pinned-cta:has(.home-pinned-brackets) .ls-btn {
+    white-space: nowrap;
+  }
+}
+
 .home-pinned-kicker,
 .home-pinned-name,
 .home-pinned-name-lead,
