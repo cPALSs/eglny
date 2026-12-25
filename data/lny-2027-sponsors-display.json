@@ -24,10 +24,11 @@
       "circleLogo": "2027/circle/city-of-elk-grove.png"
     },
     {
-      "name": "Bao Productions",
+      "name": "Little Saigon Sactown",
       "tier": "Partners",
-      "url": null,
-      "logo": null
+      "url": "https://littlesaigonsac.town/",
+      "logo": "2027/little-saigon-sactown.png",
+      "circleLogo": "2027/circle/little-saigon-sactown.png"
     },
     {
       "name": "Lucky Wav",

@@ -1411,6 +1411,9 @@
   "sponsors/2027/circle/kevin-p-nguyen-team.png": {
     "display": 480
   },
+  "sponsors/2027/circle/little-saigon-sactown.png": {
+    "display": 480
+  },
   "sponsors/2027/circle/lwy-llp.png": {
     "display": 480
   },
@@ -1437,6 +1440,9 @@
   },
   "sponsors/2027/darren-suen.png": {
     "display": 365
+  },
+  "sponsors/2027/little-saigon-sactown.png": {
+    "display": 480
   },
   "sponsors/2027/lucky-wav.jpg": {
     "display": 480
