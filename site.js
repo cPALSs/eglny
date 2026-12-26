@@ -6,6 +6,27 @@
   const VALID_THEMES = new Set(["auto", "light", "dark"]);
   const STORED_THEMES = new Set(["light", "dark"]);
 
+  /* In-app browsers (Facebook, Instagram...) resize the whole page when their bars hide, so even
+     lvh and svh move and the page jumps. Hold the height measured on arrival instead. */
+  (function holdInAppScreenHeight() {
+    const ua = navigator.userAgent;
+    const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/.test(ua) || /(iPhone|iPad|iPod)(?!.*Safari\/)/.test(ua);
+    if (!inApp) return;
+    const barRoom = 90; // at least as tall as the bars that can hide
+    let width = 0;
+    let height = 0;
+    const measure = () => {
+      // Only a new width or a big change (rotation, split screen) is a different screen.
+      if (window.innerWidth === width && Math.abs(window.innerHeight - height) <= 180) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      document.documentElement.style.setProperty("--app-screen", `${height + barRoom}px`);
+      document.documentElement.style.setProperty("--app-screen-small", `${height}px`);
+    };
+    window.addEventListener("resize", measure);
+    measure();
+  })();
+
   function escapeHtml(text) {
     return String(text)
       .replace(/&/g, "&amp;")
@@ -2750,7 +2771,8 @@
         const observer = new ResizeObserver(fit);
         [box, caption, cta].forEach((el) => el && observer.observe(el));
       }
-      window.addEventListener("resize", fit);
+      // Not on every resize: a toolbar coming or going would rescale the photo mid-scroll.
+      else window.addEventListener("resize", fit);
       photo.addEventListener("load", fit);
       fit();
     });

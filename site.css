@@ -3096,7 +3096,7 @@ a.co-chair-name {
   overflow: hidden;
   width: 100%;
   height: min(calc(100vh - var(--nav-height)), calc(100vw / var(--hero-group-aspect)));
-  height: min(calc(100dvh - var(--nav-height)), calc(100vw / var(--hero-group-aspect)));
+  height: min(calc(var(--app-screen-small, 100dvh) - var(--nav-height)), calc(100vw / var(--hero-group-aspect)));
   container-type: size;
 }
 
@@ -3145,7 +3145,7 @@ a.co-chair-name {
   .festival-hero-art {
     height: auto;
     max-height: calc(100vh - var(--nav-height));
-    max-height: calc(100dvh - var(--nav-height));
+    max-height: calc(var(--app-screen-small, 100dvh) - var(--nav-height));
     aspect-ratio: 1;
   }
 
@@ -3615,11 +3615,11 @@ a.co-chair-name {
 }
 
 .home-pinned-karaoke .home-pinned-karaoke-lion {
-  height: min(52vh, 25rem);
+  height: min(var(--app-screen-small, 100vh) * 0.52, 25rem);
 }
 
 .home-pinned-karaoke .home-pinned-karaoke-mic {
-  height: min(36vh, 17rem);
+  height: min(var(--app-screen-small, 100vh) * 0.36, 17rem);
   margin-bottom: 0.4rem;
 }
 
@@ -3668,11 +3668,11 @@ a.co-chair-name {
   }
 
   .home-pinned-karaoke .home-pinned-karaoke-lion {
-    height: min(70vh, 34rem);
+    height: min(var(--app-screen-small, 100vh) * 0.7, 34rem);
   }
 
   .home-pinned-karaoke .home-pinned-karaoke-mic {
-    height: min(48vh, 23rem);
+    height: min(var(--app-screen-small, 100vh) * 0.48, 23rem);
   }
 
   .home-pinned-karaoke-note--n1 { width: 2rem; }
@@ -4099,7 +4099,7 @@ a.co-chair-name {
 
 .home-feed-treat img,
 .home-feed-flyer {
-  width: min(24vw, 13svh, 116px);
+  width: min(24vw, var(--app-screen-small, 100svh) * 0.13, 116px);
   aspect-ratio: 1;
   object-fit: contain;
   pointer-events: none;
@@ -4703,7 +4703,7 @@ a.home-sponsor-badge:focus-visible {
        It grows from its middle, which stays inside the margin above the lettering. */
     .festival-hero-stage {
       animation-timeline: scroll(root block);
-      animation-range: 0px 100vh;
+      animation-range: 0px var(--app-screen-small, 100vh);
       transform-origin: center;
     }
 
@@ -4777,7 +4777,7 @@ a.home-sponsor-badge:focus-visible {
       /* lvh is the screen with the browser toolbar hidden, so no gap opens under the stage
          when the toolbar collapses on scroll. No dvh here: a section height that changes with the
          toolbar makes the page jump for anyone further down. */
-      height: calc(100lvh - var(--nav-height) + var(--pinned-steps) * 75svh);
+      height: calc(var(--app-screen, 100lvh) - var(--nav-height) + var(--pinned-steps) * var(--app-screen-small, 100svh) * 0.75);
       padding: 0;
       view-timeline: --home-pinned block;
     }
@@ -4786,14 +4786,14 @@ a.home-sponsor-badge:focus-visible {
       position: sticky;
       top: var(--nav-height);
       /* Brave can leave lvh at the toolbar-showing size while dvh grows, so take the taller. */
-      height: calc(max(100lvh, 100dvh) - var(--nav-height));
+      height: calc(var(--app-screen, max(100lvh, 100dvh)) - var(--nav-height));
       aspect-ratio: auto;
       border-radius: 0;
     }
 
     /* While the toolbar is showing it covers the foot of the stage; keep the buttons above it. */
     .home-pinned-cta {
-      bottom: calc(1.35rem + max(0px, 100lvh - 100dvh));
+      bottom: calc(1.35rem + max(0px, var(--app-screen, 100lvh) - 100dvh));
     }
 
     .home-pinned-track {
@@ -4806,7 +4806,7 @@ a.home-sponsor-badge:focus-visible {
       display: flex;
       position: absolute;
       left: 50%;
-      bottom: calc(0.4rem + max(0px, 100lvh - 100dvh));
+      bottom: calc(0.4rem + max(0px, var(--app-screen, 100lvh) - 100dvh));
       translate: -50% 0;
       z-index: 20;
       /* Light dots on a dark pill, so they read over any photo. */
@@ -4816,7 +4816,7 @@ a.home-sponsor-badge:focus-visible {
 
     /* Lift the slide buttons clear of the dots. */
     .home-pinned-stage:has(.home-pinned-dots) .home-pinned-cta {
-      bottom: calc(2.4rem + max(0px, 100lvh - 100dvh));
+      bottom: calc(2.4rem + max(0px, var(--app-screen, 100lvh) - 100dvh));
     }
 
     .home-pinned-slide {
