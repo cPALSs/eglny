@@ -859,15 +859,10 @@ body.ls-nav-open {
 }
 
 .home-preview-train-track {
-  display: flex;
-  justify-content: flex-start;
-  gap: 0.85rem;
   width: 100%;
   max-width: none;
   min-width: 0;
   margin: 0;
-  padding: 0.2rem 0.75rem 0.55rem;
-  list-style: none;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: none;
@@ -876,6 +871,19 @@ body.ls-nav-open {
   touch-action: pan-x pan-y;
   scrollbar-width: none;
   cursor: grab;
+}
+
+/* The cards. Page scroll slides this with a transform; swipes scroll the track around it. */
+.home-preview-train-set {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0.2rem 0.75rem 0.55rem;
+  list-style: none;
+  will-change: transform;
 }
 
 .home-preview-train-track::-webkit-scrollbar {

@@ -2083,9 +2083,11 @@
       .join("");
     return `
           <div class="home-preview-train" data-home-preview-train data-scroll-dir="${scrollDir < 0 ? "-1" : "1"}">
-            <ul class="home-preview-train-track" tabindex="0" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}" data-set-size="${sequence.length}">
-              ${cards}
-            </ul>
+            <div class="home-preview-train-track" tabindex="0" role="group" aria-label="${escapeHtml(label)}" id="${escapeHtml(id)}" data-set-size="${sequence.length}">
+              <ul class="home-preview-train-set">
+                ${cards}
+              </ul>
+            </div>
           </div>`;
   }
 
@@ -2115,23 +2117,31 @@
       let touching = false;
       let settleTimer = 0;
       let lastPageY = window.scrollY || window.pageYOffset || 0;
-      let offset = track.scrollLeft;
+      const set = track.querySelector(".home-preview-train-set");
+      // Page-scroll drift, in px: where the cards should be, and where they are drawn.
+      let driftTarget = 0;
+      let drift = 0;
+      let driftFrame = 0;
+      let driftTime = 0;
 
       const setTrackScroll = (value) => {
         track.scrollLeft = value;
       };
 
+      const setWidthOf = () => {
+        const next = set.children[Number(track.dataset.setSize)];
+        return next ? next.getBoundingClientRect().left - set.firstElementChild.getBoundingClientRect().left : 0;
+      };
+
       /* Jump by whole sets back into the middle copy; the cards there look identical.
          Never call this during a touch or its momentum: the browser overrides the jump. */
       const recenter = () => {
-        const next = track.children[Number(track.dataset.setSize)];
-        const setWidth = next ? next.offsetLeft - track.firstElementChild.offsetLeft : 0;
+        const setWidth = setWidthOf();
         if (setWidth <= 0) return;
         const middle = setWidth * Math.floor(HOME_TRAIN_COPIES / 2);
         const current = track.scrollLeft;
         const wrapped = middle + ((((current - middle) % setWidth) + setWidth) % setWidth);
         if (Math.abs(wrapped - current) > 1) setTrackScroll(wrapped);
-        offset = track.scrollLeft;
       };
 
       const recenterWhenStill = () => {
@@ -2141,26 +2151,42 @@
         }, 160);
       };
 
+      /* The page moves the cards with a transform, not scrollLeft: iOS rounds scrollLeft to whole
+         pixels, which made the cards jitter. Easing evens out uneven scroll events. */
+      const drawDrift = (now) => {
+        const dt = Math.min(64, Math.max(1, now - driftTime));
+        driftTime = now;
+        drift += (driftTarget - drift) * (1 - Math.exp(-dt / 90));
+        const settled = Math.abs(driftTarget - drift) < 0.05;
+        if (settled) drift = driftTarget;
+        // Drop whole sets, so the drift never runs past the copies on either side.
+        const setWidth = setWidthOf();
+        if (setWidth > 0) {
+          const extra = Math.round(drift / setWidth) * setWidth;
+          drift -= extra;
+          driftTarget -= extra;
+        }
+        set.style.transform = `translate3d(${-drift}px, 0, 0)`;
+        driftFrame = settled ? 0 : requestAnimationFrame(drawDrift);
+      };
+
       const onPageScroll = () => {
         const pageY = window.scrollY || window.pageYOffset || 0;
         const dy = pageY - lastPageY;
         lastPageY = pageY;
-        if (!dy || reduceMotion || pointerId || touching) return;
+        if (!dy || reduceMotion || pointerId) return;
+        // A jump (anchor link, restored position) is not a scroll; don't spin the strip.
+        if (Math.abs(dy) > window.innerHeight) return;
         const rect = train.getBoundingClientRect();
         if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
-        offset += scrollDir * dy * 0.55;
-        setTrackScroll(offset);
-        recenterWhenStill();
+        driftTarget += scrollDir * dy * 0.55;
+        if (!driftFrame) {
+          driftTime = performance.now();
+          driftFrame = requestAnimationFrame(drawDrift);
+        }
       };
 
-      track.addEventListener(
-        "scroll",
-        () => {
-          offset = track.scrollLeft;
-          recenterWhenStill();
-        },
-        { passive: true },
-      );
+      track.addEventListener("scroll", recenterWhenStill, { passive: true });
 
       track.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -2184,7 +2210,6 @@
         setTrackScroll(startScroll - dx);
         recenter();
         startScroll = track.scrollLeft + dx;
-        offset = track.scrollLeft;
       });
 
       const endDrag = (event) => {
