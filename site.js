@@ -2118,11 +2118,8 @@
       let settleTimer = 0;
       let lastPageY = window.scrollY || window.pageYOffset || 0;
       const set = track.querySelector(".home-preview-train-set");
-      // Page-scroll drift, in px: where the cards should be, and where they are drawn.
-      let driftTarget = 0;
+      // Page-scroll drift, in px.
       let drift = 0;
-      let driftFrame = 0;
-      let driftTime = 0;
 
       const setTrackScroll = (value) => {
         track.scrollLeft = value;
@@ -2152,22 +2149,13 @@
       };
 
       /* The page moves the cards with a transform, not scrollLeft: iOS rounds scrollLeft to whole
-         pixels, which made the cards jitter. Easing evens out uneven scroll events. */
-      const drawDrift = (now) => {
-        const dt = Math.min(64, Math.max(1, now - driftTime));
-        driftTime = now;
-        drift += (driftTarget - drift) * (1 - Math.exp(-dt / 90));
-        const settled = Math.abs(driftTarget - drift) < 0.05;
-        if (settled) drift = driftTarget;
+         pixels, which made the cards jitter. No easing, so the cards stay in step with the page. */
+      const applyDrift = (delta) => {
+        drift += delta;
         // Drop whole sets, so the drift never runs past the copies on either side.
         const setWidth = setWidthOf();
-        if (setWidth > 0) {
-          const extra = Math.round(drift / setWidth) * setWidth;
-          drift -= extra;
-          driftTarget -= extra;
-        }
+        if (setWidth > 0) drift -= Math.round(drift / setWidth) * setWidth;
         set.style.transform = `translate3d(${-drift}px, 0, 0)`;
-        driftFrame = settled ? 0 : requestAnimationFrame(drawDrift);
       };
 
       const onPageScroll = () => {
@@ -2177,14 +2165,26 @@
         if (!dy || reduceMotion || pointerId) return;
         // A jump (anchor link, restored position) is not a scroll; don't spin the strip.
         if (Math.abs(dy) > window.innerHeight) return;
-        const rect = train.getBoundingClientRect();
-        if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
-        driftTarget += scrollDir * dy * 0.55;
-        if (!driftFrame) {
-          driftTime = performance.now();
-          driftFrame = requestAnimationFrame(drawDrift);
-        }
+        applyDrift(scrollDir * dy * 0.55);
       };
+
+      /* While the strip is near the screen, read the page position every frame. Safari can send
+         scroll events late when it is busy, which left the cards trailing the page. */
+      let followFrame = 0;
+      const follow = () => {
+        onPageScroll();
+        followFrame = requestAnimationFrame(follow);
+      };
+      const setFollowing = (on) => {
+        cancelAnimationFrame(followFrame);
+        followFrame = 0;
+        if (!on || reduceMotion) return;
+        lastPageY = window.scrollY || window.pageYOffset || 0;
+        followFrame = requestAnimationFrame(follow);
+      };
+      new IntersectionObserver((entries) => setFollowing(entries[entries.length - 1].isIntersecting), {
+        rootMargin: "80px 0px",
+      }).observe(train);
 
       track.addEventListener("scroll", recenterWhenStill, { passive: true });
 
@@ -2296,8 +2296,11 @@
       );
 
       recenter();
-      window.addEventListener("scroll", onPageScroll, { passive: true });
+      let lastWidth = window.innerWidth;
       window.addEventListener("resize", () => {
+        // Phone address bars resize the page mid-scroll; only a new width is a new layout.
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
         recenterWhenStill();
         lastPageY = window.scrollY || window.pageYOffset || 0;
       });
