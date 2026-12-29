@@ -1160,6 +1160,10 @@
     "thumb": 574,
     "view": 1125
   },
+  "posters/vnmp-2018.jpg": {
+    "thumb": 618,
+    "view": 618
+  },
   "posters/vnmp-2024.jpg": {
     "thumb": 624,
     "view": 1248
