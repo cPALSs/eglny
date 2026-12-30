@@ -530,6 +530,10 @@
     "thumb": 512,
     "view": 1080
   },
+  "assets/home/kids/alta-cornhole.jpg": {
+    "thumb": 512,
+    "view": 1080
+  },
   "assets/home/kids/alta.jpg": {
     "thumb": 512,
     "view": 900

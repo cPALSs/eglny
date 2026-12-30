@@ -74,11 +74,9 @@
           "title": "Alta California Regional Center",
           "body": "Jenga, cornhole and bubble guns.",
           "image": {
-            "src": "/assets/home/kids/cornhole.jpg",
-            "alt": "Two children tossing bean bags in a game of cornhole"
-          },
-          "href": "https://www.dvidshub.net/image/2795955/freedom-all",
-          "linkLabel": "Photo: U.S. Air Force, Destinee Dougherty"
+            "src": "/assets/home/kids/alta-cornhole.jpg",
+            "alt": "Three children playing cornhole in front of the Alta California Regional Center table"
+          }
         },
         {
           "title": "Cherished Crafts & Creations",
