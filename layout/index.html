@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/vendor/lsds/lsds.css">
 <link rel="stylesheet" href="/vendor/lsds/themes/vermillion.css">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6SFT9M0ME"></script>
 <script src="/analytics.js" defer></script>
 <style>
@@ -176,7 +176,7 @@
     <div id="status">EGLNY 2027 · planning draft</div>
   </div>
 </div>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
 <script src="sun.js"></script>
 <script>
 // --- copied from the editor at build time ---
@@ -819,11 +819,10 @@ function buildModels(THREE,groups,o,k){
 // coordinates to our local east/north/up metres at the layout origin, with the ground dropped to z=0
 async function loadGoogle3D(THREE,o,k){
   try{
-    const [{TilesRenderer},P,{DRACOLoader}]=await Promise.all([import('https://esm.sh/3d-tiles-renderer@0.5.5?deps=three@0.170.0'),
-      import('https://esm.sh/3d-tiles-renderer@0.5.5/plugins?deps=three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js')]);
+    const {TilesRenderer,plugins:P,DRACOLoader}=await import('/vendor/3d-tiles/3d-tiles.js');
     const tiles=new TilesRenderer();
     tiles.registerPlugin(new P.GoogleCloudAuthPlugin({apiToken:G3D_KEY,autoRefreshToken:true}));
-    tiles.registerPlugin(new P.GLTFExtensionsPlugin({dracoLoader:new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/')}));
+    tiles.registerPlugin(new P.GLTFExtensionsPlugin({dracoLoader:new DRACOLoader().setDecoderPath('/vendor/three/draco/gltf/')}));
     tiles.errorTarget=12;
     // ECEF -> local ENU at origin o (lon0,lat0), ground ellipsoid height G3D_GROUND
     const ll=o.toLngLat(), lo=ll.lng*Math.PI/180, la=ll.lat*Math.PI/180, a=6378137, e2=6.69437999014e-3, N=a/Math.sqrt(1-e2*Math.sin(la)**2), h=G3D_GROUND;
@@ -900,7 +899,7 @@ async function loadGoogle3D(THREE,o,k){
   }catch(e){ console.warn('Google 3D tiles unavailable',e); }
 }
 async function addRoofLayer(){
-  const THREE=await import('https://esm.sh/three@0.170.0');
+  const THREE=await import('/vendor/three/three.module.js');
   const o=maplibregl.MercatorCoordinate.fromLngLat([-121.373,38.392],0), k=o.meterInMercatorCoordinateUnits();
   const groups={};
   roofLayer={id:'roofs',type:'custom',renderingMode:'3d',
