@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:27:26.447Z",
+  "generatedAt": "2026-12-31T01:02:50.076Z",
   "source": "community-graph",
   "seasonKind": "lny",
   "seasonYear": "2027",
@@ -21,6 +21,20 @@
       "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
       "href": "https://www.thecreativespacesac.com/events",
       "certainty": "tentative"
+    },
+    {
+      "eventId": "asm-nguyen-lny",
+      "dates": "Sat, Jan 30, 2027 11 AM–2 PM",
+      "name": "Annual Lunar New Year Celebration",
+      "host": "Assemblymember Stephanie Nguyen",
+      "location": "California Northstate University Event Center — 9650 W Taron Dr, Elk Grove",
+      "href": "https://www.instagram.com/p/Dhl4xzDvlTX/",
+      "certainty": "confirmed",
+      "flier": {
+        "src": "/assets/season/asm-nguyen-lny-2027.jpg",
+        "thumb": "/assets/season/asm-nguyen-lny-2027-thumb.jpg",
+        "alt": "Assemblymember Stephanie Nguyen Lunar New Year 2027 flier: Saturday, January 30, 2027, 11 AM–2 PM, California Northstate University Event Center, 9650 W Taron Dr, Elk Grove"
+      }
     },
     {
       "eventId": "vietnamese-martyrs-tet",
@@ -118,6 +132,20 @@
           "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
           "href": "https://www.thecreativespacesac.com/events",
           "certainty": "tentative"
+        },
+        {
+          "eventId": "asm-nguyen-lny",
+          "dates": "Sat, Jan 30, 2027 11 AM–2 PM",
+          "name": "Annual Lunar New Year Celebration",
+          "host": "Assemblymember Stephanie Nguyen",
+          "location": "California Northstate University Event Center — 9650 W Taron Dr, Elk Grove",
+          "href": "https://www.instagram.com/p/Dhl4xzDvlTX/",
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/asm-nguyen-lny-2027.jpg",
+            "thumb": "/assets/season/asm-nguyen-lny-2027-thumb.jpg",
+            "alt": "Assemblymember Stephanie Nguyen Lunar New Year 2027 flier: Saturday, January 30, 2027, 11 AM–2 PM, California Northstate University Event Center, 9650 W Taron Dr, Elk Grove"
+          }
         },
         {
           "eventId": "vietnamese-martyrs-tet",
