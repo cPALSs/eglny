@@ -833,6 +833,10 @@
     "thumb": 480,
     "view": 1024
   },
+  "assets/season/locke-cny-2027.jpg": {
+    "thumb": 311,
+    "view": 1037
+  },
   "assets/season/scncca-lny-2027.jpg": {
     "thumb": 360,
     "view": 960
