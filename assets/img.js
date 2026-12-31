@@ -817,6 +817,10 @@
   "assets/roster/thuy-pham.jpg": {
     "thumb": 192
   },
+  "assets/season/asm-nguyen-lny-2027.jpg": {
+    "thumb": 372,
+    "view": 1241
+  },
   "assets/season/cache-creek-tet-concert-2026.jpg": {
     "thumb": 480,
     "view": 500
