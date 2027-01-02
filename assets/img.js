@@ -829,6 +829,10 @@
     "thumb": 384,
     "view": 1280
   },
+  "assets/season/creative-space-lny-2027.jpg": {
+    "thumb": 480,
+    "view": 1600
+  },
   "assets/season/isleton-asian-new-year-2026.jpg": {
     "thumb": 480,
     "view": 1024
