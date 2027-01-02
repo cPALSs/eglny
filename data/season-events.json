@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:33:29.242Z",
+  "generatedAt": "2027-01-02T02:39:29.923Z",
   "source": "community-graph",
   "seasonKind": "lny",
   "seasonYear": "2027",
@@ -15,12 +15,17 @@
     },
     {
       "eventId": "creative-space-lny",
-      "dates": "Sat, Jan 30, 2027 (tentative)",
+      "dates": "Sat, Jan 30, 2027 10 AM–3 PM",
       "name": "Lunar New Year Celebration",
       "host": "The Creative Space",
-      "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
-      "href": "https://www.thecreativespacesac.com/events",
-      "certainty": "tentative"
+      "location": "Old Town Plaza — 9615 Railroad St, Elk Grove",
+      "href": "https://www.thecreativespacesac.com/events/4q2l1tuxxqmo33z5vi2p4dnsq7pksb",
+      "certainty": "confirmed",
+      "flier": {
+        "src": "/assets/season/creative-space-lny-2027.jpg",
+        "thumb": "/assets/season/creative-space-lny-2027-thumb.jpg",
+        "alt": "The Creative Space Lunar New Year Celebration 2027 flier: Saturday, January 30, 2027, 10 AM–3 PM, Old Town Plaza, 9615 Railroad St, Elk Grove"
+      }
     },
     {
       "eventId": "asm-nguyen-lny",
@@ -140,12 +145,17 @@
         },
         {
           "eventId": "creative-space-lny",
-          "dates": "Sat, Jan 30, 2027 (tentative)",
+          "dates": "Sat, Jan 30, 2027 10 AM–3 PM",
           "name": "Lunar New Year Celebration",
           "host": "The Creative Space",
-          "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
-          "href": "https://www.thecreativespacesac.com/events",
-          "certainty": "tentative"
+          "location": "Old Town Plaza — 9615 Railroad St, Elk Grove",
+          "href": "https://www.thecreativespacesac.com/events/4q2l1tuxxqmo33z5vi2p4dnsq7pksb",
+          "certainty": "confirmed",
+          "flier": {
+            "src": "/assets/season/creative-space-lny-2027.jpg",
+            "thumb": "/assets/season/creative-space-lny-2027-thumb.jpg",
+            "alt": "The Creative Space Lunar New Year Celebration 2027 flier: Saturday, January 30, 2027, 10 AM–3 PM, Old Town Plaza, 9615 Railroad St, Elk Grove"
+          }
         },
         {
           "eventId": "asm-nguyen-lny",
@@ -286,7 +296,7 @@
           "dates": "Sat, Feb 7, 2026",
           "name": "Lunar New Year Celebration",
           "host": "The Creative Space",
-          "location": "Old Town Plaza — 9085 Elk Grove Blvd, Elk Grove",
+          "location": "Old Town Plaza — 9615 Railroad St, Elk Grove",
           "href": "https://www.thecreativespacesac.com/events",
           "certainty": "confirmed"
         },
